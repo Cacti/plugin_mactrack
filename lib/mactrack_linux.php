@@ -153,8 +153,8 @@ function get_linux_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $snmp_
 	foreach ($active_ports_array as $port_info) {
 		$port_info = convert_port_state_data($port_info);
 
-		if (($ifInterfaces[$indexes[$i]]['ifType'] >= 6) &&
-			($ifInterfaces[$indexes[$i]]['ifType'] <= 9)) {
+		if ((($ifInterfaces[$indexes[$i]]['ifType'] ?? '') >= 6) &&
+			(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') <= 9)) {
 			if ($port_info == 1) {
 				$ports_active++;
 			}

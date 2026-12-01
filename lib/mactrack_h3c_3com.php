@@ -146,7 +146,7 @@ function get_h3c_3com_switch_ports($site, &$device, $lowPort = 0, $highPort = 0)
 		foreach ((array) $port_results as $port_result) {
 			$ifIndex = $port_result['port_number'];
 
-			$ifType = $ifInterfaces[$ifIndex]['ifType'];
+			$ifType = $ifInterfaces[$ifIndex]['ifType'] ?? '';
 
 			// only output legitimate end user ports
 			if (($ifType >= 6) && ($ifType <= 9)) {
@@ -240,8 +240,8 @@ function get_h3c_3com_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $sn
 	$i = 0;
 
 	foreach ($active_ports_array as $port_info) {
-		if (($ifInterfaces[$indexes[$i]]['ifType'] >= 6) &&
-			($ifInterfaces[$indexes[$i]]['ifType'] <= 9)) {
+		if ((($ifInterfaces[$indexes[$i]]['ifType'] ?? '') >= 6) &&
+			(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') <= 9)) {
 			if ($port_info == 1) {
 				$ports_active++;
 			}
@@ -384,7 +384,7 @@ function get_h3c_3com_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $sn
 					$new_port_key_array[$i]['port_number'] = $brPortIfIndex ?? '';
 
 					$new_port_key_array[$i]['vlan_id']   = mactrack_arr_key($port_vlan_data, $brPortIfIndex);
-					$new_port_key_array[$i]['vlan_name'] = mactrack_arr_key($vlan_names, $port_vlan_data[$brPortIfIndex]);
+					$new_port_key_array[$i]['vlan_name'] = mactrack_arr_key($vlan_names, $port_vlan_data[$brPortIfIndex] ?? '');
 					$i++;
 				}
 			}
@@ -486,7 +486,7 @@ function get_h3c_3com_arp_table($site, &$device): void {
 			}
 
 			$atEntries[$i]['atPhysAddress'] = $tmpmac;
-			$atEntries[$i]['atNetAddress']  = xform_net_address($ip_address[$key]);
+			$atEntries[$i]['atNetAddress']  = xform_net_address($ip_address[$key] ?? '');
 			$i++;
 		}
 	}

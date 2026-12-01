@@ -132,7 +132,7 @@ function get_tplink_dot1q_switch_ports($site, &$device, $lowPort = 0, $highPort 
 
 	foreach ($vlan_ids as $vlan_id => $vlan_num) {
 		$active_vlans[$vlan_id]['vlan_id']   = $vlan_num;
-		$active_vlans[$vlan_id]['vlan_name'] = $vlan_names[$vlan_id];
+		$active_vlans[$vlan_id]['vlan_name'] = mactrack_arr_key($vlan_names, $vlan_id);
 	}
 	mactrack_debug('Vlan assembly complete.');
 

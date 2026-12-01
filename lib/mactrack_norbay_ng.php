@@ -108,8 +108,8 @@ function get_norbay_ng_switch_ports($site, &$device, $lowPort = 0, $highPort = 0
 
 		foreach ($port_results as $port_result) {
 			$ifIndex         = $port_result['port_number'];
-			$ifType          = $ifInterfaces[$ifIndex]['ifType'];
-			$ifName          = $ifInterfaces['ifAlias'][$ifIndex];
+			$ifType          = $ifInterfaces[$ifIndex]['ifType'] ?? '';
+			$ifName          = $ifInterfaces[$ifIndex]['ifAlias'] ?? '';
 			$portName        = $ifName;
 			$portTrunkStatus = isset($ifInterfaces[$ifIndex]['trunkPortState']) ? $ifInterfaces[$ifIndex]['trunkPortState'] : '';
 

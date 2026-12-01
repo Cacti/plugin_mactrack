@@ -128,8 +128,8 @@ function get_base_sfps_ports($site, &$device, &$ifInterfaces, $snmp_readstring, 
 
 	if (cacti_sizeof($active_ports_array)) {
 		foreach ($active_ports_array as $port_info) {
-			if (($ifInterfaces[$indexes[$i]]['ifType'] >= 6) &&
-				($ifInterfaces[$indexes[$i]]['ifType'] <= 9)) {
+			if ((($ifInterfaces[$indexes[$i]]['ifType'] ?? '') >= 6) &&
+				(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') <= 9)) {
 				if ($port_info == 1) {
 					$ports_active++;
 				}
@@ -159,9 +159,9 @@ function get_base_sfps_ports($site, &$device, &$ifInterfaces, $snmp_readstring, 
 
 	while ($j < $sfps_A_size) {
 		$port_number = $sfps_A_ports[$sfps_A_keys[$j]];
-		$mac_address = $sfps_A_mac_addresses[$sfps_A_keys[$j]];
+		$mac_address = $sfps_A_mac_addresses[$sfps_A_keys[$j]] ?? '';
 
-		if (($port_number >= $lowPort) && ($port_number <= $highPort)) {
+		if ($mac_address !== '' && ($port_number >= $lowPort) && ($port_number <= $highPort)) {
 			if (!in_array($port_number, $ignore_ports, true)) {
 				$temp_port_A_array[$i] = [
 					'port_number' => $port_number,

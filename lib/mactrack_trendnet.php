@@ -138,9 +138,9 @@ function get_base_trendnet_dot1qFdb_ports($site, &$device, &$ifInterfaces, $snmp
 
 	if (cacti_sizeof($active_ports_array)) {
 		foreach ($active_ports_array as $port_info) {
-			if ((($ifInterfaces[$indexes[$i]]['ifType'] >= 6) &&
-				($ifInterfaces[$indexes[$i]]['ifType'] <= 9)) ||
-				($ifInterfaces[$indexes[$i]]['ifType'] == 71)) {
+			if (((($ifInterfaces[$indexes[$i]]['ifType'] ?? '') >= 6) &&
+				(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') <= 9)) ||
+				(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') == 71)) {
 				if ($port_info == 1) {
 					$ports_active++;
 				}
@@ -259,7 +259,7 @@ function get_base_trendnet_dot1qFdb_ports($site, &$device, &$ifInterfaces, $snmp
 						// now set the real data
 						$new_port_key_array[$i]['key']         = $port_key['key'];
 						$new_port_key_array[$i]['port_number'] = $port_key['port_number'];
-						$new_port_key_array[$i]['port_name']   = $ifInterfaces[$port_key['port_number']]['ifAlias'];
+						$new_port_key_array[$i]['port_name']   = $ifInterfaces[$port_key['port_number']]['ifAlias'] ?? '';
 						$i++;
 					}
 				}

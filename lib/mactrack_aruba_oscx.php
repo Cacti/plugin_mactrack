@@ -153,7 +153,7 @@ function get_aruba_oscx_switch_ports($site, &$device, $lowPort = 0, $highPort = 
 		foreach ($port_results as $port_result) {
 			$ifIndex = $port_result['port_number'];
 
-			$ifType = $ifInterfaces[$ifIndex]['ifType'];
+			$ifType = $ifInterfaces[$ifIndex]['ifType'] ?? '';
 
 			// only output legitimate end user ports
 			if (($ifType >= 6) && ($ifType <= 9)) {
@@ -246,8 +246,8 @@ function get_aruba_oscx_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $
 	$i = 0;
 
 	foreach ($active_ports_array as $port_info) {
-		if (($ifInterfaces[$indexes[$i]]['ifType'] >= 6) &&
-			($ifInterfaces[$indexes[$i]]['ifType'] <= 9)) {
+		if ((($ifInterfaces[$indexes[$i]]['ifType'] ?? '') >= 6) &&
+			(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') <= 9)) {
 			if ($port_info == 1) {
 				$ports_active++;
 			}
@@ -403,7 +403,7 @@ function get_aruba_oscx_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $
 					$new_port_key_array[$i]['port_name']   = mactrack_arr_key($ifInterfaces, $port_key['port_number']);
 					$new_port_key_array[$i]['mac_address'] = mactrack_index_to_mac((string) $port_key['key']);
 					$new_port_key_array[$i]['vlan_id']     = mactrack_arr_key($port_vlan_data, $brPortIfIndex);
-					$new_port_key_array[$i]['vlan_name']   = isset($brPortIfIndex) ? mactrack_arr_key($vlan_names, $port_vlan_data[$brPortIfIndex]) : '';
+					$new_port_key_array[$i]['vlan_name']   = isset($brPortIfIndex) ? mactrack_arr_key($vlan_names, $port_vlan_data[$brPortIfIndex] ?? '') : '';
 
 					$i++;
 				}

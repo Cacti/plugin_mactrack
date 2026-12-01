@@ -83,11 +83,14 @@ function get_foundry_switch_ports($site, &$device, $lowPort = 0, $highPort = 0):
 	$port_dualmode = xform_standard_indexed_data('.1.3.6.1.4.1.1991.1.1.3.3.5.1.24', $device);
 	mactrack_debug('ifVlanId data collection complete.');
 
+	/** @var array<int, array<string, mixed>> $ifInterfaces */
+	$ifInterfaces = [];
+
 	if (cacti_sizeof($ifIndexes)) {
 		foreach ($ifIndexes as $ifIndex) {
 			$ifInterfaces[$ifIndex]['ifIndex']        = $ifIndex;
 			$ifInterfaces[$ifIndex]['ifName']         = mactrack_arr_key($ifNames, $ifIndex);
-			$ifInterfaces[$ifIndex]['ifType']         = $ifTypes[$ifIndex];
+			$ifInterfaces[$ifIndex]['ifType']         = $ifTypes[$ifIndex] ?? '';
 			$ifInterfaces[$ifIndex]['linkPort']       = mactrack_arr_key($link_ports, $ifIndex);
 			$ifInterfaces[$ifIndex]['trunkPortState'] = mactrack_arr_key($vlan_trunkstatus, $ifIndex);
 			$ifInterfaces[$ifIndex]['ifVlanId']       = mactrack_arr_key($port_dualmode, $ifIndex);
@@ -104,9 +107,6 @@ function get_foundry_switch_ports($site, &$device, $lowPort = 0, $highPort = 0):
 		}
 	}
 	mactrack_debug('Total Ports = ' . $device['ports_total']);
-
-	/** @var array<int, array<string, mixed>> $ifInterfaces */
-	$ifInterfaces = [];
 
 	// calculate the number of trunk ports
 	if (cacti_sizeof($ifIndexes)) {
@@ -146,8 +146,8 @@ function get_foundry_switch_ports($site, &$device, $lowPort = 0, $highPort = 0):
 		if (cacti_sizeof($port_results)) {
 			foreach ($port_results as $port_result) {
 				$ifIndex         = $port_result['port_number'];
-				$ifType          = $ifTypes[$ifIndex];
-				$ifName          = $ifNames[$ifIndex];
+				$ifType          = $ifTypes[$ifIndex] ?? '';
+				$ifName          = $ifNames[$ifIndex] ?? '';
 				$portName        = $ifName;
 				$portTrunkStatus = isset($ifInterfaces[$ifIndex]['trunkPortState']) ? $ifInterfaces[$ifIndex]['trunkPortState'] : '';
 				mactrack_debug('Port Number = ' . $ifIndex . ' Type = ' . $ifType . ' Name = ' . $ifName . ' Port Name = ' . $portName . ' Trunk Status = ' . $portTrunkStatus);
@@ -173,25 +173,21 @@ function get_foundry_switch_ports($site, &$device, $lowPort = 0, $highPort = 0):
 			}
 
 			$active_ports_array = xform_standard_indexed_data('.1.3.6.1.2.1.2.2.1.8', $device);
-			$indexes            = array_keys($active_ports_array);
 
-			$i = 0;
+			// get_base_dot1dTpFdbEntry_ports() already counted these, so count them once here
+			$device['ports_active'] = 0;
 
 			if (cacti_sizeof($active_ports_array)) {
-				foreach ($active_ports_array as $port_info) {
-					$port_info                            = mactrack_strip_alpha($port_info);
-					$ifInterfaces[$indexes[$i]]['ifType'] = mactrack_strip_alpha($ifInterfaces[$indexes[$i]]['ifType']);
+				foreach ($active_ports_array as $ifIndex => $port_info) {
+					$port_info = mactrack_strip_alpha($port_info);
+					$ifType    = mactrack_strip_alpha($ifInterfaces[$ifIndex]['ifType'] ?? '');
 
-					mactrack_debug($ifInterfaces[$indexes[$i]]['ifType']);
+					mactrack_debug($ifType);
 
-					if ((($ifInterfaces[$indexes[$i]]['ifType'] >= 6) &&
-						($ifInterfaces[$indexes[$i]]['ifType'] <= 9)) ||
-						($ifInterfaces[$indexes[$i]]['ifType'] == 71)) {
+					if ((($ifType >= 6) && ($ifType <= 9)) || ($ifType == 71)) {
 						if ($port_info == 1) {
 							$device['ports_active']++;
 						}
-
-						$i++;
 					}
 				}
 			}

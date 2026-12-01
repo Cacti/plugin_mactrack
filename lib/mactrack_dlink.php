@@ -145,9 +145,9 @@ function get_dlink_l2_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $sn
 
 	if (cacti_sizeof($active_ports_array)) {
 		foreach ($active_ports_array as $port_info) {
-			if (((convert_dlink_data($ifInterfaces[$indexes[$i]]['ifType']) >= 6) &&
-				(convert_dlink_data($ifInterfaces[$indexes[$i]]['ifType']) <= 9)) ||
-				(convert_dlink_data($ifInterfaces[$indexes[$i]]['ifType']) == 117)) {
+			if (((convert_dlink_data(($ifInterfaces[$indexes[$i]]['ifType'] ?? '')) >= 6) &&
+				(convert_dlink_data(($ifInterfaces[$indexes[$i]]['ifType'] ?? '')) <= 9)) ||
+				(convert_dlink_data(($ifInterfaces[$indexes[$i]]['ifType'] ?? '')) == 117)) {
 				if (convert_dlink_data($port_info) == 1) {
 					$ports_active++;
 				}
@@ -233,7 +233,7 @@ function get_dlink_l2_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $sn
 						empty($ifInterfaces[$brPortIfIndex]['linkPort'])) {
 						// set some defaults
 						$new_port_key_array[$i]['vlan_id']     = get_dlink_vlan_id($port_key['key']);
-						$new_port_key_array[$i]['vlan_name']   = $vlan_names[$new_port_key_array[$i]['vlan_id']];
+						$new_port_key_array[$i]['vlan_name']   = $vlan_names[$new_port_key_array[$i]['vlan_id']] ?? '';
 						$new_port_key_array[$i]['mac_address'] = dlink_convert_macs($port_key['key']);
 						$new_port_key_array[$i]['port_number'] = $port_key['port_number'];
 						$new_port_key_array[$i]['port_name']   = @$ifNames[$port_key['port_number']];
