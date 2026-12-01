@@ -134,8 +134,8 @@ function get_procurve_ngi_switch_ports($site, &$device, $lowPort = 0, $highPort 
 		if (cacti_sizeof($port_results)) {
 			foreach ($port_results as $port_result) {
 				$ifIndex  = $port_result['port_number'];
-				$ifType   = $ifInterfaces[$ifIndex]['ifType'];
-				$ifName   = $ifInterfaces[$ifIndex]['ifName'];
+				$ifType   = $ifInterfaces[$ifIndex]['ifType'] ?? '';
+				$ifName   = $ifInterfaces[$ifIndex]['ifName'] ?? '';
 				$portName = $ifName;
 
 				// A port with more than one vlan is a trunk

@@ -160,8 +160,8 @@ function get_JEX_switch_ports($site, &$device, $lowPort = 0, $highPort = 0): arr
 				// only output legitimate end user ports
 				// if ((($ifType >= 6) && ($ifType <= 9)) and ( $portName != '' or $portName != '1' )) {
 				if ($portName != '' && $portName != '1') {
-					$port_array[$i]['vlan_id']   = $active_vlans[$Xvlanid]['vlan_id']; // @$vlan_ids[$Xvlanid];
-					$port_array[$i]['vlan_name'] = $active_vlans[$Xvlanid]['vlan_name']; // @$vlan_names[$Xvlandid];
+					$port_array[$i]['vlan_id']   = $active_vlans[$Xvlanid]['vlan_id'] ?? ''; // @$vlan_ids[$Xvlanid];
+					$port_array[$i]['vlan_name'] = $active_vlans[$Xvlanid]['vlan_name'] ?? ''; // @$vlan_names[$Xvlandid];
 					// $port_array[$i]['port_number'] = @$port_results[".".strval($mac_result)];
 					$port_array[$i]['port_number'] = trim($ifName);
 

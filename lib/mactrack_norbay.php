@@ -116,8 +116,8 @@ function get_norbay_accelar_switch_ports($site, &$device, $lowPort = 0, $highPor
 		if (cacti_sizeof($port_results)) {
 			foreach ($port_results as $port_result) {
 				$ifIndex         = $port_result['port_number'];
-				$ifType          = $ifInterfaces[$ifIndex]['ifType'];
-				$ifName          = $ifInterfaces[$ifIndex]['ifName'];
+				$ifType          = $ifInterfaces[$ifIndex]['ifType'] ?? '';
+				$ifName          = $ifInterfaces[$ifIndex]['ifName'] ?? '';
 				$portName        = '';
 				$portTrunkStatus = isset($ifInterfaces[$ifIndex]['trunkPortState']) ? $ifInterfaces[$ifIndex]['trunkPortState'] : '';
 				$vlannum         = isset($ifInterfaces[$ifIndex]['vlannum']) ? $ifInterfaces[$ifIndex]['vlannum'] : '';
@@ -254,9 +254,9 @@ function get_norbay_switch_ports($site, &$device, $lowPort = 0, $highPort = 0): 
 		if (cacti_sizeof($port_results)) {
 			foreach ($port_results as $port_result) {
 				$ifIndex = $port_result['port_number'];
-				$ifType  = $ifInterfaces[$ifIndex]['ifType'];
-				$ifName  = $ifInterfaces[$ifIndex]['ifName'];
-				$ifDescr = $ifInterfaces[$ifIndex]['ifDescr'];
+				$ifType  = $ifInterfaces[$ifIndex]['ifType'] ?? '';
+				$ifName  = $ifInterfaces[$ifIndex]['ifName'] ?? '';
+				$ifDescr = $ifInterfaces[$ifIndex]['ifDescr'] ?? '';
 
 				if (strpos($ifDescr, 'BayStack') === false) {
 					$portName = preg_replace('/ifc[0-9]+ /', '', $ifName);

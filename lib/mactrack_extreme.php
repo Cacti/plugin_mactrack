@@ -141,7 +141,7 @@ function get_extreme_switch_ports($site, &$device, $lowPort = 0, $highPort = 0, 
 	foreach ($vlan_ids as $vlan_index => $vlan_id) {
 		$active_vlans[$i] = [
 			'vlan_id'   => $vlan_id,
-			'vlan_name' => $vlan_names[$vlan_index],
+			'vlan_name' => $vlan_names[$vlan_index] ?? '',
 		];
 		mactrack_debug('VLAN ID = ' . $active_vlans[$i]['vlan_id'] . ' VLAN Name = ' . $active_vlans[$i]['vlan_name']);
 		$i++;
@@ -189,29 +189,40 @@ function get_extreme_switch_ports($site, &$device, $lowPort = 0, $highPort = 0, 
 		$ignore_ports = port_list_to_array($device['ignorePorts'] ?? '');
 
 		foreach ($mac_addr_list as $mac_key => $mac_addr) {
+			$mac_key = (string) $mac_key;
+
 			// check if mac addr is 'learned'  or 'mgnt'
 			if (isset($mac_status_list[$mac_key]) && (($mac_status_list[$mac_key] == '3') || ($mac_status_list[$mac_key] == '5'))) {
+				// The FDB columns are separate walks, so an entry learned or aged
+				// out between them can be missing from the port or VLAN walk.
+				if (!isset($mac_port_list[$mac_key], $ifInterfaces[$mac_port_list[$mac_key]])) {
+					mactrack_debug('No port found for FDB entry ' . $mac_key . ', skipping');
+
+					continue;
+				}
+
 				$ifIndex = $mac_port_list[$mac_key];
-				$ifType  = $ifInterfaces[$ifIndex]['ifType'];
+				$ifType  = $ifInterfaces[$ifIndex]['ifType'] ?? '';
 
 				// $ifType = $ifTypes[$ifIndex];
 				// only output legitimate end user ports that are not ignored
 				if (($ifType >= 6) && ($ifType <= 9) &&
-					!in_array(trim((string) $ifInterfaces[$ifIndex]['ifName']), $ignore_ports, true)) {
+					!in_array(trim((string) ($ifInterfaces[$ifIndex]['ifName'] ?? '')), $ignore_ports, true)) {
 					if ($extremeware) {
-						$vlanid                      = substr($mac_key,0,(int) strpos($mac_key,'.'));
-						$new_port_array['vlan_id']   = $vlan_ids[$vlanid];
-						$new_port_array['vlan_name'] = $vlan_names[$vlanid];
+						$vlanid = substr($mac_key,0,(int) strpos($mac_key,'.'));
 					} else {
-						$new_port_array['vlan_id']   = $vlan_ids[$mac_vlan_list[$mac_key]];
-						$new_port_array['vlan_name'] = $vlan_names[$mac_vlan_list[$mac_key]];
+						// The EXOS FDB index ends with the VLAN ifIndex.
+						$vlanid = $mac_vlan_list[$mac_key] ?? substr($mac_key, (int) strrpos($mac_key, '.') + 1);
 					}
+
+					$new_port_array['vlan_id']   = $vlan_ids[$vlanid] ?? '';
+					$new_port_array['vlan_name'] = $vlan_names[$vlanid] ?? '';
 
 					// $new_port_array['port_number']  = $ifIndex;
 					// $new_port_array['port_name']    = $ifInterfaces[$ifIndex]['ifName'];
-					$new_port_array['port_number']  = $ifInterfaces[$ifIndex]['ifName'];
-					$new_port_array['port_name']    = $ifInterfaces[$ifIndex]['ifAlias'];
-					$new_port_array['mac_address']  = xform_mac_address($mac_addr_list[$mac_key]);
+					$new_port_array['port_number']  = $ifInterfaces[$ifIndex]['ifName'] ?? '';
+					$new_port_array['port_name']    = $ifInterfaces[$ifIndex]['ifAlias'] ?? '';
+					$new_port_array['mac_address']  = xform_mac_address($mac_addr);
 					$ifInterfaces[$ifIndex]['Used'] = 1;
 					$port_array[]                   = $new_port_array;
 
@@ -310,7 +321,14 @@ function get_extreme_arp_table($site, &$device, $extremeware = false): void {
 
 		if (cacti_sizeof($atifIndexes)) {
 			foreach ($atifIndexes as $key => $atifIndex) {
-				$atEntries[$i]['atifIndex']     = $ifDescr[$atifIndex];
+				// Each column is a separate walk, so a row can be missing from any of them.
+				if (!isset($atPhysAddress[$key], $atNetAddress[$key])) {
+					mactrack_debug('Incomplete ARP entry ' . $key . ', skipping');
+
+					continue;
+				}
+
+				$atEntries[$i]['atifIndex']     = $ifDescr[$atifIndex] ?? $atifIndex;
 				$atEntries[$i]['atPhysAddress'] = xform_mac_address($atPhysAddress[$key]);
 				$atEntries[$i]['atNetAddress']  = xform_net_address($atNetAddress[$key]);
 				$i++;
@@ -341,7 +359,17 @@ function get_extreme_arp_table($site, &$device, $extremeware = false): void {
 
 		if (cacti_sizeof($FdbPortIfIndex)) {
 			foreach ($FdbPortIfIndex as $key => $PortIndex) {
-				$atEntries[$i]['atifIndex']     = $ifName[$BasePortIfIndex[$PortIndex]] . ', vlan:' . $VlanIfVlanId[$FdbVlanIfIndex[$key]];
+				// Each column is a separate walk, so a row can be missing from any of them.
+				if (!isset($FdbMacAddress[$key], $FdbIPAddress[$key])) {
+					mactrack_debug('Incomplete IP FDB entry ' . $key . ', skipping');
+
+					continue;
+				}
+
+				$portName = $ifName[$BasePortIfIndex[$PortIndex] ?? $PortIndex] ?? $PortIndex;
+				$vlanId   = $VlanIfVlanId[$FdbVlanIfIndex[$key] ?? ''] ?? '';
+
+				$atEntries[$i]['atifIndex']     = $portName . ', vlan:' . $vlanId;
 				$atEntries[$i]['atPhysAddress'] = xform_mac_address($FdbMacAddress[$key]);
 				$atEntries[$i]['atNetAddress']  = xform_net_address($FdbIPAddress[$key]);
 				$i++;

@@ -1799,9 +1799,9 @@ function get_base_wireless_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces
 		foreach ($active_ports_array as $port_info) {
 			$port_info =  mactrack_strip_alpha($port_info);
 
-			if ((($ifInterfaces[$indexes[$i]]['ifType'] >= 6) &&
-				($ifInterfaces[$indexes[$i]]['ifType'] <= 9)) ||
-				($ifInterfaces[$indexes[$i]]['ifType'] == 71)) {
+			if (((($ifInterfaces[$indexes[$i]]['ifType'] ?? '') >= 6) &&
+				(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') <= 9)) ||
+				(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') == 71)) {
 				if ($port_info == 1) {
 					$ports_active++;
 				}
@@ -1983,9 +1983,9 @@ function get_base_dot1qTpFdbEntry_ports($site, &$device, &$ifInterfaces, $snmp_r
 		foreach ($active_ports_array as $port_info) {
 			$port_info =  mactrack_strip_alpha($port_info);
 
-			if ((($ifInterfaces[$indexes[$i]]['ifType'] >= 6) &&
-				($ifInterfaces[$indexes[$i]]['ifType'] <= 9)) ||
-				($ifInterfaces[$indexes[$i]]['ifType'] == 71)) {
+			if (((($ifInterfaces[$indexes[$i]]['ifType'] ?? '') >= 6) &&
+				(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') <= 9)) ||
+				(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') == 71)) {
 				if ($port_info == 1) {
 					$ports_active++;
 				}
@@ -4138,8 +4138,8 @@ function get_netscreen_arp_table($site, &$device): void {
 	if (cacti_sizeof($atifIndexes)) {
 		foreach ($atifIndexes as $atifIndex) {
 			$atEntries[$i]['atifIndex']     = $atifIndex;
-			$atEntries[$i]['atPhysAddress'] = $atPhysAddress[$keys[$i]];
-			$atEntries[$i]['atNetAddress']  = xform_net_address($atNetAddress[$keys[$i]]);
+			$atEntries[$i]['atPhysAddress'] = $atPhysAddress[$keys[$i]] ?? '';
+			$atEntries[$i]['atNetAddress']  = isset($atNetAddress[$keys[$i]]) ? xform_net_address($atNetAddress[$keys[$i]]) : '';
 			$i++;
 		}
 	}

@@ -91,9 +91,9 @@ function get_tplink_dot1q_switch_ports($site, &$device, $lowPort = 0, $highPort 
 			$port_info =  mactrack_strip_alpha($port_info);
 
 			if (isset($bridgePortIfIndexes[$ifInterfaces[$indexes[$i]]['ifIndex']])) {
-				if ((($ifInterfaces[$indexes[$i]]['ifType'] >= 6) &&
-					($ifInterfaces[$indexes[$i]]['ifType'] <= 9)) ||
-					($ifInterfaces[$indexes[$i]]['ifType'] == 71)) {
+				if (((($ifInterfaces[$indexes[$i]]['ifType'] ?? '') >= 6) &&
+					(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') <= 9)) ||
+					(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') == 71)) {
 					if ($port_info == 1) {
 						$ports_active++;
 					}
@@ -132,7 +132,7 @@ function get_tplink_dot1q_switch_ports($site, &$device, $lowPort = 0, $highPort 
 
 	foreach ($vlan_ids as $vlan_id => $vlan_num) {
 		$active_vlans[$vlan_id]['vlan_id']   = $vlan_num;
-		$active_vlans[$vlan_id]['vlan_name'] = $vlan_names[$vlan_id];
+		$active_vlans[$vlan_id]['vlan_name'] = mactrack_arr_key($vlan_names, $vlan_id);
 	}
 	mactrack_debug('Vlan assembly complete.');
 

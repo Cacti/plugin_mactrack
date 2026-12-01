@@ -79,11 +79,14 @@ function get_enterasys_switch_ports($site, &$device, $lowPort = 0, $highPort = 0
 	$link_ports = get_link_port_status($device);
 	mactrack_debug('ipAddrTable scanning for link ports data collection complete.');
 
+	/** @var array<int, array<string, mixed>> $ifInterfaces */
+	$ifInterfaces = [];
+
 	if (cacti_sizeof($ifIndexes)) {
 		foreach ($ifIndexes as $ifIndex) {
 			$ifInterfaces[$ifIndex]['ifIndex']        = $ifIndex;
 			$ifInterfaces[$ifIndex]['ifName']         = mactrack_arr_key($ifNames, $ifIndex);
-			$ifInterfaces[$ifIndex]['ifType']         = mactrack_strip_alpha($ifTypes[$ifIndex]);
+			$ifInterfaces[$ifIndex]['ifType']         = mactrack_strip_alpha($ifTypes[$ifIndex] ?? '');
 			$ifInterfaces[$ifIndex]['linkPort']       = mactrack_arr_key($link_ports, $ifIndex);
 			$ifInterfaces[$ifIndex]['trunkPortState'] = mactrack_arr_key($vlan_trunkstatus, $ifIndex);
 		}
@@ -101,9 +104,6 @@ function get_enterasys_switch_ports($site, &$device, $lowPort = 0, $highPort = 0
 		}
 	}
 	mactrack_debug('Total Ports = ' . $device['ports_total']);
-
-	/** @var array<int, array<string, mixed>> $ifInterfaces */
-	$ifInterfaces = [];
 
 	// calculate the number of trunk ports
 	if (cacti_sizeof($ifIndexes)) {
@@ -140,8 +140,8 @@ function get_enterasys_switch_ports($site, &$device, $lowPort = 0, $highPort = 0
 
 		foreach ($port_results as $port_result) {
 			$ifIndex         = $port_result['port_number'];
-			$ifType          = mactrack_strip_alpha($ifTypes[$ifIndex]);
-			$ifName          = $ifNames[$ifIndex];
+			$ifType          = mactrack_strip_alpha($ifTypes[$ifIndex] ?? '');
+			$ifName          = $ifNames[$ifIndex] ?? '';
 			$portName        = $ifName;
 			$portTrunkStatus = isset($ifInterfaces[$ifIndex]['trunkPortState']) ? $ifInterfaces[$ifIndex]['trunkPortState'] : '';
 

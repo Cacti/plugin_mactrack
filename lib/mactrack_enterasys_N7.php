@@ -97,7 +97,7 @@ function get_enterasys_N7_switch_ports($site, &$device, $lowPort = 0, $highPort 
 		foreach ((array) $port_results as $port_result) {
 			$ifIndex = $port_result['port_number'];
 			// print_r($port_result); print_r($ifInterfaces[$ifIndex]);
-			$ifType = $ifInterfaces[$ifIndex]['ifType'];
+			$ifType = $ifInterfaces[$ifIndex]['ifType'] ?? '';
 
 			// only output legitimate end user ports
 			if (($ifType >= 6) && ($ifType <= 9)) {
@@ -109,7 +109,7 @@ function get_enterasys_N7_switch_ports($site, &$device, $lowPort = 0, $highPort 
 
 				mactrack_debug('VLAN: ' . $port_array[$i]['vlan_id'] . ', ' .
 					'NAME: ' . $port_array[$i]['vlan_name'] . ', ' .
-					'PORT: ' . $ifInterfaces[$ifIndex]['ifName'] . ', ' .
+					'PORT: ' . $port_array[$i]['port_name'] . ', ' .
 					'NAME: ' . $port_array[$i]['port_name'] . ', ' .
 					'MAC: ' . $port_array[$i]['mac_address']);
 
@@ -193,8 +193,8 @@ function get_enterasys_N7_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces,
 	$i = 0;
 
 	foreach ($active_ports_array as $port_info) {
-		if (($ifInterfaces[$indexes[$i]]['ifType'] >= 6) &&
-			($ifInterfaces[$indexes[$i]]['ifType'] <= 9)) {
+		if ((($ifInterfaces[$indexes[$i]]['ifType'] ?? '') >= 6) &&
+			(($ifInterfaces[$indexes[$i]]['ifType'] ?? '') <= 9)) {
 			if ($port_info == 1) {
 				$ports_active++;
 			}

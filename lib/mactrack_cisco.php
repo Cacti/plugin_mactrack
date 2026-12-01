@@ -140,7 +140,7 @@ function get_catalyst_dot1dTpFdbEntry_ports($site, &$device, $lowPort = 0, $high
 
 	if (cacti_sizeof($vlan_ids)) {
 		foreach ($vlan_ids as $vlan_number => $vlanStatus) {
-			$vlanName = $vlan_names[$vlan_number];
+			$vlanName = $vlan_names[$vlan_number] ?? '';
 
 			if ($vlanStatus == 1) { // vlan is operatinal
 				switch ($vlan_number) {
@@ -644,7 +644,7 @@ function get_cisco_dhcpsnooping_table($site, &$device): void {
 
 	if (cacti_sizeof($vlan_ids)) {
 		foreach ($vlan_ids as $vlan_number => $vlanStatus) {
-			$vlanName = $vlan_names[$vlan_number];
+			$vlanName = $vlan_names[$vlan_number] ?? '';
 
 			if ($vlanStatus == 1) { // vlan is operatinal
 				switch ($vlan_number) {

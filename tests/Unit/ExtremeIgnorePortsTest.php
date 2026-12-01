@@ -121,3 +121,61 @@ it('applies the ignore list to ExtremeWare devices as well', function () {
 	expect($result['macs_active'])->toBe(1);
 	expect(extreme_stored_ports())->toBe(['1:5']);
 });
+
+// Stored rows as [vlan_id, vlan_name, port_number], from the 11 bound values per row.
+function extreme_stored_rows(): array {
+	$rows = [];
+
+	foreach ($GLOBALS['__test_db_calls'] as $call) {
+		if (strpos($call['sql'], 'REPLACE INTO mac_track_temp_ports') !== false) {
+			foreach (array_chunk($call['params'], 11) as $row) {
+				$rows[] = [$row[4], $row[5], $row[7]];
+			}
+		}
+	}
+
+	return $rows;
+}
+
+it('skips FDB entries missing from the port or VLAN walks without warnings (#474)', function () {
+	// EXOS indexes the FDB by MAC octets plus the VLAN ifIndex. The columns are
+	// separate walks, so entries learned or aged out between them are partial.
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1916.1.2.1.2.1.10', [1000041 => '41']);
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1916.1.2.1.2.1.2', [1000041 => 'users']);
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1916.1.16.4.1.1', [
+		'0.17.34.51.68.85.1000041'  => '00:11:22:33:44:55',
+		'0.17.34.51.68.102.1000041' => '00:11:22:33:44:66',
+		'0.17.34.51.68.119.1000041' => '00:11:22:33:44:77',
+	]);
+	// the second entry is missing from the VLAN walk, the third from the port walk
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1916.1.16.4.1.2', ['0.17.34.51.68.85.1000041' => '1000041']);
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1916.1.16.4.1.3', [
+		'0.17.34.51.68.85.1000041'  => '5',
+		'0.17.34.51.68.102.1000041' => '6',
+	]);
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1916.1.16.4.1.4', [
+		'0.17.34.51.68.85.1000041'  => '3',
+		'0.17.34.51.68.102.1000041' => '3',
+		'0.17.34.51.68.119.1000041' => '3',
+	]);
+
+	$result = get_extreme_switch_ports('site', $this->device);
+
+	expect($result['macs_active'])->toBe(2);
+	expect(extreme_stored_rows())->toBe([
+		['41', 'users', '1:5'],
+		['41', 'users', '1:6'],
+	]);
+});
+
+it('skips partial EXOS IP FDB rows without warnings (#474)', function () {
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1916.1.16.2.1.5', ['1' => '5', '2' => '6']);
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1916.1.16.2.1.3', ['1' => '00:11:22:33:44:55']);
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1916.1.16.2.1.2', ['1' => '192.0.2.10', '2' => '192.0.2.11']);
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1916.1.16.2.1.4', []);
+	mactrack_test_snmp_walk('.1.3.6.1.2.1.17.1.4.1.2', []);
+
+	get_extreme_arp_table('site', $this->device);
+
+	expect($this->device['ips_total'])->toBe(1);
+});

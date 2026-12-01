@@ -201,7 +201,7 @@ function get_3Com_base_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $s
 	$i = 0;
 
 	foreach ($active_ports_array as $port_info) {
-		if (($ifInterfaces[$indexes[$i]]['ifType'] == 6) && ($ifInterfaces[$indexes[$i]]['linkPort'] != 1)) {
+		if ((($ifInterfaces[$indexes[$i]]['ifType'] ?? '') == 6) && (($ifInterfaces[$indexes[$i]]['linkPort'] ?? '') != 1)) {
 			if ($port_info == 1) {
 				$ports_active++;
 			}
@@ -237,7 +237,7 @@ function get_3Com_base_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $s
 			if (($highPort == 0) ||
 				(($port_number >= $lowPort) &&
 				($port_number <= $highPort))) {
-				$ifname = $ifInterfaces[$bridgePortIfIndexes[$port_number]]['ifName'];
+				$ifname = $ifInterfaces[$bridgePortIfIndexes[$port_number] ?? $port_number]['ifName'] ?? '';
 
 				if (!in_array($ifname, $ignore_ports, true)) {
 					if (isset($port_status[$key]) && $port_status[$key] == '3') {
@@ -285,7 +285,7 @@ function get_3Com_base_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $s
 					// now set the real data
 					$new_port_key_array[$i]['key']         = $port_key['key'];
 					$new_port_key_array[$i]['port_number'] = $port_key['port_number'];
-					$new_port_key_array[$i]['port_name']   = $ifInterfaces[$brPortIfIndex]['ifName'];
+					$new_port_key_array[$i]['port_name']   = $ifInterfaces[$brPortIfIndex]['ifName'] ?? '';
 
 					$i++;
 				}
