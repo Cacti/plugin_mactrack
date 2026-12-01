@@ -77,7 +77,7 @@ function get_norbay_accelar_switch_ports($site, &$device, $lowPort = 0, $highPor
 	if (cacti_sizeof($ifIndexes)) {
 		foreach ($ifIndexes as $ifIndex) {
 			$ifInterfaces[$ifIndex]['trunkPortState'] = mactrack_arr_key($vlan_trunkstatus, $ifIndex);
-			$ifInterfaces[$ifIndex]['vlannum']        = hexdec($vlan_id_by_int[$ifIndex]);
+			$ifInterfaces[$ifIndex]['vlannum']        = hexdec($vlan_id_by_int[$ifIndex] ?? '0');
 
 			if ($ifInterfaces[$ifIndex]['ifType'] == 6) {
 				$device['ports_total']++;
@@ -209,7 +209,7 @@ function get_norbay_switch_ports($site, &$device, $lowPort = 0, $highPort = 0): 
 		foreach ($ifIndexes as $ifIndex) {
 			$ifInterfaces[$ifIndex]['trunkPortState'] = mactrack_arr_key($vlan_trunkstatus, $ifIndex);
 			$ifInterfaces[$ifIndex]['vlannum']        = mactrack_arr_key($vlan_ids, $ifIndex);
-			$ifInterfaces[$ifIndex]['ifOperStatus']   =  mactrack_strip_alpha($ifInterfaces[$ifIndex]['ifOperStatus']);
+			$ifInterfaces[$ifIndex]['ifOperStatus']   = mactrack_strip_alpha($ifInterfaces[$ifIndex]['ifOperStatus'] ?? '');
 
 			if ($ifInterfaces[$ifIndex]['ifType'] == 6) {
 				$device['ports_total']++;
@@ -220,7 +220,7 @@ function get_norbay_switch_ports($site, &$device, $lowPort = 0, $highPort = 0): 
 			}
 
 			if ($ifInterfaces[$ifIndex]['trunkPortState'] == 2) {
-				mactrack_debug('Found Port Trunk: ' . $ifInterfaces[$ifIndex]['ifDescr']);
+				mactrack_debug('Found Port Trunk: ' . ($ifInterfaces[$ifIndex]['ifDescr'] ?? ''));
 				$device['ports_trunk']++;
 			}
 		}

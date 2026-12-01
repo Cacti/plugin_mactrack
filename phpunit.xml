@@ -49,6 +49,12 @@
             <file>lib/mactrack_linux.php</file>
             <file>lib/mactrack_tplink.php</file>
             <file>lib/mactrack_trendnet.php</file>
+            <file>lib/mactrack_enterasys.php</file>
+            <file>lib/mactrack_foundry.php</file>
+            <file>lib/mactrack_hp.php</file>
+            <file>lib/mactrack_hp_ngi.php</file>
+            <file>lib/mactrack_norbay.php</file>
+            <file>lib/mactrack_norbay_ng.php</file>
         </include>
     </source>
 </phpunit>

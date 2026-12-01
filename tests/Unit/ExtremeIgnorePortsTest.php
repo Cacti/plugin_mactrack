@@ -179,3 +179,14 @@ it('skips partial EXOS IP FDB rows without warnings (#474)', function () {
 
 	expect($this->device['ips_total'])->toBe(1);
 });
+
+it('skips partial ExtremeWare ARP rows without warnings (#474)', function () {
+	mactrack_test_snmp_walk('.1.3.6.1.2.1.3.1.1.1', ['5.1.192.0.2.10' => '5', '6.1.192.0.2.11' => '6']);
+	mactrack_test_snmp_walk('.1.3.6.1.2.1.3.1.1.2', ['5.1.192.0.2.10' => '00:11:22:33:44:55']);
+	mactrack_test_snmp_walk('.1.3.6.1.2.1.3.1.1.3', ['5.1.192.0.2.10' => '192.0.2.10', '6.1.192.0.2.11' => '192.0.2.11']);
+	mactrack_test_snmp_walk('.1.3.6.1.2.1.2.2.1.2', []);
+
+	get_extreme_arp_table('site', $this->device, true);
+
+	expect($this->device['ips_total'])->toBe(1);
+});

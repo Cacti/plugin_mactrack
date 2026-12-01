@@ -109,7 +109,7 @@ function get_enterasys_N7_switch_ports($site, &$device, $lowPort = 0, $highPort 
 
 				mactrack_debug('VLAN: ' . $port_array[$i]['vlan_id'] . ', ' .
 					'NAME: ' . $port_array[$i]['vlan_name'] . ', ' .
-					'PORT: ' . $port_array[$i]['port_name'] . ', ' .
+					'PORT: ' . $ifInterfaces[$ifIndex]['ifName'] . ', ' .
 					'NAME: ' . $port_array[$i]['port_name'] . ', ' .
 					'MAC: ' . $port_array[$i]['mac_address']);
 

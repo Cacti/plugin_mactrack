@@ -158,7 +158,7 @@ function get_h3c_3com_switch_ports($site, &$device, $lowPort = 0, $highPort = 0)
 
 				mactrack_debug('VLAN: ' . $port_array[$i]['vlan_id'] . ', ' .
 					'NAME: ' . $port_array[$i]['vlan_name'] . ', ' .
-					'PORT: ' . $port_array[$i]['port_name'] . ', ' .
+					'PORT: ' . $ifInterfaces[$ifIndex]['ifName'] . ', ' .
 					'NAME: ' . $port_array[$i]['port_name'] . ', ' .
 					'MAC: ' . $port_array[$i]['mac_address']);
 
@@ -384,7 +384,7 @@ function get_h3c_3com_dot1dTpFdbEntry_ports($site, &$device, &$ifInterfaces, $sn
 					$new_port_key_array[$i]['port_number'] = $brPortIfIndex ?? '';
 
 					$new_port_key_array[$i]['vlan_id']   = mactrack_arr_key($port_vlan_data, $brPortIfIndex);
-					$new_port_key_array[$i]['vlan_name'] = mactrack_arr_key($vlan_names, $port_vlan_data[$brPortIfIndex]);
+					$new_port_key_array[$i]['vlan_name'] = mactrack_arr_key($vlan_names, $port_vlan_data[$brPortIfIndex] ?? '');
 					$i++;
 				}
 			}
