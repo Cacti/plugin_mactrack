@@ -96,6 +96,7 @@ installation guidance and source-checked behavior.
 * issue: Stop the interface/device rescan icon from spinning forever by bounding the request and always clearing the spinner
 * issue: Store interface packet, error and discard rates in their own columns instead of shifted ones
 * issue: Store the graph template and data query of each interface graph in their own columns instead of swapped
+* issue: Sync js/cards.js with the Cacti core Card API controller (Cacti/cacti#8928): defer a card refresh until an in-flight grow or shrink settles so it no longer reverts the resize, target drops by row start so a taller card no longer captures a drop in a later row and a dragged card alone in its row no longer jumps up a row, and bind the add-card control once so a re-initialised grid receives added cards
 * issue: Uncaught type error in mactrack_view_arp.php for ifName
 * issue: Use prepared statements for all vendor collection
 * issue: Use prepared statements for device-reported values in the interface, ARP, DHCP snooping and 802.1x scanners
