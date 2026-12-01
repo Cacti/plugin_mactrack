@@ -174,6 +174,9 @@ function get_foundry_switch_ports($site, &$device, $lowPort = 0, $highPort = 0):
 
 			$active_ports_array = xform_standard_indexed_data('.1.3.6.1.2.1.2.2.1.8', $device);
 
+			// get_base_dot1dTpFdbEntry_ports() already counted these, so count them once here
+			$device['ports_active'] = 0;
+
 			if (cacti_sizeof($active_ports_array)) {
 				foreach ($active_ports_array as $ifIndex => $port_info) {
 					$port_info = mactrack_strip_alpha($port_info);

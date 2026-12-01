@@ -70,3 +70,17 @@ it('counts Enterasys trunk ports from the interface table', function () {
 	expect($result['ports_total'])->toBe(2);
 	expect($result['ports_trunk'])->toBe(1);
 });
+
+it('counts each active Foundry port once when MAC addresses are found', function () {
+	mactrack_test_snmp_walk('.1.3.6.1.4.1.1991.1.1.3.2.7.1.21', [10 => 'users']);
+	mactrack_test_snmp_walk('.1.3.6.1.2.1.2.2.1.8', [1 => '1', 2 => '1']);
+	mactrack_test_snmp_walk('.1.3.6.1.2.1.17.1.4.1.2', [1 => '1', 2 => '2']);
+	mactrack_test_snmp_walk('.1.3.6.1.2.1.17.4.3.1.3', ['0.0.0.0.0.1' => '3', '0.0.0.0.0.2' => '3']);
+	mactrack_test_snmp_walk('.1.3.6.1.2.1.17.4.3.1.2', ['0.0.0.0.0.1' => '1', '0.0.0.0.0.2' => '2']);
+	mactrack_test_snmp_walk('.1.3.6.1.2.1.17.4.3.1.1', ['0.0.0.0.0.1' => "\0\0\0\0\0\1", '0.0.0.0.0.2' => "\0\0\0\0\0\2"]);
+
+	$result = get_foundry_switch_ports('site', $this->device);
+
+	expect($result['macs_active'])->toBe(2);
+	expect($result['ports_active'])->toBe(2);
+});
