@@ -227,9 +227,10 @@ function api_mactrack_maca_save($mac_id, $mac_address, $description): int {
  * port history it covers.
  *
  * mac_track_macauth is keyed on mac_address, so an edit that changes the
- * address must update the existing row by mac_id; saving it by address
+ * address must update the existing row in place; saving it by address
  * would add a second row that reuses the same mac_id. An address that is
- * already authorized by another entry is rejected.
+ * already authorized by another entry is rejected. Every write runs in one
+ * transaction, and a failed write saves nothing.
  *
  * @param int    $mac_id      Existing entry id, or 0 for a new entry.
  * @param string $mac_address Normalized MAC address or prefix.
@@ -244,12 +245,15 @@ function mactrack_maca_store(int $mac_id, string $mac_address, string $descripti
 		WHERE mac_address = ?',
 		[$mac_address]);
 
-	$old_address = $mac_id > 0 ? db_fetch_cell_prepared('SELECT mac_address
+	// Keyed on the primary key too, so ids duplicated before #276 was fixed
+	// cannot make the update collide.
+	$old_address = $mac_id > 0 ? (string) db_fetch_cell_prepared('SELECT mac_address
 		FROM mac_track_macauth
-		WHERE mac_id = ?',
+		WHERE mac_id = ?
+		LIMIT 1',
 		[$mac_id]) : '';
 
-	if ($old_address === '' || $old_address === false || $old_address === null) {
+	if ($old_address === '') {
 		$mac_id = 0;
 	}
 
@@ -261,46 +265,107 @@ function mactrack_maca_store(int $mac_id, string $mac_address, string $descripti
 
 	$added_date = date('Y-m-d H:i:s');
 
-	if ($mac_id > 0) {
-		db_execute_prepared('UPDATE mac_track_macauth
-			SET mac_address = ?, description = ?, added_date = ?, added_by = ?
-			WHERE mac_id = ?',
-			[$mac_address, $description, $added_date, $user_id, $mac_id]);
+	db_begin_transaction();
 
-		if ($old_address !== $mac_address) {
-			// Only clear ports that no remaining entry still authorizes.
-			db_execute_prepared("UPDATE mac_track_ports AS mtp
-				SET mtp.authorized = 0
-				WHERE mtp.mac_address LIKE ?
-				AND NOT EXISTS (
-					SELECT 1
-					FROM mac_track_macauth AS mtm
-					WHERE mtp.mac_address LIKE CONCAT(mtm.mac_address, '%')
-				)",
-				[$old_address . '%']);
+	if ($mac_id > 0) {
+		$saved = db_execute_prepared('UPDATE mac_track_macauth
+			SET mac_address = ?, description = ?, added_date = ?, added_by = ?
+			WHERE mac_id = ?
+			AND mac_address = ?',
+			[$mac_address, $description, $added_date, $user_id, $mac_id, $old_address]);
+
+		// Clear the old address where no remaining entry still authorizes it.
+		if ($saved && $old_address !== $mac_address) {
+			$saved = mactrack_maca_set_authorized($old_address, 0);
 		}
 	} else {
-		db_execute_prepared('INSERT INTO mac_track_macauth
+		$saved = db_execute_prepared('INSERT INTO mac_track_macauth
 			(mac_address, description, added_date, added_by)
 			VALUES (?, ?, ?, ?)',
 			[$mac_address, $description, $added_date, $user_id]);
 
-		$mac_id = (int) db_fetch_cell_prepared('SELECT mac_id
+		$mac_id = $saved ? (int) db_fetch_cell_prepared('SELECT mac_id
 			FROM mac_track_macauth
 			WHERE mac_address = ?',
-			[$mac_address]);
+			[$mac_address]) : 0;
+
+		$saved = $saved && $mac_id > 0;
 	}
 
-	if ($mac_id > 0) {
-		db_execute_prepared('UPDATE mac_track_ports
-			SET authorized = 1
-			WHERE mac_address LIKE ?',
-			[$mac_address . '%']);
+	if ($saved && mactrack_maca_set_authorized($mac_address, 1) && db_commit_transaction()) {
+		return $mac_id;
 	}
 
-	return $mac_id;
+	db_rollback_transaction();
+
+	return 0;
 }
 
+/**
+ * Sets the authorized flag on the port, staging and aggregated rows whose
+ * MAC address starts with $prefix. When clearing the flag, rows that another
+ * MAC authorization entry still covers are left authorized.
+ *
+ * authorized is part of the mac_track_aggregated_ports unique key, so a row
+ * whose flipped twin already exists is merged into that twin (counts added,
+ * first and last seen dates widened) instead of being updated. date_last is
+ * set explicitly because the column updates itself on every write.
+ *
+ * @param string $prefix MAC address or prefix, as stored.
+ * @param int    $flag   1 to authorize, 0 to revoke.
+ *
+ * @return bool True when every statement succeeded.
+ */
+function mactrack_maca_set_authorized(string $prefix, int $flag): bool {
+	$from   = $flag ? 0 : 1;
+	$params = [$prefix . '%', $from];
+
+	$uncovered = static function (string $alias) use ($flag): string {
+		return $flag ? '' : "AND NOT EXISTS (
+			SELECT 1
+			FROM mac_track_macauth AS mtm
+			WHERE $alias.mac_address LIKE CONCAT(mtm.mac_address, '%')
+		)";
+	};
+
+	foreach (['mac_track_ports', 'mac_track_temp_ports'] as $table) {
+		if (!db_execute_prepared("UPDATE $table AS p
+			SET p.authorized = $flag
+			WHERE p.mac_address LIKE ?
+			AND p.authorized = ?
+			{$uncovered('p')}", $params)) {
+			return false;
+		}
+	}
+
+	$twin = implode(' AND ', array_map(
+		static fn ($c) => "t.$c = s.$c",
+		['port_number', 'mac_address', 'ip_address', 'device_id', 'site_id', 'vlan_id']
+	)) . " AND t.authorized = $flag";
+
+	return db_execute_prepared("UPDATE mac_track_aggregated_ports AS t
+			INNER JOIN mac_track_aggregated_ports AS s
+			ON $twin
+			SET t.count_rec = t.count_rec + s.count_rec,
+			t.first_scan_date = LEAST(t.first_scan_date, s.first_scan_date),
+			t.date_last = GREATEST(t.date_last, s.date_last),
+			t.active_last = GREATEST(t.active_last, s.active_last)
+			WHERE s.mac_address LIKE ?
+			AND s.authorized = ?
+			{$uncovered('s')}", $params)
+		&& db_execute_prepared("DELETE s
+			FROM mac_track_aggregated_ports AS s
+			INNER JOIN mac_track_aggregated_ports AS t
+			ON $twin
+			WHERE s.mac_address LIKE ?
+			AND s.authorized = ?
+			{$uncovered('s')}", $params)
+		&& db_execute_prepared("UPDATE mac_track_aggregated_ports AS s
+			SET s.authorized = $flag, s.date_last = s.date_last
+			WHERE s.mac_address LIKE ?
+			AND s.authorized = ?
+			{$uncovered('s')}", $params);
+}
 /**
  * Deletes a MAC authorization record and its dependent MAC-matched
  * records (mac_track_ips, mac_track_ports, mac_track_aggregated_ports),

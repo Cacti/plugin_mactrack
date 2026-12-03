@@ -31,7 +31,7 @@ installation guidance and source-checked behavior.
 * issue#246: Fix Cisco device collection
 * issue#248: Cacti process control, terminate dns resolvet when is nothing to do
 * issue#250: Disable automatic MIBs load
-* issue#276: Update a MAC authorization in place when its address is edited instead of adding a second entry with the same id, reject an address another entry already authorizes, and return to the saved entry after saving
+* issue#276: Update a MAC authorization in place when its address is edited instead of adding a second entry with the same id, move the authorized flag on the port, staging and aggregated tables, reject an address another entry already authorizes, and give entries that already share an id their own id on upgrade
 * issue#285: Reject DNS server settings that are not empty or an IP address
 * issue#288: Bind the device and site id in device and site removal
 * issue#290: Report when none of the selected MAC addresses is valid

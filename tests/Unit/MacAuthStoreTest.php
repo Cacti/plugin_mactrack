@@ -29,8 +29,9 @@
 
 require_once dirname(__DIR__) . '/Support/load_function.php';
 
-// mactrack_macauth.php renders the page when it is included, so load only the helper
+// mactrack_macauth.php renders the page when it is included, so load only the helpers
 mactrack_test_load_function('mactrack_macauth.php', 'mactrack_maca_store');
+mactrack_test_load_function('mactrack_macauth.php', 'mactrack_maca_set_authorized');
 
 beforeEach(function () {
 	$GLOBALS['__test_db_calls']        = array();
@@ -39,7 +40,7 @@ beforeEach(function () {
 });
 
 /**
- * The SQL of each statement the helper ran, in order.
+ * The statements the helpers ran, in order, with whitespace collapsed.
  *
  * @return array<int, array{sql: string, params: array}>
  */
@@ -50,31 +51,59 @@ function mactrack_test_maca_writes(): array {
 	));
 }
 
-it('changes the address of an existing entry in place', function () {
+/**
+ * Whether the transaction ended with the given stub.
+ *
+ * @param string $fn db_commit_transaction or db_rollback_transaction.
+ *
+ * @return bool
+ */
+function mactrack_test_maca_ended_with(string $fn): bool {
+	$ends = array_values(array_filter($GLOBALS['__test_db_calls'], static fn ($call) => in_array($call['fn'], ['db_commit_transaction', 'db_rollback_transaction'], true)));
+
+	return count($ends) === 1 && $ends[0]['fn'] === $fn;
+}
+
+it('changes the address of an existing entry in place and moves the authorization', function () {
 	mactrack_test_queue_return('db_fetch_cell_prepared', '');             // no entry owns the new address
 	mactrack_test_queue_return('db_fetch_cell_prepared', '001122334455'); // the entry's current address
 
 	expect(mactrack_maca_store(7, 'AABBCCDDEEFF', 'laptop', 3))->toBe(7);
+	expect(mactrack_test_maca_ended_with('db_commit_transaction'))->toBeTrue();
 
 	$writes = mactrack_test_maca_writes();
 
-	expect($writes)->toHaveCount(3);
+	// The entry update, then revoke and authorize across the three tables.
+	expect($writes)->toHaveCount(11);
 	expect($writes[0]['sql'])->toStartWith('UPDATE mac_track_macauth SET mac_address = ?');
-	expect($writes[0]['sql'])->toEndWith('WHERE mac_id = ?');
-	expect($writes[0]['params'][0])->toBe('AABBCCDDEEFF');
-	expect($writes[0]['params'][4])->toBe(7);
+	expect($writes[0]['sql'])->toEndWith('WHERE mac_id = ? AND mac_address = ?');
+	expect($writes[0]['params'])->toBe(['AABBCCDDEEFF', 'laptop', $writes[0]['params'][2], 3, 7, '001122334455']);
 	expect(array_filter($writes, static fn ($w) => str_contains($w['sql'], 'INSERT')))->toBeEmpty();
 
-	// The old address is no longer authorized unless another entry covers it.
-	expect($writes[1]['sql'])->toContain('SET mtp.authorized = 0');
-	expect($writes[1]['sql'])->toContain('NOT EXISTS');
-	expect($writes[1]['params'])->toBe(['001122334455%']);
+	$revoke = array_slice($writes, 1, 5);
 
-	expect($writes[2]['sql'])->toContain('SET authorized = 1');
-	expect($writes[2]['params'])->toBe(['AABBCCDDEEFF%']);
+	foreach ($revoke as $write) {
+		expect($write['params'])->toBe(['001122334455%', 1]);
+		expect($write['sql'])->toContain('NOT EXISTS');
+	}
+
+	expect($revoke[0]['sql'])->toContain('UPDATE mac_track_ports AS p SET p.authorized = 0');
+	expect($revoke[1]['sql'])->toContain('UPDATE mac_track_temp_ports AS p SET p.authorized = 0');
+	// Aggregated rows merge into an existing twin before the flag flips.
+	expect($revoke[2]['sql'])->toContain('t.count_rec = t.count_rec + s.count_rec');
+	expect($revoke[2]['sql'])->toContain('t.authorized = 0');
+	expect($revoke[3]['sql'])->toStartWith('DELETE s FROM mac_track_aggregated_ports AS s');
+	expect($revoke[4]['sql'])->toContain('SET s.authorized = 0, s.date_last = s.date_last');
+
+	foreach (array_slice($writes, 6) as $write) {
+		expect($write['params'])->toBe(['AABBCCDDEEFF%', 0]);
+		expect($write['sql'])->not->toContain('NOT EXISTS');
+	}
+
+	expect($writes[10]['sql'])->toContain('SET s.authorized = 1');
 });
 
-it('keeps the authorized ports when only the description changes', function () {
+it('only re-authorizes when the address is unchanged', function () {
 	mactrack_test_queue_return('db_fetch_cell_prepared', '7');
 	mactrack_test_queue_return('db_fetch_cell_prepared', 'AABBCCDDEEFF');
 
@@ -82,9 +111,9 @@ it('keeps the authorized ports when only the description changes', function () {
 
 	$writes = mactrack_test_maca_writes();
 
-	expect($writes)->toHaveCount(2);
+	expect($writes)->toHaveCount(6);
 	expect($writes[0]['sql'])->toStartWith('UPDATE mac_track_macauth');
-	expect($writes[1]['sql'])->toContain('SET authorized = 1');
+	expect(array_filter($writes, static fn ($w) => str_contains($w['sql'], 'authorized = 0')))->toBeEmpty();
 });
 
 it('rejects an address that another entry already authorizes', function () {
@@ -101,24 +130,63 @@ it('rejects an address that another entry already authorizes', function () {
 });
 
 it('inserts a new entry and returns its id', function () {
-	mactrack_test_queue_return('db_fetch_cell_prepared', ''); // address not yet authorized
+	mactrack_test_queue_return('db_fetch_cell_prepared', '');   // address not yet authorized
 	mactrack_test_queue_return('db_fetch_cell_prepared', '12'); // id of the inserted row
 
 	expect(mactrack_maca_store(0, 'AABBCC', 'vendor range', 3))->toBe(12);
 
 	$writes = mactrack_test_maca_writes();
 
-	expect($writes)->toHaveCount(2);
+	expect($writes)->toHaveCount(6);
 	expect($writes[0]['sql'])->toStartWith('INSERT INTO mac_track_macauth');
 	expect($writes[0]['params'][0])->toBe('AABBCC');
-	expect($writes[1]['params'])->toBe(['AABBCC%']);
+	expect($writes[1]['params'])->toBe(['AABBCC%', 0]);
 });
 
 it('treats an edit of a removed entry as a new entry', function () {
 	mactrack_test_queue_return('db_fetch_cell_prepared', '');
-	mactrack_test_queue_return('db_fetch_cell_prepared', false); // mac_id 7 no longer exists
+	mactrack_test_queue_return('db_fetch_cell_prepared', ''); // mac_id 7 no longer exists
 	mactrack_test_queue_return('db_fetch_cell_prepared', '13');
 
 	expect(mactrack_maca_store(7, 'AABBCCDDEEFF', 'laptop', 3))->toBe(13);
 	expect(mactrack_test_maca_writes()[0]['sql'])->toStartWith('INSERT INTO mac_track_macauth');
+});
+
+it('saves nothing and changes no port flags when the entry update fails', function () {
+	mactrack_test_queue_return('db_fetch_cell_prepared', '');
+	mactrack_test_queue_return('db_fetch_cell_prepared', '001122334455');
+	mactrack_test_queue_return('db_execute_prepared', false);
+
+	expect(mactrack_maca_store(7, 'AABBCCDDEEFF', 'laptop', 3))->toBe(0);
+	expect(mactrack_test_maca_writes())->toHaveCount(1);
+	expect(mactrack_test_maca_ended_with('db_rollback_transaction'))->toBeTrue();
+});
+
+it('rolls back when the insert fails', function () {
+	mactrack_test_queue_return('db_fetch_cell_prepared', '');
+	mactrack_test_queue_return('db_execute_prepared', false);
+
+	expect(mactrack_maca_store(0, 'AABBCC', 'vendor range', 3))->toBe(0);
+	expect(mactrack_test_maca_writes())->toHaveCount(1);
+	expect(mactrack_test_maca_ended_with('db_rollback_transaction'))->toBeTrue();
+});
+
+it('rolls back when a port flag update fails', function () {
+	mactrack_test_queue_return('db_fetch_cell_prepared', '7');
+	mactrack_test_queue_return('db_fetch_cell_prepared', 'AABBCCDDEEFF');
+	mactrack_test_queue_return('db_execute_prepared', true);  // entry update
+	mactrack_test_queue_return('db_execute_prepared', false); // mac_track_ports
+
+	expect(mactrack_maca_store(7, 'AABBCCDDEEFF', 'renamed', 3))->toBe(0);
+	expect(mactrack_test_maca_writes())->toHaveCount(2);
+	expect(mactrack_test_maca_ended_with('db_rollback_transaction'))->toBeTrue();
+});
+
+it('rolls back when the commit fails', function () {
+	mactrack_test_queue_return('db_fetch_cell_prepared', '7');
+	mactrack_test_queue_return('db_fetch_cell_prepared', 'AABBCCDDEEFF');
+	mactrack_test_queue_return('db_commit_transaction', false);
+
+	expect(mactrack_maca_store(7, 'AABBCCDDEEFF', 'renamed', 3))->toBe(0);
+	expect(array_column($GLOBALS['__test_db_calls'], 'fn'))->toContain('db_rollback_transaction');
 });
