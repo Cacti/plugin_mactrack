@@ -1617,12 +1617,12 @@ msgstr "Die folgende Anzahl von Datensätzen wurde aus der Datenbank entfernt: %
 #: mactrack_utilities.php
 #, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
-msgstr "Die folgende Anzahl von Datensätzen wurde aus der verschärften Tabelle entfernt: %s"
+msgstr "Die folgende Anzahl von Datensätzen wurde aus der aggregierten Tabelle entfernt: %s"
 
 #: mactrack_utilities.php
 #, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
-msgstr "Die folgende Anzahl von Datensätzen wurde aus der verschärften Tabelle entfernt: %s.  Und %s Datensätze werden hinzugefügt."
+msgstr "Die folgende Anzahl von Datensätzen wurde aus der aggregierten Tabelle entfernt: %s.  Und %s Datensätze werden hinzugefügt."
 
 #: mactrack_utilities.php
 msgid "Mactrack Scan Date Rebuild Results"

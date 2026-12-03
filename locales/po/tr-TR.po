@@ -1617,12 +1617,12 @@ msgstr "Aşağıdaki kayıt sayısı veritabanından kaldırıldı: %s"
 #: mactrack_utilities.php
 #, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
-msgstr "Aşağıdaki tablo, birleştirilen tablodan kaldırıldı: %s"
+msgstr "Birleştirilmiş tablodan aşağıdaki sayıda kayıt kaldırıldı: %s"
 
 #: mactrack_utilities.php
 #, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
-msgstr "Aşağıdaki tablo, birleştirilen tablodan kaldırıldı: %s. Ve %s kayıtları eklenecek."
+msgstr "Birleştirilmiş tablodan aşağıdaki sayıda kayıt kaldırıldı: %s. Ve %s kayıt eklenecek."
 
 #: mactrack_utilities.php
 msgid "Mactrack Scan Date Rebuild Results"

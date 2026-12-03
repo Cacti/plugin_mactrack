@@ -1617,12 +1617,12 @@ msgstr "निम्नलिखित रिकॉर्ड्स को डे
 #: mactrack_utilities.php
 #, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
-msgstr "निम्न तालिका से निम्न संख्या को हटा दिया गया है: %s"
+msgstr "एकत्रित तालिका से निम्नलिखित संख्या में रिकॉर्ड हटा दिए गए हैं: %s"
 
 #: mactrack_utilities.php
 #, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
-msgstr "निम्न तालिका से निम्न संख्या को हटा दिया गया है: %s। और %s रिकॉर्ड जोड़े जाएंगे।"
+msgstr "एकत्रित तालिका से निम्नलिखित संख्या में रिकॉर्ड हटा दिए गए हैं: %s। और %s रिकॉर्ड जोड़े जाएंगे।"
 
 #: mactrack_utilities.php
 msgid "Mactrack Scan Date Rebuild Results"
