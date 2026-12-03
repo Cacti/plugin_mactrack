@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-18 18:36+0000\n"
+"POT-Creation-Date: 2026-12-03 00:08-0500\n"
 "PO-Revision-Date: 2026-11-26 18:57+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Serbian <developers@cacti.net>\n"
@@ -1169,6 +1169,11 @@ msgstr "Кликните на 'Настави' да бисте обрисали 
 
 #: mactrack_macauth.php
 #, php-format
+msgid "The MAC Address %s is already authorized."
+msgstr ""
+
+#: mactrack_macauth.php
+#, php-format
 msgid "Mactrack MacAuth [edit: %s]"
 msgstr "Mactrack MacAuth [уреди: %s]"
 
@@ -1608,13 +1613,15 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "Следећи број записа је уклоњен из базе података: %s"
 
 #: mactrack_utilities.php
-#, php-format
-msgid "The following number of records have been removed from the aggergated table: %s"
+#, fuzzy, php-format
+#| msgid "The following number of records have been removed from the aggergated table: %s"
+msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "Следећи број записа је уклоњен из агрегиране табеле: %s"
 
 #: mactrack_utilities.php
-#, php-format
-msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, fuzzy, php-format
+#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "Следећи број записа је уклоњен из агрегиране табеле: %s. И биће додато %s записа."
 
 #: mactrack_utilities.php
