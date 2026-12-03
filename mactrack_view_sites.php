@@ -229,7 +229,7 @@ function mactrack_sites_request_validation(): void {
 			],
 	];
 
-	validate_store_request_vars($filters, 'sess_mtv_sites');
+	mactrack_validate_store_request_vars($filters, 'sess_mtv_sites');
 	// ================= input validation =================
 }
 

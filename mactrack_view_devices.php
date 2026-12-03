@@ -100,7 +100,7 @@ function mactrack_device_request_validation(): void {
 			],
 	];
 
-	validate_store_request_vars($filters, 'sess_mtv_devices');
+	mactrack_validate_store_request_vars($filters, 'sess_mtv_devices');
 	// ================= input validation =================
 }
 

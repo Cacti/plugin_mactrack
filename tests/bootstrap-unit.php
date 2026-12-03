@@ -748,13 +748,45 @@ if (!function_exists('get_request_var')) {
 
 if (!function_exists('get_nfilter_request_var')) {
 	/**
-	 * Test stub standing in for Cacti core's get_nfilter_request_var(). Ignores the request store.
+	 * Test stub standing in for Cacti core's get_nfilter_request_var(). Reads $GLOBALS['__test_request_vars'] without validation.
 	 *
-	 * @param string $name Request variable name.
-	 * @return string Always an empty string.
+	 * @param string $name    Request variable name.
+	 * @param mixed  $default Value to return when the variable is unset.
+	 * @return mixed The stored value, or $default when unset.
 	 */
-	function get_nfilter_request_var($name) {
-		return '';
+	function get_nfilter_request_var($name, $default = '') {
+		return $GLOBALS['__test_request_vars'][$name] ?? $default;
+	}
+}
+
+if (!function_exists('validate_store_request_vars')) {
+	/**
+	 * Test stub standing in for Cacti core's validate_store_request_vars(). Filters each set request variable,
+	 * applies defaults, and stores values in the session. Keeps core 1.2's loose comparison with '0', which
+	 * replaces zero-only strings such as "00" with '0'.
+	 *
+	 * @param array  $filters     Filter definitions.
+	 * @param string $sess_prefix Session prefix.
+	 * @return void
+	 */
+	function validate_store_request_vars($filters, $sess_prefix = '') {
+		foreach ($filters as $variable => $options) {
+			if (!isset($GLOBALS['__test_request_vars'][$variable])) {
+				$value = $options['default'] ?? '';
+			} elseif ($GLOBALS['__test_request_vars'][$variable] == '0') {
+				$value = '0';
+			} elseif (isset($options['options'])) {
+				$value = filter_var($GLOBALS['__test_request_vars'][$variable], $options['filter'], $options['options']);
+			} else {
+				$value = filter_var($GLOBALS['__test_request_vars'][$variable], $options['filter']);
+			}
+
+			$GLOBALS['__test_request_vars'][$variable] = $value;
+
+			if ($sess_prefix != '') {
+				$_SESSION[$sess_prefix . '_' . $variable] = $value;
+			}
+		}
 	}
 }
 

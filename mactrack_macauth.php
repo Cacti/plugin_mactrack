@@ -544,7 +544,7 @@ function mactrack_maca(): void {
 			]
 	];
 
-	validate_store_request_vars($filters, 'sess_mt_maca');
+	mactrack_validate_store_request_vars($filters, 'sess_mt_maca');
 	// ================= input validation =================
 
 	$rows = plugin_get_rows_per_page();

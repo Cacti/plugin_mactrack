@@ -2503,6 +2503,50 @@ function xform_mac_address($mac_address): string {
 }
 
 /**
+ * Wraps Cacti's validate_store_request_vars() and keeps text filters made only
+ * of zeros ("00", "000", "0.0") intact. Cacti 1.2 compares each request value
+ * to '0' loosely, so PHP treats those strings as numeric zero and stores '0'
+ * in their place, which made a MAC filter of "00" match any single zero.
+ *
+ * @param array<string, array<string, mixed>> $filters     The filter definitions.
+ * @param string                              $sess_prefix The session prefix.
+ *
+ * @return void
+ */
+function mactrack_validate_store_request_vars(array $filters, string $sess_prefix = ''): void {
+	$zeros = [];
+
+	foreach ($filters as $variable => $options) {
+		if (!isset($options['filter']) || !in_array($options['filter'], [FILTER_CALLBACK, FILTER_DEFAULT], true)) {
+			continue;
+		}
+
+		$raw = get_nfilter_request_var($variable, null);
+
+		if (is_string($raw) && $raw !== '0' && $raw == '0') {
+			$zeros[$variable] = $raw;
+		}
+	}
+
+	validate_store_request_vars($filters, $sess_prefix);
+
+	if (isset_request_var('clear')) {
+		return;
+	}
+
+	foreach ($zeros as $variable => $raw) {
+		$options = $filters[$variable];
+		$value   = (string) (isset($options['options']) ? filter_var($raw, $options['filter'], $options['options']) : filter_var($raw, $options['filter']));
+
+		set_request_var($variable, $value);
+
+		if ($sess_prefix != '') {
+			$_SESSION[$options['session'] ?? $sess_prefix . '_' . $variable] = $value;
+		}
+	}
+}
+
+/**
  * Preserve printable port-description punctuation used by switches while
  * rejecting control characters and unbounded request values.
  *
@@ -5236,6 +5280,58 @@ function mactrack_display_hours($value): string {
 }
 
 /**
+ * Parses the "Key:value Key:value" string the poller stores in the
+ * stats_mactrack setting into a key => value map. Splitting on any run of
+ * whitespace tolerates the trailing space older pollers wrote.
+ *
+ * @param string $stats The stored stats string.
+ *
+ * @return array<string, string> The parsed values keyed by stat name.
+ */
+function mactrack_parse_stats(string $stats): array {
+	$values = [];
+
+	foreach (preg_split('/\s+/', trim($stats), -1, PREG_SPLIT_NO_EMPTY) as $pair) {
+		$parts = explode(':', $pair, 2);
+
+		if (count($parts) == 2 && $parts[0] !== '') {
+			$values[$parts[0]] = $parts[1];
+		}
+	}
+
+	return $values;
+}
+
+/**
+ * Restores mac_track_vlans rows for VLANs that stored MAC history still uses.
+ * The poller used to drop a VLAN as soon as one scan missed it, which left
+ * those VLANs out of the MAC view's VLAN filter. Runs once per install.
+ *
+ * @return void
+ */
+function mactrack_backfill_vlans(): void {
+	if (read_config_option('mt_vlans_backfilled', true) == 'on') {
+		return;
+	}
+
+	foreach (['mac_track_ports', 'mac_track_aggregated_ports'] as $table) {
+		$result = db_execute('INSERT IGNORE INTO mac_track_vlans
+			(vlan_id, site_id, device_id, vlan_name, present)
+			SELECT vlan_id, site_id, device_id, MAX(vlan_name), 0
+			FROM ' . $table . "
+			WHERE vlan_id REGEXP '^[0-9]+\$'
+			GROUP BY vlan_id, site_id, device_id");
+
+		// Leave the flag unset so the next poller run retries.
+		if ($result === false) {
+			return;
+		}
+	}
+
+	set_config_option('mt_vlans_backfilled', 'on');
+}
+
+/**
  * Renders a summary status box showing whether MacTrack scanning is
  * currently running (with process count and progress) or idle (with
  * last run duration, process/device counts from the last recorded run,
@@ -5259,20 +5355,18 @@ function mactrack_display_stats(): void {
 	$proc  = __('N/A', 'mactrack');
 	$devs  = __('N/A', 'mactrack');
 
-	if ($mactrack_stats != '') {
-		$stats = explode(' ', $mactrack_stats);
+	$stats = mactrack_parse_stats((string) $mactrack_stats);
 
-		if (cacti_sizeof($stats) == 3) {
-			$time = explode(':', $stats[0]);
-			$time = $time[1];
-			$time = round((float) $time, 1);
+	if (isset($stats['Time'])) {
+		$time = round((float) $stats['Time'], 1);
+	}
 
-			$proc = explode(':', $stats[1]);
-			$proc = $proc[1];
+	if (isset($stats['ConcurrentProcesses'])) {
+		$proc = $stats['ConcurrentProcesses'];
+	}
 
-			$devs = explode(':', $stats[2]);
-			$devs = $devs[1];
-		}
+	if (isset($stats['Devices'])) {
+		$devs = $stats['Devices'];
 	}
 
 	if ($processes > 0) {

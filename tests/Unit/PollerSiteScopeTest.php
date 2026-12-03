@@ -32,7 +32,9 @@ it('scopes the VLAN and aggregated resets to the scanned site', function () {
 
 	expect($src)->toContain("\$site_where = \$site_id > 0 ? ' AND site_id = ?' : '';");
 	expect($src)->toContain("db_execute_prepared(\"UPDATE mac_track_vlans SET present='0' WHERE 1=1\$site_where\", \$site_params);");
-	expect($src)->toContain("db_execute_prepared(\"DELETE FROM mac_track_vlans WHERE present='0'\$site_where\", \$site_params);");
+	expect($src)->toContain("db_execute_prepared(\"DELETE FROM mac_track_vlans WHERE present='0'\$site_where AND NOT EXISTS (");
+	expect($src)->toContain('WHERE mtp.device_id = mac_track_vlans.device_id AND mtp.vlan_id = CAST(mac_track_vlans.vlan_id AS CHAR)');
+	expect($src)->toContain('WHERE mtap.device_id = mac_track_vlans.device_id AND mtap.vlan_id = CAST(mac_track_vlans.vlan_id AS CHAR)');
 	expect($src)->not->toContain("db_execute(\"UPDATE mac_track_vlans SET present='0'\")");
 	expect($src)->not->toContain("db_execute('UPDATE mac_track_aggregated_ports SET active_last=0')");
 });
