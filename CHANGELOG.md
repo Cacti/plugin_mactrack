@@ -27,18 +27,22 @@ installation guidance and source-checked behavior.
 * security: Safely quote ignored-interface regexes and normalize interface report filters
 * security: Validate and escape MAC bulk-action form values before rendering
 * security: Validate canonical local-file paths for OUI database imports
+* issue#241: Link the README to the MacTrack page in the Cacti documentation instead of the retired repository wiki
 * issue#246: Fix Cisco device collection
 * issue#248: Cacti process control, terminate dns resolvet when is nothing to do
 * issue#250: Disable automatic MIBs load
+* issue#276: Update a MAC authorization in place when its address is edited instead of adding a second entry with the same id, reject an address another entry already authorizes, and return to the saved entry after saving
 * issue#285: Reject DNS server settings that are not empty or an IP address
 * issue#288: Bind the device and site id in device and site removal
 * issue#290: Report when none of the selected MAC addresses is valid
 * issue#292: Compare the interfaces report site filter with '-1'
 * issue#293: Look up a MAC revoke selection in one query
 * issue#295: Remove stale scanner process entries in one delete keyed on the device
+* issue#306: Remove the empty mactrack_ajax.php endpoint and its realm entry, correct the 'aggregated' spelling in Utilities, and make locales/build_gettext.sh read the version from INFO and run with BSD tools
 * issue#317: Leave the SNMP community string, auth password and privacy passphrase out of the device export; an import keeps the stored values, and a new install needs them entered
 * issue#349: Keep punctuation in the port name filter
 * issue#350: Leave an empty hardware address empty
+* issue#351: Remove the top_header_tabs hook that no Cacti release fires, the track_errors handling that PHP 8 removed, and graph template hash globals that Cacti never defines
 * issue#353: Stop re-querying addresses that have no PTR record
 * issue#355: Keep compressed IPv6 text intact instead of reading it as hexadecimal IPv4
 * issue#356: Convert binary IP addresses before trimming, so a final whitespace byte is kept
@@ -48,6 +52,7 @@ installation guidance and source-checked behavior.
 * issue#399: Preserve unpadded SNMP MAC octets and the final OUI vendor record, apply the DNS timeout in milliseconds, keep a positive resolver lease, and tolerate CLI builds without pcntl
 * issue#399: Claim scanner process rows without replacing a running scan, remove only the owning scanner's row, refresh enable/disable rows, and retain hostnames in disable logs
 * issue#399: MacAuth report mail now honors its configured frequency; binary SNMP MACs are decoded as hexadecimal, so old incorrectly formatted sightings no longer match new scans
+* issue#399: Match ArpWatch entries to scanned MACs when a MAC address delimiter is configured
 * issue#426: Keep completed scans in production when an interrupted partition exchange is retried, and preserve staging after failed recovery reads or cleanup
 * issue#430: Preserve aggregate sighting timestamps and unscanned devices, retain Layer 2 sightings without current ARP data, and identify older observations in the MAC report
 * issue#432: Correct device collection, poller scheduling and process cleanup, MAC and ARP views, OUI prefixes and MacWatch notification handling

@@ -6,11 +6,11 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Cacti\n"
+"Project-Id-Version: Cacti 5.1\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-18 18:36+0000\n"
+"POT-Creation-Date: 2026-12-03 00:08-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Last-Translator: Cacti Developers <developers@cacti.net>\n"
+"Last-Translator: Cacti Developers <developers@cacti.net>>\n"
 "Language-Team: Cacti Developers <developers@cacti.net>\n"
 "Language: \n"
 "MIME-Version: 1.0\n"
@@ -1170,6 +1170,11 @@ msgstr ""
 
 #: mactrack_macauth.php
 #, php-format
+msgid "The MAC Address %s is already authorized."
+msgstr ""
+
+#: mactrack_macauth.php
+#, php-format
 msgid "Mactrack MacAuth [edit: %s]"
 msgstr ""
 
@@ -1610,12 +1615,12 @@ msgstr ""
 
 #: mactrack_utilities.php
 #, php-format
-msgid "The following number of records have been removed from the aggergated table: %s"
+msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr ""
 
 #: mactrack_utilities.php
 #, php-format
-msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr ""
 
 #: mactrack_utilities.php

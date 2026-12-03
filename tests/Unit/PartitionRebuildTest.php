@@ -1286,7 +1286,7 @@ describe('history changes during a rebuild', function () {
 		$util = file_get_contents($root . '/mactrack_utilities.php');
 		$upgr = file_get_contents($root . '/cli/upgrade_database.php');
 
-		expect($auth)->toContain('mactrack_partition_history_run(function () use (&$mac_id, $save, $mac_address): void {');
+		expect($auth)->toContain('mactrack_partition_history_run(function () use (&$saved, $mac_id, $mac_address, $description): void {');
 		expect($util)->toContain("if (!mactrack_partition_history_begin()) {");
 
 		foreach (['mactrack_utilities_truncate_ports_table', 'mactrack_utilities_rebuild_scan_dates', 'mactrack_utilities_purge_aggregated_data', 'mactrack_utilities_recreate_aggregated_data'] as $action) {

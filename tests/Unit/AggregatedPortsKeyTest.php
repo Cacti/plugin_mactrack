@@ -385,7 +385,7 @@ final class AggregatedPortsKeyTest extends TestCase {
 		mactrack_test_queue_return('db_fetch_row', ['version' => $info['version'], 'status' => 1]);
 		// Realms already cover every file, so the inline realm repair is skipped.
 		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'FROM plugin_realms', [
-			['file' => 'mactrack_view_dashboard.php,mactrack_view_ips.php,mactrack_view_arp.php,mactrack_view_macs.php,mactrack_view_dot1x.php,mactrack_view_sites.php,mactrack_view_devices.php,mactrack_view_interfaces.php,mactrack_view_graphs.php,mactrack_ajax.php,mactrack_ajax_admin.php,mactrack_devices.php,mactrack_snmp.php,mactrack_sites.php,mactrack_device_types.php,mactrack_utilities.php,mactrack_macwatch.php,mactrack_macauth.php,mactrack_vendormacs.php'],
+			['file' => 'mactrack_view_dashboard.php,mactrack_view_ips.php,mactrack_view_arp.php,mactrack_view_macs.php,mactrack_view_dot1x.php,mactrack_view_sites.php,mactrack_view_devices.php,mactrack_view_interfaces.php,mactrack_view_graphs.php,mactrack_ajax_admin.php,mactrack_devices.php,mactrack_snmp.php,mactrack_sites.php,mactrack_device_types.php,mactrack_utilities.php,mactrack_macwatch.php,mactrack_macauth.php,mactrack_vendormacs.php'],
 		]);
 		self::givenKey(self::keyRows(0));
 

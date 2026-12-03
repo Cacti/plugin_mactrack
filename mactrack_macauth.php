@@ -73,13 +73,7 @@ function form_save(): void {
 			get_nfilter_request_var('mac_address'),
 			get_nfilter_request_var('description'));
 
-		if ($mac_id) {
-			raise_message(1);
-		} else {
-			raise_message(2);
-		}
-
-		header('Location: mactrack_macauth.php?action=edit&id=' . (empty($mac_id) ? get_request_var('mac_id') : $mac_id));
+		header('Location: mactrack_macauth.php?action=edit&mac_id=' . (empty($mac_id) ? get_request_var('mac_id') : $mac_id));
 	}
 }
 
@@ -209,32 +203,99 @@ function form_actions(): void {
  * @return int The saved mac_id, or 0 if validation/save failed.
  */
 function api_mactrack_maca_save($mac_id, $mac_address, $description): int {
-	$save['mac_id']      = $mac_id;
 	// stored as the scanners store MACs; a prefix authorizes a range
-	$mac_address         = mactrack_normalize_mac((string) $mac_address);
-	$save['mac_address'] = form_input_validate($mac_address, 'mac_address', '^[0-9A-F]{1,12}$', false, 3);
-	$save['description'] = form_input_validate($description, 'description', '', false, 3);
-	$save['added_date']  = date('Y-m-d H:i:s');
-	$save['added_by']    = $_SESSION['sess_user_id'];
+	$mac_address = mactrack_normalize_mac((string) $mac_address);
+	$mac_address = form_input_validate($mac_address, 'mac_address', '^[0-9A-F]{1,12}$', false, 3);
+	$description = form_input_validate($description, 'description', '', false, 3);
 
-	$mac_id = 0;
+	$saved = 0;
 
 	if (!is_error_message()) {
 		// History is not changed while the port and IP tables are being rebuilt.
-		mactrack_partition_history_run(function () use (&$mac_id, $save, $mac_address): void {
-			$mac_id = sql_save($save, 'mac_track_macauth', 'mac_address', false);
+		mactrack_partition_history_run(function () use (&$saved, $mac_id, $mac_address, $description): void {
+			$saved = mactrack_maca_store((int) $mac_id, (string) $mac_address, (string) $description, (int) $_SESSION['sess_user_id']);
 
-			if ($mac_id) {
-				db_execute_prepared('UPDATE mac_track_ports
-					SET authorized=1
-					WHERE mac_address LIKE ?',
-					[$mac_address . '%']);
-
-				raise_message(1);
-			} else {
-				raise_message(2);
-			}
+			raise_message($saved ? 1 : 2);
 		});
+	}
+
+	return $saved;
+}
+
+/**
+ * Writes one MAC authorization and refreshes the authorized flag on the
+ * port history it covers.
+ *
+ * mac_track_macauth is keyed on mac_address, so an edit that changes the
+ * address must update the existing row by mac_id; saving it by address
+ * would add a second row that reuses the same mac_id. An address that is
+ * already authorized by another entry is rejected.
+ *
+ * @param int    $mac_id      Existing entry id, or 0 for a new entry.
+ * @param string $mac_address Normalized MAC address or prefix.
+ * @param string $description Free-form description.
+ * @param int    $user_id     The user saving the entry.
+ *
+ * @return int The entry's mac_id, or 0 when nothing was saved.
+ */
+function mactrack_maca_store(int $mac_id, string $mac_address, string $description, int $user_id): int {
+	$owner = (int) db_fetch_cell_prepared('SELECT mac_id
+		FROM mac_track_macauth
+		WHERE mac_address = ?',
+		[$mac_address]);
+
+	$old_address = $mac_id > 0 ? db_fetch_cell_prepared('SELECT mac_address
+		FROM mac_track_macauth
+		WHERE mac_id = ?',
+		[$mac_id]) : '';
+
+	if ($old_address === '' || $old_address === false || $old_address === null) {
+		$mac_id = 0;
+	}
+
+	if ($owner > 0 && $owner !== $mac_id) {
+		raise_message('mactrack_maca_exists', __('The MAC Address %s is already authorized.', $mac_address, 'mactrack'), MESSAGE_LEVEL_ERROR);
+
+		return 0;
+	}
+
+	$added_date = date('Y-m-d H:i:s');
+
+	if ($mac_id > 0) {
+		db_execute_prepared('UPDATE mac_track_macauth
+			SET mac_address = ?, description = ?, added_date = ?, added_by = ?
+			WHERE mac_id = ?',
+			[$mac_address, $description, $added_date, $user_id, $mac_id]);
+
+		if ($old_address !== $mac_address) {
+			// Only clear ports that no remaining entry still authorizes.
+			db_execute_prepared("UPDATE mac_track_ports AS mtp
+				SET mtp.authorized = 0
+				WHERE mtp.mac_address LIKE ?
+				AND NOT EXISTS (
+					SELECT 1
+					FROM mac_track_macauth AS mtm
+					WHERE mtp.mac_address LIKE CONCAT(mtm.mac_address, '%')
+				)",
+				[$old_address . '%']);
+		}
+	} else {
+		db_execute_prepared('INSERT INTO mac_track_macauth
+			(mac_address, description, added_date, added_by)
+			VALUES (?, ?, ?, ?)',
+			[$mac_address, $description, $added_date, $user_id]);
+
+		$mac_id = (int) db_fetch_cell_prepared('SELECT mac_id
+			FROM mac_track_macauth
+			WHERE mac_address = ?',
+			[$mac_address]);
+	}
+
+	if ($mac_id > 0) {
+		db_execute_prepared('UPDATE mac_track_ports
+			SET authorized = 1
+			WHERE mac_address LIKE ?',
+			[$mac_address . '%']);
 	}
 
 	return $mac_id;

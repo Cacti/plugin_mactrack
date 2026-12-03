@@ -77,15 +77,13 @@ if (is_numeric($collect_frequency)) {
 // Disable Mib File Loading
 putenv('MIBS=:');
 
-global $config, $debug, $web, $track_errors;
+global $config, $debug, $web;
 
 // initialize variables
 $site_id = 0;
 $debug   = false;
 $force   = false;
 $web     = false;
-
-$track_errors = 0;
 
 // process calling arguments
 $parms = $_SERVER['argv'];
@@ -409,38 +407,22 @@ if (function_exists('unregister_process')) {
 exit(0);
 
 /**
- * Disables PHP's track_errors ini setting and installs
- * mactrack_error_handler() as the active error handler, so that
+ * Installs mactrack_error_handler() as the active error handler, so that
  * subsequent errors are routed through MacTrack's own logging instead
  * of the default handler.
  *
  * @return void
- *
- * @global bool|string &$track_errors Receives the previous
- *                                   track_errors ini value, for later
- *                                   restoration by errors_restore().
  */
 function errors_disable(): void {
-	global $track_errors;
-	$track_errors = ini_get('track_errors');
-	ini_set('track_errors', 0);
-
 	set_error_handler('mactrack_error_handler');
 }
 
 /**
- * Restores the track_errors ini setting saved by errors_disable() and
- * reinstates PHP's previous error handler.
+ * Reinstates the error handler that was active before errors_disable().
  *
  * @return void
- *
- * @global bool|string $track_errors The previous track_errors ini
- *                                  value saved by errors_disable().
  */
 function errors_restore(): void {
-	global $track_errors;
-	ini_set('track_errors', $track_errors);
-
 	restore_error_handler();
 }
 
@@ -524,13 +506,14 @@ function mactrack_error_handler($level, $message, $file, $line, $context = []) {
  * Parses one arp.dat line: MAC, IP address, timestamp and, when known,
  * the host name, separated by tabs.
  *
- * @param string $line  The line as read, with its newline.
- * @param string $delim The separator to put between MAC octets.
+ * @param string $line The line as read, with its newline.
  *
- * @return array{mac: string, ip: string, dns: string}|null The entry, or
+ * @return array{mac: string, ip: string, dns: string}|null The entry, with
+ *                                                          the MAC in the stored form (12 upper-case hex digits,
+ *                                                          no separators) so it matches mac_track_temp_ports, or
  *                                                          null for a blank or malformed line.
  */
-function mactrack_parse_arpwatch_line(string $line, string $delim): ?array {
+function mactrack_parse_arpwatch_line(string $line): ?array {
 	$fields = explode("\t", trim($line));
 
 	if (count($fields) < 2) {
@@ -552,7 +535,7 @@ function mactrack_parse_arpwatch_line(string $line, string $delim): ?array {
 	}
 
 	return [
-		'mac' => implode($delim, $octets),
+		'mac' => implode('', $octets),
 		'ip'  => $fields[1],
 		'dns' => trim($fields[3] ?? ''),
 	];
@@ -771,7 +754,6 @@ function collect_mactrack_data($start, $site_id = 0): void {
 		// grab arpwatch data
 		if (read_config_option('mt_arpwatch') == 'on') {
 			$arp_db     = read_config_option('mt_arpwatch_path');
-			$delim      = read_config_option('mt_mac_delim');
 			$mac_ip_dns = [];
 
 			if (file_exists($arp_db)) {
@@ -781,7 +763,7 @@ function collect_mactrack_data($start, $site_id = 0): void {
 					while (!feof($arp_dat)) {
 						$line = fgets($arp_dat, 4096);
 
-						$entry = $line === false ? null : mactrack_parse_arpwatch_line($line, (string) $delim);
+						$entry = $line === false ? null : mactrack_parse_arpwatch_line($line);
 
 						if ($entry !== null) {
 							$mac_ip_dns[$entry['mac']]['ip']  = $entry['ip'];

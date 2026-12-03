@@ -69,6 +69,18 @@ it('runs the upgrade housekeeping and prune on a version drift', function () {
 
 	expect($vendors)->toHaveCount(1);
 	expect($vendors[0]['params'])->toBe(['525400', 'Virtual/KVM Host', '']);
+
+	// The never-fired top_header_tabs hook and the tombstoned
+	// mactrack_ajax.php realm entry are cleaned up on upgrade.
+	$cleanup = array_values(array_filter($GLOBALS['__test_db_calls'], function ($call) {
+		return $call['fn'] === 'db_execute_prepared'
+			&& (strpos($call['sql'], 'DELETE FROM plugin_hooks') !== false || strpos($call['sql'], 'UPDATE plugin_realms') !== false);
+	}));
+
+	expect($cleanup)->toHaveCount(2);
+	expect($cleanup[0]['params'])->toBe(['mactrack', 'top_header_tabs']);
+	expect($cleanup[1]['sql'])->toContain("',mactrack_ajax.php,'");
+	expect($cleanup[1]['params'])->toBe(['mactrack']);
 });
 
 it('reinstalls hooks and upgrades the schema when the plugin is not yet recorded', function () {
