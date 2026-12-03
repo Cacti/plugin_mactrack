@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-18 18:36+0000\n"
+"POT-Creation-Date: 2026-12-03 00:08-0500\n"
 "PO-Revision-Date: 2026-11-28 02:00+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Latvian <https://translate.cacti.net/projects/cacti/mactrack/lv/>\n"
@@ -1170,6 +1170,11 @@ msgstr "Vai noklikšķināt uz 'Turpināt', lai dzēstu šādas autorizētās MA
 
 #: mactrack_macauth.php
 #, php-format
+msgid "The MAC Address %s is already authorized."
+msgstr ""
+
+#: mactrack_macauth.php
+#, php-format
 msgid "Mactrack MacAuth [edit: %s]"
 msgstr "MacTrack MacAuth [rediģēt: %s]"
 
@@ -1609,13 +1614,15 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "No datubāzes tika noņemts šāds ierakstu skaits: %s"
 
 #: mactrack_utilities.php
-#, php-format
-msgid "The following number of records have been removed from the aggergated table: %s"
+#, fuzzy, php-format
+#| msgid "The following number of records have been removed from the aggergated table: %s"
+msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "No agregētās tabulas tika noņemts šāds ierakstu skaits: %s"
 
 #: mactrack_utilities.php
-#, php-format
-msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, fuzzy, php-format
+#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "No agregētās tabulas tika noņemts šāds ierakstu skaits: %s. Un tiks pievienoti %s ieraksti."
 
 #: mactrack_utilities.php
