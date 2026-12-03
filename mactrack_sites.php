@@ -257,7 +257,7 @@ function mactrack_site_validate_req_vars(): void {
 			]
 	];
 
-	validate_store_request_vars($filters, 'sess_mt_sites');
+	mactrack_validate_store_request_vars($filters, 'sess_mt_sites');
 	// ================= input validation =================
 }
 

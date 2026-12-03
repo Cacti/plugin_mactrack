@@ -112,7 +112,7 @@ function mactrack_view_ips_validate_request_vars(): void {
 			]
 	];
 
-	validate_store_request_vars($filters, 'sess_mtv_arp');
+	mactrack_validate_store_request_vars($filters, 'sess_mtv_arp');
 	// ================= input validation =================
 }
 

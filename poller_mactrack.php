@@ -1067,7 +1067,22 @@ function collect_mactrack_data($start, $site_id = 0): void {
 			FROM mac_track_temp_ports
 			ON DUPLICATE KEY UPDATE vlan_name=VALUES(vlan_name), present=VALUES(present);");
 
-		db_execute_prepared("DELETE FROM mac_track_vlans WHERE present='0'$site_where", $site_params);
+		mactrack_backfill_vlans();
+
+		// Keep a VLAN this scan missed while stored MAC history still uses it, so
+		// the MAC view can still filter that history by VLAN.
+		db_execute_prepared("DELETE FROM mac_track_vlans
+			WHERE present='0'$site_where
+			AND NOT EXISTS (
+				SELECT 1 FROM mac_track_ports AS mtp
+				WHERE mtp.device_id = mac_track_vlans.device_id
+				AND mtp.vlan_id = CAST(mac_track_vlans.vlan_id AS CHAR)
+			)
+			AND NOT EXISTS (
+				SELECT 1 FROM mac_track_aggregated_ports AS mtap
+				WHERE mtap.device_id = mac_track_vlans.device_id
+				AND mtap.vlan_id = CAST(mac_track_vlans.vlan_id AS CHAR)
+			)", $site_params);
 
 		mactrack_debug('MAC VLANs in VLAN Table Updated.');
 
@@ -1446,7 +1461,7 @@ function log_mactrack_statistics($type = 'collect'): void {
 		$cacti_stats = sprintf(
 			'Time:%01.4f ' .
 			'ConcurrentProcesses:%s ' .
-			'Devices:%s ',
+			'Devices:%s',
 			round($end - $start,4),
 			$concurrent_processes,
 			$devices);

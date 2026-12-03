@@ -646,7 +646,7 @@ function mactrack_snmp(): void {
 			]
 	];
 
-	validate_store_request_vars($filters, 'sess_mt_snmp');
+	mactrack_validate_store_request_vars($filters, 'sess_mt_snmp');
 	// ================= input validation =================
 
 	if (get_request_var('rows') == '-1') {

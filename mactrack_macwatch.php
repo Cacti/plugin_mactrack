@@ -392,7 +392,7 @@ function mactrack_macw(): void {
 			]
 	];
 
-	validate_store_request_vars($filters, 'sess_mt_macw');
+	mactrack_validate_store_request_vars($filters, 'sess_mt_macw');
 	// ================= input validation =================
 
 	$rows = plugin_get_rows_per_page();

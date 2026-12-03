@@ -522,7 +522,7 @@ function mactrack_view_macs_validate_request_vars(): void {
 			]
 	];
 
-	validate_store_request_vars($filters, 'sess_mtv_macs');
+	mactrack_validate_store_request_vars($filters, 'sess_mtv_macs');
 	// ================= input validation =================
 }
 
@@ -1419,7 +1419,7 @@ function mactrack_mac_filter(): void {
 
 			if (get_request_var('vlan') == $vlan['vlan_id']) {
 				print ' selected';
-			} print '>' . $vlan['vlan_name'] . '</option>';
+			} print '>' . html_escape($vlan['vlan_name']) . '</option>';
 		}
 	}
 	?>

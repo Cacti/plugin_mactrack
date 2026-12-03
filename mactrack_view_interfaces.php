@@ -287,7 +287,7 @@ function mactrack_interfaces_request_validation(): void {
 			],
 	];
 
-	validate_store_request_vars($filters, 'sess_mtv_int');
+	mactrack_validate_store_request_vars($filters, 'sess_mtv_int');
 	// ================= input validation =================
 }
 
