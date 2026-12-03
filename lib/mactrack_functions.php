@@ -2536,11 +2536,7 @@ function mactrack_validate_store_request_vars(array $filters, string $sess_prefi
 
 	foreach ($zeros as $variable => $raw) {
 		$options = $filters[$variable];
-		$value   = isset($options['options']) ? filter_var($raw, $options['filter'], $options['options']) : filter_var($raw, $options['filter']);
-
-		if (!is_string($value)) {
-			continue;
-		}
+		$value   = (string) (isset($options['options']) ? filter_var($raw, $options['filter'], $options['options']) : filter_var($raw, $options['filter']));
 
 		set_request_var($variable, $value);
 

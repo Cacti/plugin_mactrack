@@ -74,6 +74,23 @@ it('keeps zero-only text filters that core collapses to a single zero', function
 	expect($GLOBALS['__test_request_vars']['vlan'])->toBe('0');
 });
 
+it('leaves cleared filters at their defaults', function () {
+	$filters = array(
+		'mac_filter' => array(
+			'filter'  => FILTER_CALLBACK,
+			'default' => '',
+			'options' => array('options' => 'sanitize_search_string'),
+		),
+	);
+
+	$GLOBALS['__test_request_vars'] = array('mac_filter' => '00');
+	mactrack_test_queue_return('isset_request_var', true);
+
+	mactrack_validate_store_request_vars($filters, 'sess_test');
+
+	expect($GLOBALS['__test_request_vars']['mac_filter'])->toBe('0');
+});
+
 it('backfills VLANs still used by stored MAC history once', function () {
 	mactrack_backfill_vlans();
 	mactrack_backfill_vlans();
