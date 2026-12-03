@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-11-18 18:36+0000\n"
+"POT-Creation-Date: 2026-12-03 00:08-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hausa\n"
@@ -1170,6 +1170,11 @@ msgstr "Danna 'Ci gaba' don share Adiresoshin MAC masu Izini masu zuwa?"
 
 #: mactrack_macauth.php
 #, php-format
+msgid "The MAC Address %s is already authorized."
+msgstr ""
+
+#: mactrack_macauth.php
+#, php-format
 msgid "Mactrack MacAuth [edit: %s]"
 msgstr "MacAuth na Mactrack [gyara: %s]"
 
@@ -1609,13 +1614,15 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "An cire adadin waɗannan bayanai daga rumbun adana bayanai: %s"
 
 #: mactrack_utilities.php
-#, php-format
-msgid "The following number of records have been removed from the aggergated table: %s"
+#, fuzzy, php-format
+#| msgid "The following number of records have been removed from the aggergated table: %s"
+msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "An cire adadin waɗannan bayanai daga teburin da aka haɗa: %s"
 
 #: mactrack_utilities.php
-#, php-format
-msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, fuzzy, php-format
+#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "An cire adadin waɗannan bayanai daga teburin da aka haɗa: %s. Kuma za a ƙara bayanai %s."
 
 #: mactrack_utilities.php
@@ -3594,4 +3601,3 @@ msgstr "Da fatan za a shigar da Adireshin MAC ko jimlar Daidaita Adireshin MAC d
 #: setup.php
 msgid "Please add a reason for this entry."
 msgstr "Da fatan za a ƙara dalili don wannan shigarwar."
-
