@@ -7,21 +7,30 @@ installation guidance and source-checked behavior.
 
 [Version 5.0 release notes and upgrade guidance](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/RELEASE_NOTES_5.0.md) · [Contributors and change history](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/COMMITS_5.0.md)
 
+--- develop ---
+
+* security: Escape site and device names in the views, option lists, edit headers and MAC authorization emails
+* security: Escape values taken from uploaded device and device type CSV files in the import results
+* security: Neutralise spreadsheet formula prefixes and double embedded quotes in CSV exports
+* security: Read the Cabletron port table through the Cacti SNMP API instead of building a command line
+* security: Require POST for SNMP option item reorder and removal, and scope removal to its option set
+* issue#474: Stop undefined array key warnings when SNMP table walks disagree (Extreme FDB/ARP and other vendor scanners), and restore the Foundry and Enterasys interface tables that were reset before use
+* issue#477: Keep a VLAN in the MAC Addresses VLAN filter while stored port history still references it, restore VLANs that earlier scans removed with a one-time backfill in the poller, and escape VLAN names in the filter
+* issue#478: Keep filter text made only of zeros, such as 00, instead of letting Cacti's request validation reduce it to 0
+* issue#479: Show the last runtime statistics; the poller stored them with a trailing space that the statistics display could not parse
+* issue: Partition 802.1x history on new installations and include it in partition maintenance and upgrades
+* issue: Sync js/cards.js with the Cacti core Card API controller (Cacti/cacti#8928): defer a card refresh until an in-flight grow or shrink settles so it no longer reverts the resize, target drops by row start so a taller card no longer captures a drop in a later row and a dragged card alone in its row no longer jumps up a row, and bind the add-card control once so a re-initialised grid receives added cards
+
 --- 5.0 ---
 
 * security: Add a version-safe CSP nonce (`plugin_mactrack_csp_nonce()`) to every inline `<script>` tag
 * security: Escape Cabletron SNMP command arguments and normalize numeric options
 * security: Escape rescan executable and script paths before command execution
-* security: Escape site and device names in the views, option lists, edit headers and MAC authorization emails
-* security: Escape values taken from uploaded device and device type CSV files in the import results
-* security: Neutralise spreadsheet formula prefixes and double embedded quotes in CSV exports
 * security: Normalize administrative device list SQL filters before query construction
 * security: Normalize device report SQL filters before query construction
 * security: Parameterize stale-process site filtering and validate process IDs before termination
-* security: Read the Cabletron port table through the Cacti SNMP API instead of building a command line
 * security: Remove all inline JavaScript handlers like onClick, onChange
 * security: Replace MAC action request deserialization with escaped JSON payloads
-* security: Require POST for SNMP option item reorder and removal, and scope removal to its option set
 * security: Require POST for the device rescan, site scan, enable and disable actions
 * security: Restrict Net_DNS2 cache deserialization to DNS response classes
 * security: Safely quote ignored-interface regexes and normalize interface report filters
@@ -57,7 +66,6 @@ installation guidance and source-checked behavior.
 * issue#446: Join interfaces on site_id and device_id in the ARP/IP view so the query uses the primary key instead of scanning the interface table for every row
 * issue#448: Retain failed scan loads, stop incomplete scan-date reconciliation, and restart aggregate rebuilds without replaying counts; preserve ambiguous legacy rebuild tables for recovery
 * issue#453: Open the IP Addresses report from IP Ranges with the Most Recent scan selected; the link passed scan_date=3, which only the MAC Addresses report knows (Aggregated), so the report showed no rows
-* issue#474: Stop undefined array key warnings when SNMP table walks disagree (Extreme FDB/ARP and other vendor scanners), and restore the Foundry and Enterasys interface tables that were reset before use
 * issue: Add a tooltip to the interfaces 'Show Totals' control explaining what the totals columns show
 * issue: Align the documented PHP floor with the PHP 8.2 CI/test contract
 * issue: Call mactrack_format_mac() from the ARP export instead of a function that does not exist
@@ -79,7 +87,6 @@ installation guidance and source-checked behavior.
 * issue: Mac Addresses are not displaying correctly
 * issue: Mactrack does not shutdown properly due to incorrect use of unregister_process
 * issue: Make the MacTrack tab script repoint only the MacTrack main tab rather than whichever main tab is selected
-* issue: Partition 802.1x history on new installations and include it in partition maintenance and upgrades
 * issue: Pin the CI database image and shared test dependencies, disable persisted checkout credentials, and limit workflow permissions and runtime
 * issue: Reach PHPStan level 8 with zero errors across all first-party PHP and add native function return type declarations, using no baselines or inline suppressions
 * issue: Relocate the per-theme override stylesheets from themes/<theme>/ to css/<theme>/ alongside the base css/mactrack.css
@@ -96,7 +103,6 @@ installation guidance and source-checked behavior.
 * issue: Stop the interface/device rescan icon from spinning forever by bounding the request and always clearing the spinner
 * issue: Store interface packet, error and discard rates in their own columns instead of shifted ones
 * issue: Store the graph template and data query of each interface graph in their own columns instead of swapped
-* issue: Sync js/cards.js with the Cacti core Card API controller (Cacti/cacti#8928): defer a card refresh until an in-flight grow or shrink settles so it no longer reverts the resize, target drops by row start so a taller card no longer captures a drop in a later row and a dragged card alone in its row no longer jumps up a row, and bind the add-card control once so a re-initialised grid receives added cards
 * issue: Uncaught type error in mactrack_view_arp.php for ifName
 * issue: Use prepared statements for all vendor collection
 * issue: Use prepared statements for device-reported values in the interface, ARP, DHCP snooping and 802.1x scanners
