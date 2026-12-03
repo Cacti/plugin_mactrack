@@ -5315,12 +5315,17 @@ function mactrack_backfill_vlans(): void {
 	}
 
 	foreach (['mac_track_ports', 'mac_track_aggregated_ports'] as $table) {
-		db_execute('INSERT IGNORE INTO mac_track_vlans
+		$result = db_execute('INSERT IGNORE INTO mac_track_vlans
 			(vlan_id, site_id, device_id, vlan_name, present)
 			SELECT vlan_id, site_id, device_id, MAX(vlan_name), 0
 			FROM ' . $table . "
 			WHERE vlan_id REGEXP '^[0-9]+\$'
 			GROUP BY vlan_id, site_id, device_id");
+
+		// Leave the flag unset so the next poller run retries.
+		if ($result === false) {
+			return;
+		}
 	}
 
 	set_config_option('mt_vlans_backfilled', 'on');

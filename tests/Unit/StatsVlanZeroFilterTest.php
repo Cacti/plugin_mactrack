@@ -104,3 +104,12 @@ it('backfills VLANs still used by stored MAC history once', function () {
 	expect($inserts[1]['sql'])->toContain('FROM mac_track_aggregated_ports');
 	expect($GLOBALS['__test_config_options']['mt_vlans_backfilled'])->toBe('on');
 });
+
+it('retries the VLAN backfill when an insert fails', function () {
+	mactrack_test_queue_return('db_execute', true);
+	mactrack_test_queue_return('db_execute', false);
+
+	mactrack_backfill_vlans();
+
+	expect($GLOBALS['__test_config_options'])->not->toHaveKey('mt_vlans_backfilled');
+});
