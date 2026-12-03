@@ -7,42 +7,49 @@ installation guidance and source-checked behavior.
 
 [Version 5.0 release notes and upgrade guidance](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/RELEASE_NOTES_5.0.md) · [Contributors and change history](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/COMMITS_5.0.md)
 
+--- develop ---
+
+* security: Escape site and device names in the views, option lists, edit headers and MAC authorization emails
+* security: Escape values taken from uploaded device and device type CSV files in the import results
+* security: Neutralise spreadsheet formula prefixes and double embedded quotes in CSV exports
+* security: Read the Cabletron port table through the Cacti SNMP API instead of building a command line
+* security: Require POST for SNMP option item reorder and removal, and scope removal to its option set
+* issue#241: Link the README to the MacTrack page in the Cacti documentation instead of the retired repository wiki
+* issue#276: Update a MAC authorization in place when its address is edited instead of adding a second entry with the same id, move the authorized flag on the port, staging and aggregated tables, reject an address another entry already authorizes, and give entries that already share an id their own id on upgrade
+* issue#306: Remove the empty mactrack_ajax.php endpoint and its realm entry, correct the 'aggregated' spelling in Utilities, and make locales/build_gettext.sh read the version from INFO and run with BSD tools
+* issue#351: Remove the top_header_tabs hook that no Cacti release fires, the track_errors handling that PHP 8 removed, and graph template hash globals that Cacti never defines
+* issue#399: Match ArpWatch entries to scanned MACs when a MAC address delimiter is configured
+* issue#474: Stop undefined array key warnings when SNMP table walks disagree (Extreme FDB/ARP and other vendor scanners), and restore the Foundry and Enterasys interface tables that were reset before use
+* issue: Partition 802.1x history on new installations and include it in partition maintenance and upgrades
+* issue: Sync js/cards.js with the Cacti core Card API controller (Cacti/cacti#8928): defer a card refresh until an in-flight grow or shrink settles so it no longer reverts the resize, target drops by row start so a taller card no longer captures a drop in a later row and a dragged card alone in its row no longer jumps up a row, and bind the add-card control once so a re-initialised grid receives added cards
+
 --- 5.0 ---
 
 * security: Add a version-safe CSP nonce (`plugin_mactrack_csp_nonce()`) to every inline `<script>` tag
 * security: Escape Cabletron SNMP command arguments and normalize numeric options
 * security: Escape rescan executable and script paths before command execution
-* security: Escape site and device names in the views, option lists, edit headers and MAC authorization emails
-* security: Escape values taken from uploaded device and device type CSV files in the import results
-* security: Neutralise spreadsheet formula prefixes and double embedded quotes in CSV exports
 * security: Normalize administrative device list SQL filters before query construction
 * security: Normalize device report SQL filters before query construction
 * security: Parameterize stale-process site filtering and validate process IDs before termination
-* security: Read the Cabletron port table through the Cacti SNMP API instead of building a command line
 * security: Remove all inline JavaScript handlers like onClick, onChange
 * security: Replace MAC action request deserialization with escaped JSON payloads
-* security: Require POST for SNMP option item reorder and removal, and scope removal to its option set
 * security: Require POST for the device rescan, site scan, enable and disable actions
 * security: Restrict Net_DNS2 cache deserialization to DNS response classes
 * security: Safely quote ignored-interface regexes and normalize interface report filters
 * security: Validate and escape MAC bulk-action form values before rendering
 * security: Validate canonical local-file paths for OUI database imports
-* issue#241: Link the README to the MacTrack page in the Cacti documentation instead of the retired repository wiki
 * issue#246: Fix Cisco device collection
 * issue#248: Cacti process control, terminate dns resolvet when is nothing to do
 * issue#250: Disable automatic MIBs load
-* issue#276: Update a MAC authorization in place when its address is edited instead of adding a second entry with the same id, move the authorized flag on the port, staging and aggregated tables, reject an address another entry already authorizes, and give entries that already share an id their own id on upgrade
 * issue#285: Reject DNS server settings that are not empty or an IP address
 * issue#288: Bind the device and site id in device and site removal
 * issue#290: Report when none of the selected MAC addresses is valid
 * issue#292: Compare the interfaces report site filter with '-1'
 * issue#293: Look up a MAC revoke selection in one query
 * issue#295: Remove stale scanner process entries in one delete keyed on the device
-* issue#306: Remove the empty mactrack_ajax.php endpoint and its realm entry, correct the 'aggregated' spelling in Utilities, and make locales/build_gettext.sh read the version from INFO and run with BSD tools
 * issue#317: Leave the SNMP community string, auth password and privacy passphrase out of the device export; an import keeps the stored values, and a new install needs them entered
 * issue#349: Keep punctuation in the port name filter
 * issue#350: Leave an empty hardware address empty
-* issue#351: Remove the top_header_tabs hook that no Cacti release fires, the track_errors handling that PHP 8 removed, and graph template hash globals that Cacti never defines
 * issue#353: Stop re-querying addresses that have no PTR record
 * issue#355: Keep compressed IPv6 text intact instead of reading it as hexadecimal IPv4
 * issue#356: Convert binary IP addresses before trimming, so a final whitespace byte is kept
@@ -52,7 +59,6 @@ installation guidance and source-checked behavior.
 * issue#399: Preserve unpadded SNMP MAC octets and the final OUI vendor record, apply the DNS timeout in milliseconds, keep a positive resolver lease, and tolerate CLI builds without pcntl
 * issue#399: Claim scanner process rows without replacing a running scan, remove only the owning scanner's row, refresh enable/disable rows, and retain hostnames in disable logs
 * issue#399: MacAuth report mail now honors its configured frequency; binary SNMP MACs are decoded as hexadecimal, so old incorrectly formatted sightings no longer match new scans
-* issue#399: Match ArpWatch entries to scanned MACs when a MAC address delimiter is configured
 * issue#426: Keep completed scans in production when an interrupted partition exchange is retried, and preserve staging after failed recovery reads or cleanup
 * issue#430: Preserve aggregate sighting timestamps and unscanned devices, retain Layer 2 sightings without current ARP data, and identify older observations in the MAC report
 * issue#432: Correct device collection, poller scheduling and process cleanup, MAC and ARP views, OUI prefixes and MacWatch notification handling
@@ -62,7 +68,6 @@ installation guidance and source-checked behavior.
 * issue#446: Join interfaces on site_id and device_id in the ARP/IP view so the query uses the primary key instead of scanning the interface table for every row
 * issue#448: Retain failed scan loads, stop incomplete scan-date reconciliation, and restart aggregate rebuilds without replaying counts; preserve ambiguous legacy rebuild tables for recovery
 * issue#453: Open the IP Addresses report from IP Ranges with the Most Recent scan selected; the link passed scan_date=3, which only the MAC Addresses report knows (Aggregated), so the report showed no rows
-* issue#474: Stop undefined array key warnings when SNMP table walks disagree (Extreme FDB/ARP and other vendor scanners), and restore the Foundry and Enterasys interface tables that were reset before use
 * issue: Add a tooltip to the interfaces 'Show Totals' control explaining what the totals columns show
 * issue: Align the documented PHP floor with the PHP 8.2 CI/test contract
 * issue: Call mactrack_format_mac() from the ARP export instead of a function that does not exist
@@ -84,7 +89,6 @@ installation guidance and source-checked behavior.
 * issue: Mac Addresses are not displaying correctly
 * issue: Mactrack does not shutdown properly due to incorrect use of unregister_process
 * issue: Make the MacTrack tab script repoint only the MacTrack main tab rather than whichever main tab is selected
-* issue: Partition 802.1x history on new installations and include it in partition maintenance and upgrades
 * issue: Pin the CI database image and shared test dependencies, disable persisted checkout credentials, and limit workflow permissions and runtime
 * issue: Reach PHPStan level 8 with zero errors across all first-party PHP and add native function return type declarations, using no baselines or inline suppressions
 * issue: Relocate the per-theme override stylesheets from themes/<theme>/ to css/<theme>/ alongside the base css/mactrack.css
@@ -101,7 +105,6 @@ installation guidance and source-checked behavior.
 * issue: Stop the interface/device rescan icon from spinning forever by bounding the request and always clearing the spinner
 * issue: Store interface packet, error and discard rates in their own columns instead of shifted ones
 * issue: Store the graph template and data query of each interface graph in their own columns instead of swapped
-* issue: Sync js/cards.js with the Cacti core Card API controller (Cacti/cacti#8928): defer a card refresh until an in-flight grow or shrink settles so it no longer reverts the resize, target drops by row start so a taller card no longer captures a drop in a later row and a dragged card alone in its row no longer jumps up a row, and bind the add-card control once so a re-initialised grid receives added cards
 * issue: Uncaught type error in mactrack_view_arp.php for ifName
 * issue: Use prepared statements for all vendor collection
 * issue: Use prepared statements for device-reported values in the interface, ARP, DHCP snooping and 802.1x scanners
