@@ -1615,14 +1615,12 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "Số lượng bản ghi sau đây đã bị xóa khỏi cơ sở dữ liệu: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s"
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "Số lượng các bản ghi sau đây đã bị xóa khỏi bảng tổng hợp: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "Số lượng các bản ghi sau đây đã bị xóa khỏi bảng tổng hợp: %s. Và hồ sơ %s sẽ được thêm vào."
 

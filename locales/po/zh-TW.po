@@ -1615,14 +1615,12 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "已從資料庫中刪除以下數量的記錄： %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s"
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "已從綜合表中刪除以下數量的記錄： %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "已從綜合表中刪除以下數量的記錄： %s。將新增%s個記錄。"
 
@@ -2296,11 +2294,11 @@ msgstr "別名"
 
 #: mactrack_view_interfaces.php
 msgid "InBound %%%"
-msgstr "InBound％"
+msgstr "InBound %%%"
 
 #: mactrack_view_interfaces.php
 msgid "OutBound %%%"
-msgstr "OutBound％"
+msgstr "OutBound %%%"
 
 #: mactrack_view_interfaces.php
 msgid "In (B/S)"
@@ -3597,7 +3595,7 @@ msgstr "MAC地址匹配"
 
 #: setup.php
 msgid "Please enter the MAC Address or Mac Address Match string to be automatically authorized.  If you wish to authorize a group of MAC Addresses, you can use the wildcard character of '&#37;' anywhere in the MAC Address."
-msgstr "請輸入要自動授權的MAC地址或Mac地址匹配字符串。如果您希望授權一組MAC地址，可以在MAC地址的任何位置使用'％'的通配符。"
+msgstr "請輸入要自動授權的MAC地址或Mac地址匹配字符串。如果您希望授權一組MAC地址，可以在MAC地址的任何位置使用'%'的通配符。"
 
 #: setup.php
 msgid "Please add a reason for this entry."

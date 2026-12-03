@@ -1615,14 +1615,12 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "データベースから次の数のレコードが削除されました: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s"
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "集計テーブルから次の数のレコードが削除されました: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "集計テーブルから次の数のレコードが削除されました: %s。さらに %s 件のレコードが追加されます。"
 
@@ -3597,7 +3595,7 @@ msgstr "MACアドレスの一致"
 
 #: setup.php
 msgid "Please enter the MAC Address or Mac Address Match string to be automatically authorized.  If you wish to authorize a group of MAC Addresses, you can use the wildcard character of '&#37;' anywhere in the MAC Address."
-msgstr "自動的に認証されるMACアドレスまたはMacアドレスの一致文字列を入力してください。 MACアドレスのグループを認証したい場合は、MACアドレスのどこにでもワイルドカード文字 '％'を使用できます。"
+msgstr "自動的に認証されるMACアドレスまたはMacアドレスの一致文字列を入力してください。 MACアドレスのグループを認証したい場合は、MACアドレスのどこにでもワイルドカード文字 '%'を使用できます。"
 
 #: setup.php
 msgid "Please add a reason for this entry."

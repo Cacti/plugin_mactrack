@@ -1611,14 +1611,12 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "La siguiente cantidad de entradas fueron eliminadas de la base de datos: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s"
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "La siguiente cantidad de registros han sido eliminados de la tabla de agregados: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "La siguiente cantidad de registros han sido eliminados de la tabla de agregados: %s. Y %s registros serán agregados."
 

@@ -1614,14 +1614,12 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "An cire adadin waɗannan bayanai daga rumbun adana bayanai: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s"
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "An cire adadin waɗannan bayanai daga teburin da aka haɗa: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "An cire adadin waɗannan bayanai daga teburin da aka haɗa: %s. Kuma za a ƙara bayanai %s."
 
