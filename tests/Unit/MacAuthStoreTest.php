@@ -47,21 +47,22 @@ beforeEach(function () {
 function mactrack_test_maca_writes(): array {
 	return array_values(array_map(
 		static fn ($call) => ['sql' => preg_replace('/\s+/', ' ', $call['sql']), 'params' => $call['params']],
-		array_filter($GLOBALS['__test_db_calls'], static fn ($call) => $call['fn'] === 'db_execute_prepared')
+		array_filter($GLOBALS['__test_db_calls'], static fn ($call) => $call['fn'] === 'db_execute_prepared'
+			&& !in_array($call['sql'], ['START TRANSACTION', 'COMMIT', 'ROLLBACK'], true))
 	));
 }
 
 /**
- * Whether the transaction ended with the given stub.
+ * The transaction statements the helper ran, in order.
  *
- * @param string $fn db_commit_transaction or db_rollback_transaction.
- *
- * @return bool
+ * @return array<int, string>
  */
-function mactrack_test_maca_ended_with(string $fn): bool {
-	$ends = array_values(array_filter($GLOBALS['__test_db_calls'], static fn ($call) => in_array($call['fn'], ['db_commit_transaction', 'db_rollback_transaction'], true)));
-
-	return count($ends) === 1 && $ends[0]['fn'] === $fn;
+function mactrack_test_maca_transaction(): array {
+	return array_values(array_map(
+		static fn ($call) => $call['sql'],
+		array_filter($GLOBALS['__test_db_calls'], static fn ($call) => $call['fn'] === 'db_execute_prepared'
+			&& in_array($call['sql'], ['START TRANSACTION', 'COMMIT', 'ROLLBACK'], true))
+	));
 }
 
 it('changes the address of an existing entry in place and moves the authorization', function () {
@@ -69,7 +70,7 @@ it('changes the address of an existing entry in place and moves the authorizatio
 	mactrack_test_queue_return('db_fetch_cell_prepared', '001122334455'); // the entry's current address
 
 	expect(mactrack_maca_store(7, 'AABBCCDDEEFF', 'laptop', 3))->toBe(7);
-	expect(mactrack_test_maca_ended_with('db_commit_transaction'))->toBeTrue();
+	expect(mactrack_test_maca_transaction())->toBe(['START TRANSACTION', 'COMMIT']);
 
 	$writes = mactrack_test_maca_writes();
 
@@ -155,38 +156,51 @@ it('treats an edit of a removed entry as a new entry', function () {
 it('saves nothing and changes no port flags when the entry update fails', function () {
 	mactrack_test_queue_return('db_fetch_cell_prepared', '');
 	mactrack_test_queue_return('db_fetch_cell_prepared', '001122334455');
-	mactrack_test_queue_return('db_execute_prepared', false);
+	mactrack_test_queue_return('db_execute_prepared', true);  // START TRANSACTION
+	mactrack_test_queue_return('db_execute_prepared', false); // entry update
 
 	expect(mactrack_maca_store(7, 'AABBCCDDEEFF', 'laptop', 3))->toBe(0);
 	expect(mactrack_test_maca_writes())->toHaveCount(1);
-	expect(mactrack_test_maca_ended_with('db_rollback_transaction'))->toBeTrue();
+	expect(mactrack_test_maca_transaction())->toBe(['START TRANSACTION', 'ROLLBACK']);
 });
 
 it('rolls back when the insert fails', function () {
 	mactrack_test_queue_return('db_fetch_cell_prepared', '');
-	mactrack_test_queue_return('db_execute_prepared', false);
+	mactrack_test_queue_return('db_execute_prepared', true);  // START TRANSACTION
+	mactrack_test_queue_return('db_execute_prepared', false); // insert
 
 	expect(mactrack_maca_store(0, 'AABBCC', 'vendor range', 3))->toBe(0);
 	expect(mactrack_test_maca_writes())->toHaveCount(1);
-	expect(mactrack_test_maca_ended_with('db_rollback_transaction'))->toBeTrue();
+	expect(mactrack_test_maca_transaction())->toBe(['START TRANSACTION', 'ROLLBACK']);
 });
 
 it('rolls back when a port flag update fails', function () {
 	mactrack_test_queue_return('db_fetch_cell_prepared', '7');
 	mactrack_test_queue_return('db_fetch_cell_prepared', 'AABBCCDDEEFF');
+	mactrack_test_queue_return('db_execute_prepared', true);  // START TRANSACTION
 	mactrack_test_queue_return('db_execute_prepared', true);  // entry update
 	mactrack_test_queue_return('db_execute_prepared', false); // mac_track_ports
 
 	expect(mactrack_maca_store(7, 'AABBCCDDEEFF', 'renamed', 3))->toBe(0);
 	expect(mactrack_test_maca_writes())->toHaveCount(2);
-	expect(mactrack_test_maca_ended_with('db_rollback_transaction'))->toBeTrue();
+	expect(mactrack_test_maca_transaction())->toBe(['START TRANSACTION', 'ROLLBACK']);
 });
 
 it('rolls back when the commit fails', function () {
 	mactrack_test_queue_return('db_fetch_cell_prepared', '7');
 	mactrack_test_queue_return('db_fetch_cell_prepared', 'AABBCCDDEEFF');
-	mactrack_test_queue_return('db_commit_transaction', false);
+	mactrack_test_queue_return_for('db_execute_prepared', 'COMMIT', false);
 
 	expect(mactrack_maca_store(7, 'AABBCCDDEEFF', 'renamed', 3))->toBe(0);
-	expect(array_column($GLOBALS['__test_db_calls'], 'fn'))->toContain('db_rollback_transaction');
+	expect(mactrack_test_maca_transaction())->toBe(['START TRANSACTION', 'COMMIT', 'ROLLBACK']);
+});
+
+it('writes nothing when the transaction cannot start', function () {
+	mactrack_test_queue_return('db_fetch_cell_prepared', '7');
+	mactrack_test_queue_return('db_fetch_cell_prepared', 'AABBCCDDEEFF');
+	mactrack_test_queue_return('db_execute_prepared', false);
+
+	expect(mactrack_maca_store(7, 'AABBCCDDEEFF', 'renamed', 3))->toBe(0);
+	expect(mactrack_test_maca_writes())->toBeEmpty();
+	expect(mactrack_test_maca_transaction())->toBe(['START TRANSACTION']);
 });

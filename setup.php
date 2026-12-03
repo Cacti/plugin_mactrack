@@ -268,6 +268,12 @@ function mactrack_database_upgrade_pending(string $current, array $old): bool {
 		return true;
 	}
 
+	// Edits before #276 was fixed could leave MAC authorizations sharing a
+	// mac_id, and bulk removal by mac_id then deletes all of them.
+	if (mactrack_db_table_exists('mac_track_macauth') && !mactrack_macauth_ids_unique()) {
+		return true;
+	}
+
 	// The Ignore Ports regular expression columns arrived without a version
 	// bump, so an install already recorded at this version still lacks them
 	// and could not save a device or site until the upgrade ran.
@@ -434,6 +440,12 @@ function mactrack_perform_upgrade(): bool {
 		// finish, leave the version unrecorded so the upgrade is retried rather
 		// than marked complete with rows still sitting in the renamed table.
 		if (!mactrack_rebuild_aggregated_ports()) {
+			return false;
+		}
+
+		// Likewise, the unique mac_id key cannot be applied while MAC
+		// authorizations still share an id.
+		if (!mactrack_unique_macauth_ids()) {
 			return false;
 		}
 

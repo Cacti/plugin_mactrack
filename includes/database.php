@@ -748,7 +748,6 @@ function mactrack_database_upgrade(): bool {
 	$rebuilt = mactrack_rebuild_aggregated_ports();
 
 	mactrack_fix_aruba_oscx_device_type_functions();
-	mactrack_unique_macauth_ids();
 	mactrack_ensure_default_site();
 
 	return $rebuilt;
@@ -1240,19 +1239,31 @@ function mactrack_fix_aruba_oscx_device_type_functions(): void {
 }
 
 /**
+ * Checks whether mac_track_macauth has its mac_id key as a unique index.
+ *
+ * @return bool
+ */
+function mactrack_macauth_ids_unique(): bool {
+	$index = db_fetch_assoc_prepared('SHOW INDEX FROM mac_track_macauth WHERE Key_name = ?', ['mac_id']);
+
+	return cacti_sizeof($index) > 0 && (int) $index[0]['Non_unique'] === 0;
+}
+
+/**
  * Gives every MAC authorization its own mac_id and makes the mac_id key
  * unique. Before #276 was fixed, editing an entry's address added a second
  * row that reused the entry's mac_id. Those rows are kept, and each extra
  * one gets a new id, so no authorization is lost.
  *
- * @return bool True when the mac_id key is unique afterwards.
+ * @return bool True when the mac_id key is unique afterwards, or the table
+ *              does not exist yet.
  */
 function mactrack_unique_macauth_ids(): bool {
-	$index = db_fetch_assoc_prepared('SHOW INDEX FROM mac_track_macauth WHERE Key_name = ?', ['mac_id']);
-
-	if (cacti_sizeof($index) && (int) $index[0]['Non_unique'] === 0) {
+	if (!mactrack_db_table_exists('mac_track_macauth') || mactrack_macauth_ids_unique()) {
 		return true;
 	}
+
+	$has_index = cacti_sizeof(db_fetch_assoc_prepared('SHOW INDEX FROM mac_track_macauth WHERE Key_name = ?', ['mac_id'])) > 0;
 
 	$rows = db_fetch_assoc_prepared('SELECT ma.mac_address, ma.mac_id
 		FROM mac_track_macauth AS ma
@@ -1287,7 +1298,7 @@ function mactrack_unique_macauth_ids(): bool {
 	}
 
 	return (bool) db_execute_prepared('ALTER TABLE mac_track_macauth
-		' . (cacti_sizeof($index) ? 'DROP INDEX `mac_id`, ' : '') . 'ADD UNIQUE INDEX `mac_id` (`mac_id`)', []);
+		' . ($has_index ? 'DROP INDEX `mac_id`, ' : '') . 'ADD UNIQUE INDEX `mac_id` (`mac_id`)', []);
 }
 
 /**

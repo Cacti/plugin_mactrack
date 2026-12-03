@@ -265,7 +265,11 @@ function mactrack_maca_store(int $mac_id, string $mac_address, string $descripti
 
 	$added_date = date('Y-m-d H:i:s');
 
-	db_begin_transaction();
+	// Explicit statements: Cacti 1.2.29's db_commit_transaction() only commits
+	// on MariaDB.
+	if (!db_execute_prepared('START TRANSACTION')) {
+		return 0;
+	}
 
 	if ($mac_id > 0) {
 		$saved = db_execute_prepared('UPDATE mac_track_macauth
@@ -292,11 +296,11 @@ function mactrack_maca_store(int $mac_id, string $mac_address, string $descripti
 		$saved = $saved && $mac_id > 0;
 	}
 
-	if ($saved && mactrack_maca_set_authorized($mac_address, 1) && db_commit_transaction()) {
+	if ($saved && mactrack_maca_set_authorized($mac_address, 1) && db_execute_prepared('COMMIT')) {
 		return $mac_id;
 	}
 
-	db_rollback_transaction();
+	db_execute_prepared('ROLLBACK');
 
 	return 0;
 }

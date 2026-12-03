@@ -159,3 +159,27 @@ it('leaves the version unrecorded when the aggregated-ports rebuild cannot finis
 		return strpos((string) $call['sql'], 'mac_track_oui_database') !== false;
 	}))->toBeEmpty();
 });
+
+it('leaves the version unrecorded when shared MAC authorization ids cannot be repaired', function () {
+	require_once $GLOBALS['config']['base_path'] . '/plugins/mactrack/includes/database.php';
+	require_once $GLOBALS['config']['base_path'] . '/plugins/mactrack/lib/mactrack_functions.php';
+
+	// No stored row and no aggregated table, so the rebuild has nothing to do
+	// and the install block reaches the MAC authorization repair.
+	mactrack_test_queue_return('db_fetch_row', array());
+	mactrack_test_queue_return_for('db_fetch_assoc', "SHOW TABLES LIKE 'mac_track_macauth'", array(array('t' => 'mac_track_macauth')));
+	mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'SHOW INDEX FROM mac_track_macauth', array(array('Non_unique' => '1')));
+	mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'HAVING COUNT(*) > 1', array(
+		array('mac_address' => '001122334455', 'mac_id' => '5'),
+		array('mac_address' => 'AABBCCDDEEFF', 'mac_id' => '5'),
+	));
+	mactrack_test_queue_return_for('db_execute_prepared', 'UPDATE mac_track_macauth', false);
+
+	expect(mactrack_perform_upgrade())->toBeFalse();
+
+	// The table definitions were not reapplied and the version was not recorded.
+	expect(array_filter($GLOBALS['__test_db_calls'], function ($call) {
+		return $call['fn'] === 'api_plugin_register_hook'
+			|| ($call['fn'] === 'db_execute_prepared' && stripos($call['sql'], 'UPDATE plugin_config') !== false);
+	}))->toBeEmpty();
+});
