@@ -1615,14 +1615,12 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "Följande antal poster har tagits bort från databasen: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s"
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "Följande antal poster har tagits bort från den aggregerade tabellen: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "Antal poster som har tagits bort från den aggregerade tabellen: %s. Antal poster som kommer att läggas till: %s."
 

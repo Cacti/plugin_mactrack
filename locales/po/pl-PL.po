@@ -1615,16 +1615,14 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "Z bazy danych usunięto następującą liczbę rekordów: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s"
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
-msgstr "Z tabeli aggergowanej usunięto następującą liczbę rekordów: %s"
+msgstr "Z tabeli zagregowanej usunięto następującą liczbę rekordów: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
-msgstr "Z tabeli agresywnej usunięto następującą liczbę rekordów: %s.  I zostaną dodane rekordy %s."
+msgstr "Z tabeli zagregowanej usunięto następującą liczbę rekordów: %s.  I zostaną dodane rekordy %s."
 
 #: mactrack_utilities.php
 msgid "Mactrack Scan Date Rebuild Results"

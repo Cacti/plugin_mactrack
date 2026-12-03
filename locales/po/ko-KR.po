@@ -1615,14 +1615,12 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "다음 레코드 수가 데이터베이스에서 제거되었습니다. %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s"
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "병합 된 테이블에서 다음 레코드 수가 제거되었습니다. %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "병합 된 테이블에서 제거 된 레코드 수는  %s 개입니다.  %s 개의 레코드가 추가됩니다."
 

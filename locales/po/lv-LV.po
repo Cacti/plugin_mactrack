@@ -1614,14 +1614,12 @@ msgid "The following number of records have been removed from the database: %s"
 msgstr "No datubāzes tika noņemts šāds ierakstu skaits: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s"
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s"
 msgstr "No agregētās tabulas tika noņemts šāds ierakstu skaits: %s"
 
 #: mactrack_utilities.php
-#, fuzzy, php-format
-#| msgid "The following number of records have been removed from the aggergated table: %s.  And %s records will be added."
+#, php-format
 msgid "The following number of records have been removed from the aggregated table: %s.  And %s records will be added."
 msgstr "No agregētās tabulas tika noņemts šāds ierakstu skaits: %s. Un tiks pievienoti %s ieraksti."
 
