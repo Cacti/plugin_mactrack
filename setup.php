@@ -463,6 +463,21 @@ function mactrack_perform_upgrade(): bool {
 		mactrack_database_upgrade();
 	}
 
+	// Idempotent, so run on every upgrade: installs already at this version
+	// are relaunched by schema checks without a version change.
+	// No Cacti release fires top_header_tabs; top_graph_header_tabs draws the tab.
+	db_execute_prepared('DELETE FROM plugin_hooks
+		WHERE name = ?
+		AND hook = ?',
+		['mactrack', 'top_header_tabs']);
+
+	// mactrack_ajax.php is tombstoned, so drop it from the realm file lists.
+	db_execute_prepared("UPDATE plugin_realms
+		SET file = TRIM(BOTH ',' FROM REPLACE(CONCAT(',', file, ','), ',mactrack_ajax.php,', ','))
+		WHERE plugin = ?
+		AND FIND_IN_SET('mactrack_ajax.php', file)",
+		['mactrack']);
+
 	if ($version_changed) {
 		if (read_config_option('mt_convert_readstrings', true) != 'on') {
 			convert_readstrings();
@@ -470,19 +485,6 @@ function mactrack_perform_upgrade(): bool {
 
 		// Remove files tombstoned in manifest.json plus the dev-only tests/ tree.
 		mactrack_prune_files();
-
-		// No Cacti release fires top_header_tabs; top_graph_header_tabs draws the tab.
-		db_execute_prepared('DELETE FROM plugin_hooks
-			WHERE name = ?
-			AND hook = ?',
-			['mactrack', 'top_header_tabs']);
-
-		// mactrack_ajax.php is tombstoned, so drop it from the realm file lists.
-		db_execute_prepared("UPDATE plugin_realms
-			SET file = TRIM(BOTH ',' FROM REPLACE(CONCAT(',', file, ','), ',mactrack_ajax.php,', ','))
-			WHERE plugin = ?
-			AND FIND_IN_SET('mactrack_ajax.php', file)",
-			['mactrack']);
 
 		// If are realms are not present in plugin_realms recreate them with the old realm ids (minus 100) so that upgraded installs are not broken
 		if (!db_fetch_cell("SELECT id FROM plugin_realms WHERE plugin = 'mactrack'")) {

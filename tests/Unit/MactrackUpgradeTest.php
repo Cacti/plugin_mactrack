@@ -183,3 +183,24 @@ it('leaves the version unrecorded when shared MAC authorization ids cannot be re
 			|| ($call['fn'] === 'db_execute_prepared' && stripos($call['sql'], 'UPDATE plugin_config') !== false);
 	}))->toBeEmpty();
 });
+
+it('removes the dead hook and realm entry on an upgrade at the same version', function () {
+	require_once $GLOBALS['config']['base_path'] . '/plugins/mactrack/includes/database.php';
+	require_once $GLOBALS['config']['base_path'] . '/plugins/mactrack/lib/mactrack_functions.php';
+
+	// Recorded at the current version and disabled, so a schema check
+	// relaunched the upgrade without a version change.
+	$info = plugin_mactrack_version();
+	mactrack_test_queue_return('db_fetch_row', array('version' => $info['version'], 'status' => 0));
+
+	mactrack_perform_upgrade();
+
+	$sql = array_column(array_filter($GLOBALS['__test_db_calls'], function ($call) {
+		return $call['fn'] === 'db_execute_prepared';
+	}), 'sql');
+
+	expect(array_filter($sql, fn ($q) => strpos($q, 'DELETE FROM plugin_hooks') !== false))->toHaveCount(1);
+	expect(array_filter($sql, fn ($q) => strpos($q, 'UPDATE plugin_realms') !== false))->toHaveCount(1);
+	// The version-change work (including recording the version) is skipped.
+	expect(array_filter($sql, fn ($q) => stripos($q, 'UPDATE plugin_config') !== false))->toBeEmpty();
+});
