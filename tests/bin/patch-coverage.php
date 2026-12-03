@@ -175,7 +175,6 @@ $unmeasured_allowlist = [
 	// cannot be loaded into the isolated unit process. Changed here only by the
 	// include_once -> require_once consistency sweep.
 	'mactrack_actions.php',
-	'mactrack_ajax.php',
 	'mactrack_ajax_admin.php',
 	'mactrack_device_types.php',
 	'mactrack_devices.php',

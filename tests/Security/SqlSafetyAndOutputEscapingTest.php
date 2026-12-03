@@ -98,11 +98,9 @@ describe('SQL safety and output escaping in mactrack', function () {
 
 	it('does not call undefined MAC-formatting or graph-settings compatibility handlers', function () {
 		$arpSource  = plugin_test_read_source('mactrack_view_arp.php');
-		$ajaxSource = plugin_test_read_source('mactrack_ajax.php');
 
 		expect($arpSource)->toContain('mactrack_format_mac(');
 		expect($arpSource)->not->toContain('format_mac_address(');
-		expect($ajaxSource)->not->toContain('mactrack_save_graph_settings');
 	});
 
 	it('does not gate plugin enablement on the DNS resolver library', function () {

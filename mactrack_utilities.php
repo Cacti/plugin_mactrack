@@ -636,7 +636,7 @@ function mactrack_utilities_purge_aggregated_data(): void {
 	mactrack_utilities();
 
 	html_start_box(__('Mactrack Database Results', 'mactrack'), '100%', '', '3', 'center', '');
-	print '<td>' . __('The following number of records have been removed from the aggergated table: %s', $rows, 'mactrack') . '</td>';
+	print '<td>' . __('The following number of records have been removed from the aggregated table: %s', $rows, 'mactrack') . '</td>';
 	html_end_box();
 }
 
@@ -673,7 +673,7 @@ function mactrack_utilities_recreate_aggregated_data(): void {
 	mactrack_utilities();
 
 	html_start_box('Mactrack Database Results', '100%', '', '3', 'center', '');
-	print '<td>' . __('The following number of records have been removed from the aggergated table: %s.  And %s records will be added.', $old_rows, $new_rows, 'mactrack') . '</td>';
+	print '<td>' . __('The following number of records have been removed from the aggregated table: %s.  And %s records will be added.', $old_rows, $new_rows, 'mactrack') . '</td>';
 	html_end_box();
 }
 

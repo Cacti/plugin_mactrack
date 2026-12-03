@@ -39,7 +39,6 @@
  *              false otherwise.
  */
 function plugin_mactrack_install($operator_initiated = true): bool {
-	api_plugin_register_hook('mactrack', 'top_header_tabs',       'mactrack_show_tab',             'setup.php');
 	api_plugin_register_hook('mactrack', 'top_graph_header_tabs', 'mactrack_show_tab',             'setup.php');
 	api_plugin_register_hook('mactrack', 'config_arrays',         'mactrack_config_arrays',        'setup.php');
 	api_plugin_register_hook('mactrack', 'draw_navigation_text',  'mactrack_draw_navigation_text', 'setup.php');
@@ -139,7 +138,7 @@ function plugin_mactrack_upgrade(): bool {
  */
 function mactrack_realm_definitions(): array {
 	return [
-		'Mactrack Viewer'        => 'mactrack_view_dashboard.php,mactrack_view_ips.php,mactrack_view_arp.php,mactrack_view_macs.php,mactrack_view_dot1x.php,mactrack_view_sites.php,mactrack_view_devices.php,mactrack_view_interfaces.php,mactrack_view_graphs.php,mactrack_ajax.php',
+		'Mactrack Viewer'        => 'mactrack_view_dashboard.php,mactrack_view_ips.php,mactrack_view_arp.php,mactrack_view_macs.php,mactrack_view_dot1x.php,mactrack_view_sites.php,mactrack_view_devices.php,mactrack_view_interfaces.php,mactrack_view_graphs.php',
 		'Mactrack Administrator' => 'mactrack_ajax_admin.php,mactrack_devices.php,mactrack_snmp.php,mactrack_sites.php,mactrack_device_types.php,mactrack_utilities.php,mactrack_macwatch.php,mactrack_macauth.php,mactrack_vendormacs.php',
 	];
 }
@@ -266,6 +265,12 @@ function mactrack_database_upgrade_pending(string $current, array $old): bool {
 	}
 
 	if (mactrack_db_table_exists('mac_track_aggregated_ports') && !mactrack_aggregated_ports_key_is_unique()) {
+		return true;
+	}
+
+	// Edits before #276 was fixed could leave MAC authorizations sharing a
+	// mac_id, and bulk removal by mac_id then deletes all of them.
+	if (mactrack_db_table_exists('mac_track_macauth') && !mactrack_macauth_ids_unique()) {
 		return true;
 	}
 
@@ -438,6 +443,12 @@ function mactrack_perform_upgrade(): bool {
 			return false;
 		}
 
+		// Likewise, the unique mac_id key cannot be applied while MAC
+		// authorizations still share an id.
+		if (!mactrack_unique_macauth_ids()) {
+			return false;
+		}
+
 		// re-register the hooks
 		plugin_mactrack_install(false);
 
@@ -452,6 +463,21 @@ function mactrack_perform_upgrade(): bool {
 		mactrack_database_upgrade();
 	}
 
+	// Idempotent, so run on every upgrade: installs already at this version
+	// are relaunched by schema checks without a version change.
+	// No Cacti release fires top_header_tabs; top_graph_header_tabs draws the tab.
+	db_execute_prepared('DELETE FROM plugin_hooks
+		WHERE name = ?
+		AND hook = ?',
+		['mactrack', 'top_header_tabs']);
+
+	// mactrack_ajax.php is tombstoned, so drop it from the realm file lists.
+	db_execute_prepared("UPDATE plugin_realms
+		SET file = TRIM(BOTH ',' FROM REPLACE(CONCAT(',', file, ','), ',mactrack_ajax.php,', ','))
+		WHERE plugin = ?
+		AND FIND_IN_SET('mactrack_ajax.php', file)",
+		['mactrack']);
+
 	if ($version_changed) {
 		if (read_config_option('mt_convert_readstrings', true) != 'on') {
 			convert_readstrings();
@@ -464,7 +490,7 @@ function mactrack_perform_upgrade(): bool {
 		if (!db_fetch_cell("SELECT id FROM plugin_realms WHERE plugin = 'mactrack'")) {
 			db_execute("INSERT INTO plugin_realms
 				(id, plugin, file, display)
-				VALUES (2020, 'mactrack', 'mactrack_view_ips.php,mactrack_view_arp.php,mactrack_view_macs.php,mactrack_view_sites.php,mactrack_view_devices.php,mactrack_view_interfaces.php,mactrack_view_dot1x.php,mactrack_view_graphs.php,mactrack_ajax.php', 'Mactrack Viewer')");
+				VALUES (2020, 'mactrack', 'mactrack_view_ips.php,mactrack_view_arp.php,mactrack_view_macs.php,mactrack_view_sites.php,mactrack_view_devices.php,mactrack_view_interfaces.php,mactrack_view_dot1x.php,mactrack_view_graphs.php', 'Mactrack Viewer')");
 			db_execute("INSERT INTO plugin_realms
 				(id, plugin, file, display)
 				VALUES (2021, 'mactrack', 'mactrack_ajax_admin.php,mactrack_devices.php,mactrack_snmp.php,mactrack_sites.php,mactrack_device_types.php,mactrack_utilities.php,mactrack_macwatch.php,mactrack_macauth.php,mactrack_vendormacs.php', 'Mactrack Administrator')");
@@ -1524,7 +1550,7 @@ function mactrack_draw_navigation_text($nav) {
  * Renders this plugin's tab icon/link in the graph/console header tab
  * bar (linking to the currently selected MacTrack report view), shown
  * only to users with view permission. Registered as the
- * 'top_header_tabs' and 'top_graph_header_tabs' Cacti hooks.
+ * 'top_graph_header_tabs' Cacti hook.
  *
  * @return void
  *

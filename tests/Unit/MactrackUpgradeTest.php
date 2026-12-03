@@ -69,6 +69,18 @@ it('runs the upgrade housekeeping and prune on a version drift', function () {
 
 	expect($vendors)->toHaveCount(1);
 	expect($vendors[0]['params'])->toBe(['525400', 'Virtual/KVM Host', '']);
+
+	// The never-fired top_header_tabs hook and the tombstoned
+	// mactrack_ajax.php realm entry are cleaned up on upgrade.
+	$cleanup = array_values(array_filter($GLOBALS['__test_db_calls'], function ($call) {
+		return $call['fn'] === 'db_execute_prepared'
+			&& (strpos($call['sql'], 'DELETE FROM plugin_hooks') !== false || strpos($call['sql'], 'UPDATE plugin_realms') !== false);
+	}));
+
+	expect($cleanup)->toHaveCount(2);
+	expect($cleanup[0]['params'])->toBe(['mactrack', 'top_header_tabs']);
+	expect($cleanup[1]['sql'])->toContain("',mactrack_ajax.php,'");
+	expect($cleanup[1]['params'])->toBe(['mactrack']);
 });
 
 it('reinstalls hooks and upgrades the schema when the plugin is not yet recorded', function () {
@@ -146,4 +158,49 @@ it('leaves the version unrecorded when the aggregated-ports rebuild cannot finis
 	expect(array_filter($GLOBALS['__test_db_calls'], function ($call) {
 		return strpos((string) $call['sql'], 'mac_track_oui_database') !== false;
 	}))->toBeEmpty();
+});
+
+it('leaves the version unrecorded when shared MAC authorization ids cannot be repaired', function () {
+	require_once $GLOBALS['config']['base_path'] . '/plugins/mactrack/includes/database.php';
+	require_once $GLOBALS['config']['base_path'] . '/plugins/mactrack/lib/mactrack_functions.php';
+
+	// No stored row and no aggregated table, so the rebuild has nothing to do
+	// and the install block reaches the MAC authorization repair.
+	mactrack_test_queue_return('db_fetch_row', array());
+	mactrack_test_queue_return_for('db_fetch_assoc', "SHOW TABLES LIKE 'mac_track_macauth'", array(array('t' => 'mac_track_macauth')));
+	mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'SHOW INDEX FROM mac_track_macauth', array(array('Non_unique' => '1')));
+	mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'HAVING COUNT(*) > 1', array(
+		array('mac_address' => '001122334455', 'mac_id' => '5'),
+		array('mac_address' => 'AABBCCDDEEFF', 'mac_id' => '5'),
+	));
+	mactrack_test_queue_return_for('db_execute_prepared', 'UPDATE mac_track_macauth', false);
+
+	expect(mactrack_perform_upgrade())->toBeFalse();
+
+	// The table definitions were not reapplied and the version was not recorded.
+	expect(array_filter($GLOBALS['__test_db_calls'], function ($call) {
+		return $call['fn'] === 'api_plugin_register_hook'
+			|| ($call['fn'] === 'db_execute_prepared' && stripos($call['sql'], 'UPDATE plugin_config') !== false);
+	}))->toBeEmpty();
+});
+
+it('removes the dead hook and realm entry on an upgrade at the same version', function () {
+	require_once $GLOBALS['config']['base_path'] . '/plugins/mactrack/includes/database.php';
+	require_once $GLOBALS['config']['base_path'] . '/plugins/mactrack/lib/mactrack_functions.php';
+
+	// Recorded at the current version and disabled, so a schema check
+	// relaunched the upgrade without a version change.
+	$info = plugin_mactrack_version();
+	mactrack_test_queue_return('db_fetch_row', array('version' => $info['version'], 'status' => 0));
+
+	mactrack_perform_upgrade();
+
+	$sql = array_column(array_filter($GLOBALS['__test_db_calls'], function ($call) {
+		return $call['fn'] === 'db_execute_prepared';
+	}), 'sql');
+
+	expect(array_filter($sql, fn ($q) => strpos($q, 'DELETE FROM plugin_hooks') !== false))->toHaveCount(1);
+	expect(array_filter($sql, fn ($q) => strpos($q, 'UPDATE plugin_realms') !== false))->toHaveCount(1);
+	// The version-change work (including recording the version) is skipped.
+	expect(array_filter($sql, fn ($q) => stripos($q, 'UPDATE plugin_config') !== false))->toBeEmpty();
 });

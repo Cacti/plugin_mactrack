@@ -61,17 +61,9 @@ bottom_footer();
  * @global array  $config                 Cacti global configuration
  *                                        array (declared but not used
  *                                        directly here).
- * @global array  $host_template_hashes   Reserved/declared for parity
- *                                        with Cacti's graph preview
- *                                        library; not used directly
- *                                        here.
- * @global array  $graph_template_hashes  Reserved/declared for parity
- *                                        with Cacti's graph preview
- *                                        library; not used directly
- *                                        here.
  */
 function mactrack_view_graphs(): void {
-	global $title, $current_user, $colors, $config, $host_template_hashes, $graph_template_hashes;
+	global $title, $current_user, $colors, $config;
 
 	require('./lib/html_graph.php');
 

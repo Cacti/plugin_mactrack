@@ -64,9 +64,10 @@ install.
 
 ## Documentation
 
-Some basic documentation and steps to follow as well as some troubleshooting
-tips you can find on the [MacTrack
-Wiki](https://github.com/Cacti/plugin_mactrack/wiki)!
+MacTrack documentation, including setup steps and troubleshooting tips, is
+maintained with the rest of the Cacti documentation at
+[docs.cacti.net](https://docs.cacti.net/Plugin-Mactrack.md) (source:
+[Cacti/documentation](https://github.com/Cacti/documentation/blob/develop/Plugin-Mactrack.md)).
 
 ## Workflow
 

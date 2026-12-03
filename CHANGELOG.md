@@ -14,6 +14,11 @@ installation guidance and source-checked behavior.
 * security: Neutralise spreadsheet formula prefixes and double embedded quotes in CSV exports
 * security: Read the Cabletron port table through the Cacti SNMP API instead of building a command line
 * security: Require POST for SNMP option item reorder and removal, and scope removal to its option set
+* issue#241: Link the README to the MacTrack page in the Cacti documentation instead of the retired repository wiki
+* issue#276: Update a MAC authorization in place when its address is edited instead of adding a second entry with the same id, move the authorized flag on the port, staging and aggregated tables, reject an address another entry already authorizes, and give entries that already share an id their own id on upgrade
+* issue#306: Remove the empty mactrack_ajax.php endpoint and its realm entry, correct the 'aggregated' spelling in Utilities, and make locales/build_gettext.sh read the version from INFO and run with BSD tools
+* issue#351: Remove the top_header_tabs hook that no Cacti release fires, the track_errors handling that PHP 8 removed, and graph template hash globals that Cacti never defines
+* issue#399: Match ArpWatch entries to scanned MACs when a MAC address delimiter is configured
 * issue#474: Stop undefined array key warnings when SNMP table walks disagree (Extreme FDB/ARP and other vendor scanners), and restore the Foundry and Enterasys interface tables that were reset before use
 * issue#477: Keep a VLAN in the MAC Addresses VLAN filter while stored port history still references it, restore VLANs that earlier scans removed with a one-time backfill in the poller, and escape VLAN names in the filter
 * issue#478: Keep filter text made only of zeros, such as 00, instead of letting Cacti's request validation reduce it to 0

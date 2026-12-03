@@ -1239,6 +1239,69 @@ function mactrack_fix_aruba_oscx_device_type_functions(): void {
 }
 
 /**
+ * Checks whether mac_track_macauth has its mac_id key as a unique index.
+ *
+ * @return bool
+ */
+function mactrack_macauth_ids_unique(): bool {
+	$index = db_fetch_assoc_prepared('SHOW INDEX FROM mac_track_macauth WHERE Key_name = ?', ['mac_id']);
+
+	return cacti_sizeof($index) > 0 && (int) $index[0]['Non_unique'] === 0;
+}
+
+/**
+ * Gives every MAC authorization its own mac_id and makes the mac_id key
+ * unique. Before #276 was fixed, editing an entry's address added a second
+ * row that reused the entry's mac_id. Those rows are kept, and each extra
+ * one gets a new id, so no authorization is lost.
+ *
+ * @return bool True when the mac_id key is unique afterwards, or the table
+ *              does not exist yet.
+ */
+function mactrack_unique_macauth_ids(): bool {
+	if (!mactrack_db_table_exists('mac_track_macauth') || mactrack_macauth_ids_unique()) {
+		return true;
+	}
+
+	$has_index = cacti_sizeof(db_fetch_assoc_prepared('SHOW INDEX FROM mac_track_macauth WHERE Key_name = ?', ['mac_id'])) > 0;
+
+	$rows = db_fetch_assoc_prepared('SELECT ma.mac_address, ma.mac_id
+		FROM mac_track_macauth AS ma
+		INNER JOIN (
+			SELECT mac_id
+			FROM mac_track_macauth
+			GROUP BY mac_id
+			HAVING COUNT(*) > 1
+		) AS dup
+		ON ma.mac_id = dup.mac_id
+		ORDER BY ma.mac_id, ma.added_date, ma.mac_address', []);
+
+	$next = (int) db_fetch_cell_prepared('SELECT MAX(mac_id) FROM mac_track_macauth', []) + 1;
+	$seen = [];
+
+	foreach ((array) $rows as $row) {
+		// The oldest row keeps the id; later copies are renumbered.
+		if (!isset($seen[$row['mac_id']])) {
+			$seen[$row['mac_id']] = true;
+
+			continue;
+		}
+
+		if (!db_execute_prepared('UPDATE mac_track_macauth
+			SET mac_id = ?, added_date = added_date
+			WHERE mac_address = ?',
+			[$next++, $row['mac_address']])) {
+			cacti_log('MACTRACK: Could not renumber a duplicate MAC authorization id; the mac_id key was not made unique', false, 'SYSTEM');
+
+			return false;
+		}
+	}
+
+	return (bool) db_execute_prepared('ALTER TABLE mac_track_macauth
+		' . ($has_index ? 'DROP INDEX `mac_id`, ' : '') . 'ADD UNIQUE INDEX `mac_id` (`mac_id`)', []);
+}
+
+/**
  * Checks whether at least one MacTrack site record already exists.
  *
  * @return bool True if one or more sites exist, false otherwise.
@@ -1752,7 +1815,7 @@ function mactrack_setup_database(bool $notify_seed_failure = false): bool {
 	$data['columns'][] = ['name' => 'added_date', 'type' => 'timestamp', 'NULL' => false, 'default' => 'CURRENT_TIMESTAMP', 'on_update' => 'CURRENT_TIMESTAMP'];
 	$data['columns'][] = ['name' => 'added_by', 'type' => 'varchar(20)', 'NULL' => false, 'default' => ''];
 	$data['primary']   = 'mac_address';
-	$data['keys'][]    = ['name' => 'mac_id', 'columns' => 'mac_id'];
+	$data['unique_keys'][] = ['name' => 'mac_id', 'columns' => 'mac_id'];
 	$data['type']      = 'InnoDB';
 	$data['comment']   = '';
 	api_plugin_db_table_create('mactrack', 'mac_track_macauth', $data);

@@ -40,7 +40,7 @@ mactrack/                                               # Repository root (insta
 ├── mactrack_utilities.php                              # Maintenance utilities
 ├── cli/                                                # Background CLI scripts (upgrade_database.php, upgrade_partitioning.php)
 ├── mactrack_vendormacs.php / mactrack_import_ouidb.php # Vendor OUI database import/lookup
-├── mactrack_ajax.php / mactrack_ajax_admin.php         # AJAX endpoints (viewer / admin)
+├── mactrack_ajax_admin.php                             # AJAX endpoint (admin)
 ├── poller_mactrack.php                                 # Background poller entry point (CLI)
 ├── mactrack.sql                                        # Baseline schema
 ├── INFO                                                # Plugin metadata (name, version, compat)
@@ -114,7 +114,7 @@ Wrap user-facing strings in `__('text', 'mactrack')` where the surrounding code 
 ## Plugin Architecture
 
 ### Plugin Hooks
-Register hooks in `plugin_mactrack_install()` (`setup.php`), including `top_header_tabs`, `top_graph_header_tabs`, `config_arrays`, `draw_navigation_text`, `config_form`, `config_settings`, `poller_bottom`, `page_head`, `api_device_save` (routed to `mactrack_actions.php`), `device_action_array/prepare/execute`.
+Register hooks in `plugin_mactrack_install()` (`setup.php`), including `top_graph_header_tabs`, `config_arrays`, `draw_navigation_text`, `config_form`, `config_settings`, `poller_bottom`, `page_head`, `api_device_save` (routed to `mactrack_actions.php`), `device_action_array/prepare/execute`.
 
 ### Poller Integration
 `poller_mactrack.php` is the CLI entry point invoked from `poller_bottom`; SNMP discovery/collection logic lives in `mactrack_snmp.php`.

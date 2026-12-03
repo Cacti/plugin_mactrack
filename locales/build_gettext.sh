@@ -52,11 +52,16 @@ fi
 echo "Updating Cacti language gettext language file..."
 cd ${BASE_PATH}
 
-${XGETTEXT_BIN} --no-wrap --add-location=file --from-code=UTF-8 --copyright-holder="The Cacti Group" --package-name="Cacti" --package-version=`cat include/cacti_version` --msgid-bugs-address="developers@cacti.net" -F -k__gettext -k__ -k__n:1,2 -k__x:1c,2 -k__xn:1c,2,3 -k__esc -k__esc_n:1,2 -k__esc_x:1c,2 -k__esc_xn:1c,2,3 -k__date -o locales/po/cacti.pot `find . -maxdepth 2 -name \*.php | sort`
+# Plugins have no include/cacti_version; the version lives in INFO
+PLUGIN_VERSION=`sed -n 's/^version[[:space:]]*=[[:space:]]*//p' INFO | tr -d '\r'`
 
-sed -i 's/FULL NAME <EMAIL@ADDRESS\>/Cacti Developers <developers@cacti.net>/g' locales/po/cacti.pot
-sed -i 's/LANGUAGE <LL@li.org>/Cacti Developers <developers@cacti.net>/g' locales/po/cacti.pot
-sed -i 's/CHARSET/UTF-8/g' locales/po/cacti.pot
+${XGETTEXT_BIN} --no-wrap --add-location=file --from-code=UTF-8 --copyright-holder="The Cacti Group" --package-name="Cacti" --package-version="${PLUGIN_VERSION}" --msgid-bugs-address="developers@cacti.net" -F -k__gettext -k__ -k__n:1,2 -k__x:1c,2 -k__xn:1c,2,3 -k__esc -k__esc_n:1,2 -k__esc_x:1c,2 -k__esc_xn:1c,2,3 -k__date -o locales/po/cacti.pot `find . -maxdepth 2 -name \*.php | sort`
+
+# Write through a temporary file; GNU and BSD sed disagree on 'sed -i'
+sed -e 's/FULL NAME <EMAIL@ADDRESS\>/Cacti Developers <developers@cacti.net>/g' \
+	-e 's/LANGUAGE <LL@li.org>/Cacti Developers <developers@cacti.net>/g' \
+	-e 's/CHARSET/UTF-8/g' \
+	locales/po/cacti.pot > locales/po/cacti.pot.tmp && mv locales/po/cacti.pot.tmp locales/po/cacti.pot
 
 # Merge any changes to POT file into language files
 echo "Merging updates to language files..."
@@ -67,7 +72,7 @@ for file in `ls -1 locales/po/*.po`;do
 done
 
 for file in `ls -1 locales/po/*.po`;do
-  ofile=$(basename --suffix=.po ${file})
+  ofile=`basename ${file} .po`
   echo "Converting $file to LC_MESSAGES/${ofile}.mo"
   msgfmt ${file} -o locales/LC_MESSAGES/${ofile}.mo
 done
