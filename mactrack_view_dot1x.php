@@ -135,7 +135,7 @@ function mactrack_view_dot1x_validate_request_vars(): void {
 			]
 	];
 
-	validate_store_request_vars($filters, 'sess_mtv_dot1x');
+	mactrack_validate_store_request_vars($filters, 'sess_mtv_dot1x');
 	// ================= input validation =================
 }
 

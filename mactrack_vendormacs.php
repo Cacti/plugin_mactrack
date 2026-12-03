@@ -73,7 +73,7 @@ function mactrack_vmacs_validate_request_vars(): void {
 			]
 	];
 
-	validate_store_request_vars($filters, 'sess_mt_vmacs');
+	mactrack_validate_store_request_vars($filters, 'sess_mt_vmacs');
 	// ================= input validation =================
 }
 
