@@ -758,10 +758,11 @@ function mactrack_setup_table_new($operator_initiated = true): bool {
 function mactrack_page_head() {
 	global $config;
 
-	// Cacti 1.2.32+ ships the shared card chrome in core (include/js/cards.js +
-	// include/css/cards.css); bundle the plugin's own copy only when core does
-	// not provide it.
-	$core_cards = file_exists($config['base_path'] . '/include/js/cards.js');
+	// Cacti 1.2.32+ ships the shared card chrome and chart widgets in core
+	// (include/js/cards.js, include/css/cards.css and include/css/card-widgets.css);
+	// bundle the plugin's own copy only when core does not provide it.
+	$core_cards   = file_exists($config['base_path'] . '/include/js/cards.js');
+	$core_widgets = file_exists($config['base_path'] . '/include/css/card-widgets.css');
 
 	print get_md5_include_js('plugins/mactrack/js/mactrack.js');
 	print get_md5_include_js('plugins/mactrack/js/mactrack_snmp.js');
@@ -772,6 +773,10 @@ function mactrack_page_head() {
 
 	if (!$core_cards) {
 		print get_md5_include_css('plugins/mactrack/css/cards.css');
+	}
+
+	if (!$core_widgets) {
+		print get_md5_include_css('plugins/mactrack/css/card-widgets.css');
 	}
 	print get_md5_include_css('plugins/mactrack/css/mactrack-dashboard.css');
 
