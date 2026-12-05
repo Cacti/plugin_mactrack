@@ -489,11 +489,6 @@ function mactrack_error_handler($level, $message, $file, $line, $context = []) {
 		case E_NOTICE:
 		case E_USER_NOTICE:
 			break;
-		case E_STRICT:
-			cacti_log($error, false, 'ERROR');
-			cacti_debug_backtrace('PHP ERROR STRICT');
-
-			break;
 		default:
 			cacti_log($error, false, 'ERROR');
 			cacti_debug_backtrace('PHP ERROR');
