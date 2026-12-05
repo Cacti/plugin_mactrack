@@ -21,9 +21,9 @@
 * issue#477: Keep a VLAN in the MAC Addresses VLAN filter while stored port history still references it, restore VLANs that earlier scans removed with a one-time backfill in the poller, and escape VLAN names in the filter
 * issue#478: Keep filter text made only of zeros, such as 00, instead of letting Cacti's request validation reduce it to 0
 * issue#479: Show the last runtime statistics; the poller stored them with a trailing space that the statistics display could not parse
+* issue: Bundle css/card-widgets.css, a byte-identical copy of the Cacti core Card API chart-widget stylesheet (Cacti/cacti#9322, Cacti/cacti#9323), and load it only on cores that do not ship include/css/card-widgets.css, so card bodies can use the shared .cc* chart widgets, including the CSS-only progress ring, on older cores
 * issue: Partition 802.1x history on new installations and include it in partition maintenance and upgrades
 * issue: Refresh README release/source compatibility, installation guidance and source-checked behavior
-* dev: Bundle css/card-widgets.css, a byte-identical copy of the Cacti core Card API chart-widget stylesheet (Cacti/cacti#9322, Cacti/cacti#9323), and load it only on cores that do not ship include/css/card-widgets.css, so card bodies can use the shared .cc* chart widgets, including the CSS-only progress ring, on older cores
 * issue: Sync js/cards.js with the Cacti core Card API controller (Cacti/cacti#8928): defer a card refresh until an in-flight grow or shrink settles so it no longer reverts the resize, target drops by row start so a taller card no longer captures a drop in a later row and a dragged card alone in its row no longer jumps up a row, and bind the add-card control once so a re-initialised grid receives added cards
 
 --- 5.0 ---
