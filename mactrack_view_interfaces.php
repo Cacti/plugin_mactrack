@@ -521,12 +521,14 @@ function mactrack_display_array(): array {
 			'sort'    => 'ASC'
 		],
 		'inBound' => [
-			'display' => __('InBound %%%', 'mactrack'),
+			// xgettext:no-php-format
+			'display' => __('InBound %%', 'mactrack'),
 			'align'   => 'right',
 			'sort'    => 'DESC'
 		],
 		'outBound' => [
-			'display' => __('OutBound %%%', 'mactrack'),
+			// xgettext:no-php-format
+			'display' => __('OutBound %%', 'mactrack'),
 			'align'   => 'right',
 			'sort'    => 'DESC'
 		],

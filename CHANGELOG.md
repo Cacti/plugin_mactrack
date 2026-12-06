@@ -25,6 +25,7 @@
 * issue: On Cacti 1.2.32 and later, the scan lock, the partition lock, the aggregated port table rebuild and key repair, and the Default site setup coordinate through Cacti's process registry instead of GET_LOCK(), so each stays exclusive on a database cluster where named locks are granted per node, and each holder renews and releases only the registry row its own insert created, stopping a long copy if that row expired; on Cacti 1.2.29 to 1.2.31 the registry is used once the processes table has been converted to InnoDB as the README describes, on Cacti 1.3.0 once its upgrade has converted the table, and otherwise the named locks are kept (Cacti/plugin_syslog#502)
 * issue: Partition 802.1x history on new installations and include it in partition maintenance and upgrades
 * issue: Refresh README release/source compatibility, installation guidance and source-checked behavior
+* issue: Show the InBound % and OutBound % column headers with one percent sign instead of %%: use %% instead of %%% in the translatable text, mark it as plain text for xgettext
 * issue: Sync js/cards.js with the Cacti core Card API controller (Cacti/cacti#8928): defer a card refresh until an in-flight grow or shrink settles so it no longer reverts the resize, target drops by row start so a taller card no longer captures a drop in a later row and a dragged card alone in its row no longer jumps up a row, and bind the add-card control once so a re-initialised grid receives added cards
 
 --- 5.0 ---
