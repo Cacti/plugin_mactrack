@@ -475,6 +475,21 @@ if (!function_exists('register_process_start')) {
 	}
 }
 
+if (!function_exists('register_process')) {
+	function register_process($tasktype, $taskname, $taskid, $pid, $timeout) {
+		$GLOBALS['__test_db_calls'][] = array('fn' => 'register_process', 'sql' => "$tasktype:$taskname:$taskid", 'params' => array($pid, $timeout));
+
+		return mactrack_test_next_return('register_process', true);
+	}
+}
+
+/*
+ * lib/mactrack_task_lock.php reads the registry's engine once per process.
+ * Recording it as not converted keeps every test on the named locks unless
+ * it opts into the registry (tests/Unit/TaskLockTest.php).
+ */
+$GLOBALS['mactrack_task_registry_converted'] = false;
+
 if (!function_exists('unregister_process')) {
 	function unregister_process($tasktype, $taskname, $taskid = 0, $pid = -1) {
 		$GLOBALS['__test_db_calls'][] = array('fn' => 'unregister_process', 'sql' => "$tasktype:$taskname:$taskid", 'params' => array($pid));

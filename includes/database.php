@@ -22,6 +22,8 @@
  +-------------------------------------------------------------------------+
 */
 
+include_once(__DIR__ . '/../lib/mactrack_task_lock.php');
+
 /**
  * Applies incremental schema migrations to bring an existing MacTrack
  * installation's tables up to the current expected structure (e.g.
@@ -886,9 +888,11 @@ function mactrack_rebuild_aggregated_ports(): bool {
 	// name well under MySQL's 64-character GET_LOCK limit and avoids the weak
 	// hashing that SonarCloud flags; the value only has to be stable, not
 	// cryptographically strong.
-	$lock_name = 'mactrack.aggregated_rebuild.' . substr(hash('sha256', (string) $database_default), 0, 32);
+	$lock_name  = 'mactrack.aggregated_rebuild.' . substr(hash('sha256', (string) $database_default), 0, 32);
+	$registered = mactrack_task_lock('aggregated_rebuild', 0, 0, 86400);
+	$locked     = $registered ?? (string) db_fetch_cell_prepared('SELECT GET_LOCK(?, ?)', [$lock_name, 0]) === '1';
 
-	if ((string) db_fetch_cell_prepared('SELECT GET_LOCK(?, ?)', [$lock_name, 0]) !== '1') {
+	if (!$locked) {
 		return false;
 	}
 
@@ -1032,7 +1036,11 @@ function mactrack_rebuild_aggregated_ports(): bool {
 
 		return true;
 	} finally {
-		db_fetch_cell_prepared('SELECT RELEASE_LOCK(?)', [$lock_name]);
+		if ($registered !== null) {
+			mactrack_task_unlock('aggregated_rebuild', 0);
+		} else {
+			db_fetch_cell_prepared('SELECT RELEASE_LOCK(?)', [$lock_name]);
+		}
 	}
 }
 
@@ -1150,9 +1158,11 @@ function mactrack_repair_aggregated_ports_key(): bool {
 		return true;
 	}
 
-	$lock_name = 'mactrack.aggregated.' . sha1((string) $database_default);
+	$lock_name  = 'mactrack.aggregated.' . sha1((string) $database_default);
+	$registered = mactrack_task_lock('aggregated_key', 0, 0, 86400);
+	$locked     = $registered ?? (string) db_fetch_cell_prepared('SELECT GET_LOCK(?, ?)', [$lock_name, 0]) === '1';
 
-	if ((string) db_fetch_cell_prepared('SELECT GET_LOCK(?, ?)', [$lock_name, 0]) !== '1') {
+	if (!$locked) {
 		return false;
 	}
 
@@ -1213,7 +1223,11 @@ function mactrack_repair_aggregated_ports_key(): bool {
 
 		return true;
 	} finally {
-		db_fetch_cell_prepared('SELECT RELEASE_LOCK(?)', [$lock_name]);
+		if ($registered !== null) {
+			mactrack_task_unlock('aggregated_key', 0);
+		} else {
+			db_fetch_cell_prepared('SELECT RELEASE_LOCK(?)', [$lock_name]);
+		}
 	}
 }
 
@@ -1313,8 +1327,9 @@ function mactrack_site_configuration_exists(): bool {
 }
 
 /**
- * Seeds a single "Default" MacTrack site when none exist yet, using a
- * MySQL advisory lock (GET_LOCK/RELEASE_LOCK) plus a NOT EXISTS guard
+ * Seeds a single "Default" MacTrack site when none exist yet, using the
+ * `default_site` task in Cacti's process registry when it is cluster-safe,
+ * else a MySQL advisory lock (GET_LOCK/RELEASE_LOCK), plus a NOT EXISTS guard
  * on the insert to reduce (though not fully eliminate, per issue #360)
  * the risk of a duplicate-site race between concurrent requests. A
  * no-op that returns true immediately if a site already exists.
@@ -1342,8 +1357,9 @@ function mactrack_seed_default_site(?int $lock_timeout = null): bool {
 	// This advisory lock improves the legacy check-then-insert behavior, but a
 	// reconnect can release it. Database-enforced name uniqueness needs the
 	// duplicate-safe legacy migration tracked in #360.
-	$lock_name = 'mactrack.default.' . sha1((string) $database_default);
-	$locked    = db_fetch_cell_prepared('SELECT GET_LOCK(?, ?)', [$lock_name, $lock_timeout]);
+	$lock_name  = 'mactrack.default.' . sha1((string) $database_default);
+	$registered = mactrack_task_lock('default_site', 0, $lock_timeout, 300);
+	$locked     = $registered ?? db_fetch_cell_prepared('SELECT GET_LOCK(?, ?)', [$lock_name, $lock_timeout]);
 
 	if ((string) $locked !== '1') {
 		if (mactrack_site_configuration_exists()) {
@@ -1370,10 +1386,14 @@ function mactrack_seed_default_site(?int $lock_timeout = null): bool {
 
 		return false;
 	} finally {
-		$released = db_fetch_cell_prepared('SELECT RELEASE_LOCK(?)', [$lock_name]);
+		if ($registered !== null) {
+			mactrack_task_unlock('default_site', 0);
+		} else {
+			$released = db_fetch_cell_prepared('SELECT RELEASE_LOCK(?)', [$lock_name]);
 
-		if ((string) $released !== '1') {
-			cacti_log('MacTrack Default-site setup lock was not owned when release was attempted', false, 'MACTRACK');
+			if ((string) $released !== '1') {
+				cacti_log('MacTrack Default-site setup lock was not owned when release was attempted', false, 'MACTRACK');
+			}
 		}
 	}
 }
