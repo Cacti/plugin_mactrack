@@ -62,6 +62,72 @@ interface to install and enable Mactrack.
 Net_DNS2 ships with the plugin under `Net/`, so there is nothing else to
 install.
 
+### Locks and high availability
+
+MacTrack keeps the work that must not run twice at once (a scan or port table
+conversion, partition changes, the aggregated port table rebuild and key repair,
+and the Default site setup) in Cacti's process registry rather than in
+`GET_LOCK()`.  A named lock lives on one database server, so it is neither
+shared by the nodes of a Galera cluster or a proxy that spreads connections
+over them, nor kept across a failover.  The registry is a table in the Cacti
+database, so it is shared by every node once it is InnoDB with a unique key on
+the task.  Until then MacTrack keeps its named locks, which are only safe when
+every Cacti connection goes to one database server.
+
+#### The process registry must be InnoDB in an HA setup
+
+| Cacti version | `processes` table | Action |
+| --- | --- | --- |
+| 1.2.32 and later 1.2.x | Converted to InnoDB with the unique `task` key by Cacti itself | None |
+| 1.3.0 and later | Converted to InnoDB with the unique `task` key by the 1.3.0 upgrade | None |
+| 1.2.29 to 1.2.31 | Created as `MEMORY`, keyed on the pid | Convert it by hand, as below, before relying on MacTrack's locks in an HA setup |
+
+On Cacti 1.2.29, 1.2.30 or 1.2.31 only, run the same change that 1.2.32 makes,
+once, against the Cacti database (on one node; the result replicates once the
+table is InnoDB).  The `DELETE` keeps the newest row of any task registered
+twice, as the unique key can not be added while duplicates exist:
+
+```sql
+DELETE older
+	FROM processes AS older
+	INNER JOIN processes AS newer
+	ON older.tasktype = newer.tasktype
+	AND older.taskname = newer.taskname
+	AND older.taskid = newer.taskid
+	AND older.id < newer.id;
+
+ALTER TABLE processes
+	ENGINE=InnoDB,
+	ADD UNIQUE KEY `task` (`tasktype`, `taskname`, `taskid`);
+```
+
+Check the result with:
+
+```sql
+SELECT t.ENGINE,
+	(SELECT COUNT(*)
+		FROM information_schema.STATISTICS AS s
+		WHERE s.TABLE_SCHEMA = t.TABLE_SCHEMA
+		AND s.TABLE_NAME = t.TABLE_NAME
+		AND s.INDEX_NAME = 'task'
+		AND s.NON_UNIQUE = 0) AS task_key
+	FROM information_schema.TABLES AS t
+	WHERE t.TABLE_SCHEMA = SCHEMA()
+	AND t.TABLE_NAME = 'processes';
+```
+
+which should report `InnoDB` and a `task_key` of 3.  MacTrack detects the
+converted table and uses the registry from then on: through Cacti's
+`cacti_process_registry_ensure_table()` where Cacti has it, otherwise through
+the same check as above.  On Cacti 1.3.0 the registry is therefore used once
+its upgrade has converted the table.  Each
+process reads the table once, so after converting it, let a running
+`cli/upgrade_database.php` or `cli/upgrade_partitioning.php` finish (or stop
+and start it again) and do not convert it while the MacTrack poller is running,
+so that every holder switches to the registry together.  Do not run it on other
+Cacti versions: later ones convert the table themselves.  A single database
+server without failover does not need the change.
+
 ## Documentation
 
 MacTrack documentation, including setup steps and troubleshooting tips, is

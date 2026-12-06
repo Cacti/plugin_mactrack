@@ -132,9 +132,9 @@ if (!$registered && !$force) {
 
 // The scan lock keeps the upgrade apart from a scan and from a port table
 // conversion (cli/upgrade_partitioning.php): both write mac_track_ports, which the
-// upgrade rewrites in place. Held until exit; the server frees it if the
-// process dies. The console relaunches the upgrade once the lock is free.
-if ((string) db_fetch_cell_prepared('SELECT GET_LOCK(?, 0)', [mactrack_lock_name('scan')]) !== '1') {
+// upgrade rewrites in place. Held until the process exits. The console
+// relaunches the upgrade once the lock is free.
+if (!mactrack_partition_scan_lock()) {
 	upgrade_debug('A MacTrack scan or port table conversion is running; the upgrade will be retried');
 
 	if ($registered) {

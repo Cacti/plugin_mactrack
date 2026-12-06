@@ -1295,7 +1295,7 @@ describe('history changes during a rebuild', function () {
 
 		expect($util)->toContain("if (\$history_locked) {\n\tmactrack_partition_history_end();");
 		expect($upgr)->toContain('mactrack_partition_rebuild_pending() !== []');
-		expect(strpos($upgr, 'mactrack_partition_rebuild_pending'))->toBeGreaterThan(strpos($upgr, "mactrack_lock_name('scan')"));
+		expect(strpos($upgr, 'mactrack_partition_rebuild_pending'))->toBeGreaterThan(strpos($upgr, 'if (!mactrack_partition_scan_lock()) {'));
 		expect(strpos($upgr, 'mactrack_partition_rebuild_pending'))->toBeLessThan(strpos($upgr, 'mactrack_perform_upgrade()'));
 	});
 
