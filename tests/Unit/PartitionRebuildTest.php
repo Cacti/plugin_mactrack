@@ -412,6 +412,25 @@ describe('rebuild', function () {
 		expect($GLOBALS['__test_config_options']['mt_partition_pending'])->toBe('');
 	});
 
+	it('stops the copy when its scan or partition task expired', function () {
+		mt_ur_db();
+		mt_ur_exists([0, 1, 0]);
+		$GLOBALS['mactrack_task_held'] = ['scan:0' => ['scan', 0, 41]];
+		mactrack_test_queue_return('db_affected_rows', 4);
+		mactrack_test_queue_return('db_affected_rows', 0);
+
+		try {
+			$r = mactrack_upart_rebuild('mac_track_ports', 'week', null, 0, MT_UR_NOW);
+		} finally {
+			$GLOBALS['mactrack_task_held'] = [];
+		}
+
+		expect($r['ok'])->toBeFalse();
+		expect($r['reason'])->toContain('lock expired during the copy');
+		expect(array_filter(mt_ur_sql(), fn ($s) => str_starts_with($s, 'INSERT INTO')))->toHaveCount(1);
+		expect(array_filter(mt_ur_sql(), fn ($s) => str_starts_with($s, 'DROP TABLE')))->toBe([]);
+	});
+
 	it('copies each scan date with its own value, oldest first', function () {
 		mt_ur_db();
 		mt_ur_exists([0, 1, 0]);
@@ -1295,7 +1314,7 @@ describe('history changes during a rebuild', function () {
 
 		expect($util)->toContain("if (\$history_locked) {\n\tmactrack_partition_history_end();");
 		expect($upgr)->toContain('mactrack_partition_rebuild_pending() !== []');
-		expect(strpos($upgr, 'mactrack_partition_rebuild_pending'))->toBeGreaterThan(strpos($upgr, "mactrack_lock_name('scan')"));
+		expect(strpos($upgr, 'mactrack_partition_rebuild_pending'))->toBeGreaterThan(strpos($upgr, 'if (!mactrack_partition_scan_lock()) {'));
 		expect(strpos($upgr, 'mactrack_partition_rebuild_pending'))->toBeLessThan(strpos($upgr, 'mactrack_perform_upgrade()'));
 	});
 

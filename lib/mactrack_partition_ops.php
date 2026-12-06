@@ -29,6 +29,8 @@
  * from lib/mactrack_partitions.php, which validates every name.
  */
 
+include_once(__DIR__ . '/mactrack_task_lock.php');
+
 /**
  * Names a MacTrack advisory lock for this database. GET_LOCK names are
  * shared by every database on the server, so two Cacti installs on one
@@ -45,24 +47,32 @@ function mactrack_lock_name(string $purpose): string {
 }
 
 /**
- * Takes the named lock that serializes partition DDL between the poller,
- * maintenance and Utilities.
+ * Takes the lock that serializes partition DDL between the poller,
+ * maintenance and Utilities: the `partitions` task in Cacti's process
+ * registry when it is cluster-safe, else a named lock.
  *
  * @param int $wait Seconds to wait for the lock.
  *
  * @return bool True when the lock was taken within $wait seconds.
  */
 function mactrack_partition_lock(int $wait = 10): bool {
-	return (string) db_fetch_cell_prepared('SELECT GET_LOCK(?, ' . max(0, $wait) . ')', [mactrack_lock_name('partitions')]) === '1';
+	// A conversion holds it for its whole run, which can take hours.
+	$registered = mactrack_task_lock('partitions', 0, max(0, $wait), 86400);
+
+	return $registered ?? (string) db_fetch_cell_prepared('SELECT GET_LOCK(?, ' . max(0, $wait) . ')', [mactrack_lock_name('partitions')]) === '1';
 }
 
 /**
- * Releases the named partition lock.
+ * Releases the partition lock.
  *
  * @return void
  */
 function mactrack_partition_unlock(): void {
-	db_fetch_cell_prepared('SELECT RELEASE_LOCK(?)', [mactrack_lock_name('partitions')]);
+	if (mactrack_task_held('partitions', 0)) {
+		mactrack_task_unlock('partitions', 0);
+	} else {
+		db_fetch_cell_prepared('SELECT RELEASE_LOCK(?)', [mactrack_lock_name('partitions')]);
+	}
 }
 
 /**
@@ -132,18 +142,34 @@ function mactrack_partition_optimize(): array {
 }
 
 /**
+ * Takes the scan lock: the `scan` task in Cacti's process registry when it
+ * is cluster-safe, else a named lock. A registry entry is released when
+ * this process ends, as the server frees a named lock with its connection.
+ * cli/upgrade_database.php takes it here too, so the upgrade, a scan and a
+ * conversion exclude each other.
+ *
+ * @return bool False when another process holds the lock.
+ */
+function mactrack_partition_scan_lock(): bool {
+	// A conversion or a database upgrade holds it for its whole run, up to a day.
+	$registered = mactrack_task_lock('scan', 0, 0, 86400);
+
+	return $registered ?? (string) db_fetch_cell_prepared('SELECT GET_LOCK(?, 0)', [mactrack_lock_name('scan')]) === '1';
+}
+
+/**
  * Takes the scan lock that keeps a scan and a table conversion apart.
  *
  * The poller calls this before any scan or maintenance and keeps the lock
  * until it exits; cli/upgrade_partitioning.php holds it for its whole run.
- * The server releases a named lock when its connection ends, so when the
- * lock is free while mt_partition_converting is still set, the conversion
- * died, and the flag is cleared.
+ * The lock is released when its process ends, so when the lock is free
+ * while mt_partition_converting is still set, the conversion died, and the
+ * flag is cleared.
  *
  * @return bool False when another process holds the lock.
  */
 function mactrack_partition_scan_begin(): bool {
-	if ((string) db_fetch_cell_prepared('SELECT GET_LOCK(?, 0)', [mactrack_lock_name('scan')]) !== '1') {
+	if (!mactrack_partition_scan_lock()) {
 		return false;
 	}
 
@@ -157,14 +183,18 @@ function mactrack_partition_scan_begin(): bool {
 
 /**
  * Releases the scan lock taken by mactrack_partition_scan_begin(). The
- * poller never calls it: its lock ends with its connection. A web request
+ * poller never calls it: its lock ends with its process. A web request
  * that took the lock for one action releases it at once, because Cacti
  * may keep the connection open.
  *
  * @return void
  */
 function mactrack_partition_scan_end(): void {
-	db_fetch_cell_prepared('SELECT RELEASE_LOCK(?)', [mactrack_lock_name('scan')]);
+	if (mactrack_task_held('scan', 0)) {
+		mactrack_task_unlock('scan', 0);
+	} else {
+		db_fetch_cell_prepared('SELECT RELEASE_LOCK(?)', [mactrack_lock_name('scan')]);
+	}
 }
 
 /**
