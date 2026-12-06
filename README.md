@@ -109,6 +109,13 @@ DELETE older
 ALTER TABLE processes ADD UNIQUE KEY `task` (`tasktype`, `taskname`, `taskid`);
 ```
 
+Each node converts its own `MEMORY` rows, and the `DELETE` replicates the rows
+it removed rather than its condition, so nodes that held different
+registrations still differ afterwards.  On a Galera cluster, stop the poller on
+every Cacti host and run `TRUNCATE TABLE processes;` in place of the `DELETE`,
+which empties the registry on every node before the key is added; the registry
+only holds short-lived entries.
+
 Check the result with:
 
 ```sql

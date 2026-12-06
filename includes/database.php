@@ -1017,6 +1017,10 @@ function mactrack_rebuild_aggregated_ports(): bool {
 
 			// Keep the process registry alive during a long rebuild.
 			heartbeat_process('mtupgrade', 'database');
+
+			if (!mactrack_task_renew_all()) {
+				return false;
+			}
 		}
 
 		// (e) Drop the copied source and record completion. Check the drop:

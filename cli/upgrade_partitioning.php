@@ -804,6 +804,10 @@ function mactrack_upart_copy(string $table, string $src, string $scheme, string 
 
 		heartbeat_process(MACTRACK_PARTITION_REBUILD_PROCESS[0], MACTRACK_PARTITION_REBUILD_PROCESS[1]);
 
+		if (!mactrack_task_renew_all()) {
+			return ['reason' => 'The scan or partition lock expired during the copy. Run this again.'] + $result;
+		}
+
 		if ($progress !== null) {
 			$progress($table, $i + 1, $count, $scan_date, $rows);
 		}

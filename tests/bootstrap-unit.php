@@ -475,6 +475,12 @@ if (!function_exists('register_process_start')) {
 	}
 }
 
+if (!function_exists('db_fetch_insert_id')) {
+	function db_fetch_insert_id($db_conn = false) {
+		return mactrack_test_next_return('db_fetch_insert_id', $GLOBALS['__test_insert_id'] ?? 0);
+	}
+}
+
 if (!function_exists('register_process')) {
 	function register_process($tasktype, $taskname, $taskid, $pid, $timeout) {
 		$GLOBALS['__test_db_calls'][] = array('fn' => 'register_process', 'sql' => "$tasktype:$taskname:$taskid", 'params' => array($pid, $timeout));

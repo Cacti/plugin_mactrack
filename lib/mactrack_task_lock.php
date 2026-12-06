@@ -221,25 +221,22 @@ function mactrack_task_lock_clock(int $usec): float {
 
 /**
  * Records the registry row of a task this process just registered, and
- * releases it at exit. The unique task key makes the one row with this pid
- * ours; release and any later check go by its id, so a successor on another
- * host with the same pid is never touched.
+ * releases it at exit. The row's id is the insert id of the winning insert on
+ * this connection, so release, renewal and any later check go by it, and a
+ * successor on another host with the same pid is never touched.
+ *
+ * Call it straight after a registration that won, before anything else is
+ * inserted on this connection.
  *
  * @param string $task   Task name.
  * @param int    $taskid Task id.
  *
- * @return bool False when the row is already gone.
+ * @return bool False when no row id is known; the row is then left to expire.
  */
 function mactrack_task_held_add(string $task, int $taskid): bool {
-	$id = db_fetch_cell_prepared('SELECT id
-		FROM processes
-		WHERE tasktype = ?
-		AND taskname = ?
-		AND taskid = ?
-		AND pid = ?',
-		['mactrack', $task, $taskid, (int) getmypid()]);
+	$id = db_fetch_insert_id();
 
-	if (!is_numeric($id)) {
+	if (!is_numeric($id) || (int) $id < 1) {
 		return false;
 	}
 
@@ -289,6 +286,38 @@ function mactrack_task_unlock(string $task, int $taskid): void {
 			AND taskid = ?',
 			[$held[2], 'mactrack', $task, $taskid]);
 	}
+}
+
+/**
+ * Renews every task this process holds, by row id, so a long run keeps its
+ * entries from expiring. A task whose row is gone was retired as expired and
+ * may have a new holder: it is no longer held, and the caller must stop.
+ *
+ * @return bool False when any task was lost.
+ */
+function mactrack_task_renew_all(): bool {
+	$kept = true;
+
+	foreach ($GLOBALS['mactrack_task_held'] ?? [] as $key => [$task, $taskid, $id]) {
+		$renewed = db_execute_prepared('UPDATE processes
+			SET started = NOW(), last_update = NOW()
+			WHERE id = ?
+			AND tasktype = ?
+			AND taskname = ?
+			AND taskid = ?',
+			[$id, 'mactrack', $task, $taskid]);
+
+		// Cacti's connection reports matched rows, so a renewal within the same second still counts one.
+		if (!$renewed || db_affected_rows() < 1) {
+			unset($GLOBALS['mactrack_task_held'][$key]);
+
+			cacti_log("MACTRACK: The $task task expired and was retired while this process held it", false, 'MACTRACK');
+
+			$kept = false;
+		}
+	}
+
+	return $kept;
 }
 
 /**

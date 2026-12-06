@@ -42,12 +42,12 @@ beforeEach(function () {
 	$GLOBALS['mactrack_task_registry_core'] = 'mt_tl_core';
 	$GLOBALS['mactrack_task_lock_clock']    = 'mt_tl_clock';
 
-	// The id of the registry row a won registration reads back.
-	mactrack_test_queue_return_for('db_fetch_cell_prepared', 'SELECT id FROM processes', '41');
+	// The insert id of a won registration: its registry row.
+	$GLOBALS['__test_insert_id'] = 41;
 });
 
 afterEach(function () {
-	unset($GLOBALS['mactrack_task_registry_core'], $GLOBALS['mactrack_task_lock_clock']);
+	unset($GLOBALS['mactrack_task_registry_core'], $GLOBALS['mactrack_task_lock_clock'], $GLOBALS['__test_insert_id']);
 
 	$GLOBALS['mactrack_task_registry_converted'] = false;
 	$GLOBALS['mactrack_task_held']               = [];
@@ -411,12 +411,11 @@ describe('process registry helper', function () {
 		expect($now)->toBeFloat()->toBeGreaterThanOrEqual($start + 0.019);
 	});
 
-	it('removes only the row it registered on release, by its id', function () {
+	it('removes only the row it registered on release, by its insert id', function () {
 		mactrack_task_lock('scan', 0, 0, 300);
 
-		$readback = mt_tl_calls('db_fetch_cell_prepared')[0];
-		expect(preg_replace('/\s+/', ' ', $readback['sql']))->toBe('SELECT id FROM processes WHERE tasktype = ? AND taskname = ? AND taskid = ? AND pid = ?')
-			->and($readback['params'])->toBe(['mactrack', 'scan', 0, getmypid()]);
+		// The id comes from the winning insert, not from a lookup by pid.
+		expect(mt_tl_calls('db_fetch_cell_prepared'))->toBe([]);
 
 		mactrack_task_unlock('scan', 0);
 
@@ -430,11 +429,65 @@ describe('process registry helper', function () {
 		expect(mt_tl_released())->toHaveCount(1);
 	});
 
-	it('holds nothing when its row is gone before it is read back', function () {
-		$GLOBALS['__test_matched_returns']['db_fetch_cell_prepared'] = [];
+	it('holds nothing and leaves the row to expire without a valid insert id', function ($id) {
+		$GLOBALS['__test_insert_id'] = $id;
 
 		expect(mactrack_task_lock('scan', 0, 0, 300))->toBeFalse()
 			->and(mactrack_task_held('scan', 0))->toBeFalse();
+
+		mactrack_task_release_all();
+
+		expect(mt_tl_released())->toBe([]);
+	})->with([0, '0', '', null, false, -3]);
+
+	it('renews every task it holds by row id', function () {
+		mactrack_task_lock('scan', 0, 0, 86400);
+		mactrack_task_lock('partitions', 0, 0, 86400);
+		mactrack_test_queue_return('db_affected_rows', 1);
+		mactrack_test_queue_return('db_affected_rows', 1);
+
+		expect(mactrack_task_renew_all())->toBeTrue()
+			->and(mactrack_task_held('scan', 0))->toBeTrue();
+
+		$renewals = array_values(array_filter(mt_tl_calls('db_execute_prepared'), fn ($c) => str_starts_with($c['sql'], 'UPDATE processes')));
+		expect($renewals)->toHaveCount(2)
+			->and(preg_replace('/\s+/', ' ', $renewals[0]['sql']))->toBe('UPDATE processes SET started = NOW(), last_update = NOW() WHERE id = ? AND tasktype = ? AND taskname = ? AND taskid = ?')
+			->and($renewals[0]['params'])->toBe([41, 'mactrack', 'scan', 0])
+			->and($renewals[1]['params'])->toBe([41, 'mactrack', 'partitions', 0]);
+	});
+
+	it('drops a task whose row was retired, and says so', function (bool $updated) {
+		mactrack_task_lock('scan', 0, 0, 86400);
+		mactrack_test_queue_return('db_execute_prepared', $updated);
+
+		expect(mactrack_task_renew_all())->toBeFalse()
+			->and(mactrack_task_held('scan', 0))->toBeFalse()
+			->and($GLOBALS['__test_cacti_log'])->toContain('MACTRACK: The scan task expired and was retired while this process held it');
+
+		mactrack_task_release_all();
+
+		expect(mt_tl_released())->toBe([]);
+	})->with(['no row matched' => [true], 'update failed' => [false]]);
+
+	it('renews nothing on the named locks', function () {
+		$GLOBALS['mt_tl']['ready'] = false;
+
+		expect(mactrack_task_renew_all())->toBeTrue()
+			->and(mt_tl_calls('db_execute_prepared'))->toBe([]);
+	});
+
+	it('stops the aggregated rebuild when its task expired during the copy', function () {
+		set_config_option('mt_aggregated_ports_rebuilt', 'copying');
+		mactrack_test_queue_return_for('db_fetch_assoc', "SHOW TABLES LIKE 'mac_track_aggregated_ports_upgrade'", [['t' => 'mac_track_aggregated_ports_upgrade']]);
+		mactrack_test_queue_return_for('db_fetch_assoc', "SHOW TABLES LIKE 'mac_track_aggregated_ports'", [['t' => 'mac_track_aggregated_ports']]);
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'SHOW INDEX FROM mac_track_aggregated_ports WHERE Key_name = ?', mt_tl_key_rows(0));
+		mactrack_test_queue_return_for('db_fetch_assoc', 'SELECT DISTINCT date_last', [['date_last' => '2026-11-12 06:15:07'], ['date_last' => '2026-11-12 06:30:07']]);
+
+		expect(mactrack_rebuild_aggregated_ports())->toBeFalse()
+			->and(array_filter(mt_tl_calls('db_execute_prepared'), fn ($c) => str_starts_with($c['sql'], 'INSERT INTO mac_track_aggregated_ports')))->toHaveCount(1)
+			->and(mt_tl_ran('DROP TABLE IF EXISTS mac_track_aggregated_ports_upgrade'))->toBeFalse()
+			->and($GLOBALS['__test_config_options']['mt_aggregated_ports_rebuilt'])->toBe('copying')
+			->and(mt_tl_released())->toBe([]);
 	});
 
 	it('releases what this process still holds when it ends', function () {
