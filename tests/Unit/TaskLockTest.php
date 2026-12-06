@@ -47,7 +47,7 @@ beforeEach(function () {
 });
 
 afterEach(function () {
-	unset($GLOBALS['mactrack_task_registry_core'], $GLOBALS['mactrack_task_lock_clock'], $GLOBALS['__test_insert_id']);
+	unset($GLOBALS['mactrack_task_registry_core'], $GLOBALS['mactrack_task_registry_hostname'], $GLOBALS['mactrack_task_lock_clock'], $GLOBALS['__test_insert_id']);
 
 	$GLOBALS['mactrack_task_registry_converted'] = false;
 	$GLOBALS['mactrack_task_held']               = [];
@@ -313,6 +313,31 @@ describe('process registry helper', function () {
 		'insert lost' => [0, false],
 	]);
 
+	it('on Cacti 1.3.0 registers through its host-aware register_process() once the upgrade converted the table', function () {
+		$GLOBALS['mactrack_task_registry_core']     = 'mt_tl_no_such_core';
+		$GLOBALS['mactrack_task_registry_hostname'] = 'mt_tl_core';
+		unset($GLOBALS['mactrack_task_registry_converted']);
+		mactrack_test_queue_return_for('db_fetch_row_prepared', 'information_schema.TABLES', ['engine' => 'InnoDB', 'task_key' => '3']);
+
+		expect(mactrack_task_lock('scan', 0, 0, 300))->toBeTrue()
+			->and(array_column(mt_tl_calls('register_process'), 'sql'))->toBe(['mactrack:scan:0'])
+			->and(mt_tl_calls('db_execute_prepared'))->toBe([]);
+
+		mactrack_task_unlock('scan', 0);
+
+		expect(mt_tl_released())->toBe([[41, 'mactrack', 'scan', 0]]);
+	});
+
+	it('on Cacti 1.3.0 keeps the named lock until the upgrade converted the table', function () {
+		$GLOBALS['mactrack_task_registry_core']     = 'mt_tl_no_such_core';
+		$GLOBALS['mactrack_task_registry_hostname'] = 'mt_tl_core';
+		unset($GLOBALS['mactrack_task_registry_converted']);
+		mactrack_test_queue_return_for('db_fetch_row_prepared', 'information_schema.TABLES', ['engine' => 'MEMORY', 'task_key' => '0']);
+
+		expect(mactrack_task_lock('scan', 0, 0, 300))->toBeNull()
+			->and(mt_tl_calls('register_process'))->toBe([]);
+	});
+
 	it('registers the task for this process with its timeout', function () {
 		expect(mactrack_task_lock('partitions', 0, 0, 86400))->toBeTrue()
 			->and(mt_tl_calls('register_process')[0]['sql'])->toBe('mactrack:partitions:0')
@@ -433,7 +458,9 @@ describe('process registry helper', function () {
 		$GLOBALS['__test_insert_id'] = $id;
 
 		expect(mactrack_task_lock('scan', 0, 0, 300))->toBeFalse()
-			->and(mactrack_task_held('scan', 0))->toBeFalse();
+			->and(mactrack_task_held('scan', 0))->toBeFalse()
+			->and($GLOBALS['__test_cacti_log'][0])->toContain('scan:0', 'row id is unavailable')
+			->and(mt_tl_calls('unregister_process'))->toBe([]);
 
 		mactrack_task_release_all();
 

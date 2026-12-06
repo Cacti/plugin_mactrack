@@ -79,7 +79,7 @@ every Cacti connection goes to one database server.
 | Cacti version | `processes` table | Action |
 | --- | --- | --- |
 | 1.2.32 and later 1.2.x | Converted to InnoDB with the unique `task` key by Cacti itself | None |
-| 1.3.0 and later | Converted to InnoDB with the unique `task` key by the 1.3.0 upgrade | None |
+| 1.3.0 and later | Converted to InnoDB with the unique `task` key by the 1.3.0 upgrade, and records each row's host | None |
 | 1.2.29 to 1.2.31 | Created as `MEMORY`, keyed on the pid | Convert it by hand, as below, before relying on MacTrack's locks in an HA setup |
 
 On Cacti 1.2.29, 1.2.30 or 1.2.31 only, run the same change that 1.2.32 makes,

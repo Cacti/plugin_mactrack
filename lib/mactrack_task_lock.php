@@ -33,7 +33,8 @@
  * named lock. See the README, "Locks and high availability".
  *
  * Unit test seams: $GLOBALS['mactrack_task_registry_core'] names the Cacti
- * function that makes the registry cluster-safe, $GLOBALS['mactrack_task_registry_converted']
+ * function that makes the registry cluster-safe, $GLOBALS['mactrack_task_registry_hostname']
+ * the one of Cacti's host-aware registry, $GLOBALS['mactrack_task_registry_converted']
  * caches the table check (unset it to check again) and
  * $GLOBALS['mactrack_task_lock_clock'] replaces mactrack_task_lock_clock().
  */
@@ -65,8 +66,21 @@ function mactrack_task_registry_ready(): bool {
 		return (bool) $core();
 	}
 
-	// Cacti 1.2.29 to 1.2.31: only once an administrator converted the table as the README describes.
+	// Cacti 1.3.0 once its upgrade, and 1.2.29 to 1.2.31 once an administrator, converted the table.
 	return mactrack_task_registry_converted();
+}
+
+/**
+ * Whether Cacti's register_process() reports its own INSERT IGNORE: Cacti
+ * 1.2.32 and later 1.2.x (with cacti_process_registry_ensure_table()) and
+ * 1.3.0 (whose host-aware registry records the host with each row).
+ *
+ * @return bool
+ */
+function mactrack_task_core_registers(): bool {
+	$host = $GLOBALS['mactrack_task_registry_hostname'] ?? 'cacti_process_registry_hostname';
+
+	return function_exists(mactrack_task_registry_core()) || function_exists($host);
 }
 
 /**
@@ -107,11 +121,11 @@ function mactrack_task_registry_converted(): bool {
  * @return bool True only when this insert won.
  */
 function mactrack_task_register(string $task, int $taskid, int $timeout): bool {
-	if (function_exists(mactrack_task_registry_core())) {
+	if (mactrack_task_core_registers()) {
 		return (bool) register_process('mactrack', $task, $taskid, (int) getmypid(), $timeout);
 	}
 
-	// Before 1.2.32 register_process() neither ignores a duplicate nor reports the outcome.
+	// On 1.2.29 to 1.2.31 register_process() neither ignores a duplicate nor reports the outcome.
 	db_execute_prepared('INSERT IGNORE INTO processes (tasktype, taskname, taskid, pid, timeout, started, last_update)
 		VALUES (?, ?, ?, ?, ?, NOW(), NOW())',
 		['mactrack', $task, $taskid, (int) getmypid(), $timeout]);
@@ -234,9 +248,12 @@ function mactrack_task_lock_clock(int $usec): float {
  * @return bool False when no row id is known; the row is then left to expire.
  */
 function mactrack_task_held_add(string $task, int $taskid): bool {
+	// The id of this connection's own insert: a read back could see a successor's row.
 	$id = db_fetch_insert_id();
 
 	if (!is_numeric($id) || (int) $id < 1) {
+		cacti_log("WARNING: MacTrack task $task:$taskid was registered, but its process registry row id is unavailable; it is left to expire", false, 'MACTRACK');
+
 		return false;
 	}
 
