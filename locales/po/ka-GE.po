@@ -2293,12 +2293,14 @@ msgid "Alias"
 msgstr "ფსევდონიმი"
 
 #: mactrack_view_interfaces.php
-msgid "InBound %%%"
-msgstr "შემომავალი %%%"
+#, no-php-format
+msgid "InBound %%"
+msgstr "შემომავალი %%"
 
 #: mactrack_view_interfaces.php
-msgid "OutBound %%%"
-msgstr "გამავალი %%%"
+#, no-php-format
+msgid "OutBound %%"
+msgstr "გამავალი %%"
 
 #: mactrack_view_interfaces.php
 msgid "In (B/S)"

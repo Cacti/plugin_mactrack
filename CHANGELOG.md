@@ -26,6 +26,7 @@
 * issue: Partition 802.1x history on new installations and include it in partition maintenance and upgrades
 * issue: Refresh README release/source compatibility, installation guidance and source-checked behavior
 * issue: Sync js/cards.js with the Cacti core Card API controller (Cacti/cacti#8928): defer a card refresh until an in-flight grow or shrink settles so it no longer reverts the resize, target drops by row start so a taller card no longer captures a drop in a later row and a dragged card alone in its row no longer jumps up a row, and bind the add-card control once so a re-initialised grid receives added cards
+* issue: Show the InBound % and OutBound % column headers with one percent sign instead of %%: use %% instead of %%% in the translatable text, mark it as plain text for xgettext, carry the existing translations over, double the bare percent signs some translations used, and recompile the .mo files
 
 --- 5.0 ---
 

@@ -2292,12 +2292,14 @@ msgid "Alias"
 msgstr "ተለዋጭ ስም"
 
 #: mactrack_view_interfaces.php
-msgid "InBound %%%"
-msgstr "ገቢ %%%"
+#, no-php-format
+msgid "InBound %%"
+msgstr "ገቢ %%"
 
 #: mactrack_view_interfaces.php
-msgid "OutBound %%%"
-msgstr "ወጪ %%%"
+#, no-php-format
+msgid "OutBound %%"
+msgstr "ወጪ %%"
 
 #: mactrack_view_interfaces.php
 msgid "In (B/S)"

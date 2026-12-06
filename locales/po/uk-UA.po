@@ -2292,12 +2292,14 @@ msgid "Alias"
 msgstr "Псевдонім"
 
 #: mactrack_view_interfaces.php
-msgid "InBound %%%"
-msgstr "Вхідний (%)"
+#, no-php-format
+msgid "InBound %%"
+msgstr "Вхідний (%%)"
 
 #: mactrack_view_interfaces.php
-msgid "OutBound %%%"
-msgstr "Вихідний %%%"
+#, no-php-format
+msgid "OutBound %%"
+msgstr "Вихідний %%"
 
 #: mactrack_view_interfaces.php
 msgid "In (B/S)"
