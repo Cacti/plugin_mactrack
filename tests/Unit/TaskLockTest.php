@@ -221,8 +221,9 @@ function mt_tl_run_scan(string $outcome) {
  */
 function mt_tl_sites(): array {
 	$rebuild = 'mactrack.aggregated_rebuild.' . substr(hash('sha256', 'cacti'), 0, 32);
-	$key     = 'mactrack.aggregated.' . sha1('cacti');
-	$seed    = 'mactrack.default.' . sha1('cacti');
+	// The names older versions take, written out: sha1 of database 'cacti'.
+	$key     = 'mactrack.aggregated.66ddacd2b9db01eebb28ae120cd1fff0654da822';
+	$seed    = 'mactrack.default.66ddacd2b9db01eebb28ae120cd1fff0654da822';
 
 	return [
 		'aggregated rebuild' => ['mt_tl_run_rebuild', 'aggregated_rebuild', 0, 86400, ['SELECT GET_LOCK(?, ?)', [$rebuild, 0]], [$rebuild], false, null, [true, false], fn () => mt_tl_ran('SELECT DISTINCT date_last')],
