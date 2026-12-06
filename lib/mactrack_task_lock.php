@@ -88,9 +88,10 @@ function mactrack_task_registry_converted(): bool {
 			WHERE t.TABLE_SCHEMA = SCHEMA()
 			AND t.TABLE_NAME = 'processes'");
 
-		$GLOBALS['mactrack_task_registry_converted'] = is_array($table)
-			&& strcasecmp((string) ($table['engine'] ?? ''), 'InnoDB') === 0
-			&& (int) ($table['task_key'] ?? 0) === 3;
+		$engine = is_array($table) ? (string) ($table['engine'] ?? '') : '';
+		$key    = is_array($table) ? (int) ($table['task_key'] ?? 0) : 0;
+
+		$GLOBALS['mactrack_task_registry_converted'] = strcasecmp($engine, 'InnoDB') === 0 && $key === 3;
 	}
 
 	return $GLOBALS['mactrack_task_registry_converted'];
@@ -154,7 +155,7 @@ function mactrack_task_lock(string $task, int $taskid, int $wait, int $timeout, 
 		}
 
 		if ($pid_is_local) {
-			$pid = db_fetch_cell_prepared('SELECT pid
+			$holder = db_fetch_row_prepared('SELECT id, pid
 				FROM processes
 				WHERE tasktype = ?
 				AND taskname = ?
@@ -162,15 +163,15 @@ function mactrack_task_lock(string $task, int $taskid, int $wait, int $timeout, 
 				AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
 				['mactrack', $task, $taskid]);
 
-			$swept = is_numeric($pid)
-				&& !mactrack_task_pid_running((int) $pid)
+			$swept = is_numeric($holder['id'] ?? null) && is_numeric($holder['pid'] ?? null)
+				&& !mactrack_task_pid_running((int) $holder['pid'])
 				&& db_execute_prepared('DELETE FROM processes
-					WHERE tasktype = ?
+					WHERE id = ?
+					AND tasktype = ?
 					AND taskname = ?
 					AND taskid = ?
-					AND pid = ?
 					AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
-					['mactrack', $task, $taskid, (int) $pid]);
+					[(int) $holder['id'], 'mactrack', $task, $taskid]);
 		} else {
 			$swept = db_execute_prepared('DELETE FROM processes
 				WHERE tasktype = ?
@@ -219,21 +220,36 @@ function mactrack_task_lock_clock(int $usec): float {
 }
 
 /**
- * Records a task this process took and releases it at exit.
+ * Records the registry row of a task this process just registered, and
+ * releases it at exit. The unique task key makes the one row with this pid
+ * ours; release and any later check go by its id, so a successor on another
+ * host with the same pid is never touched.
  *
  * @param string $task   Task name.
  * @param int    $taskid Task id.
  *
- * @return bool Always true.
+ * @return bool False when the row is already gone.
  */
 function mactrack_task_held_add(string $task, int $taskid): bool {
+	$id = db_fetch_cell_prepared('SELECT id
+		FROM processes
+		WHERE tasktype = ?
+		AND taskname = ?
+		AND taskid = ?
+		AND pid = ?',
+		['mactrack', $task, $taskid, (int) getmypid()]);
+
+	if (!is_numeric($id)) {
+		return false;
+	}
+
 	if (!isset($GLOBALS['mactrack_task_held'])) {
 		$GLOBALS['mactrack_task_held'] = [];
 
 		register_shutdown_function('mactrack_task_release_all');
 	}
 
-	$GLOBALS['mactrack_task_held']["$task:$taskid"] = [$task, $taskid];
+	$GLOBALS['mactrack_task_held']["$task:$taskid"] = [$task, $taskid, (int) $id];
 
 	return true;
 }
@@ -251,8 +267,9 @@ function mactrack_task_held(string $task, int $taskid): bool {
 }
 
 /**
- * Releases a task taken by mactrack_task_lock(). Only this process's entry is
- * removed, so a holder whose entry was retired cannot release its successor.
+ * Releases a task taken by mactrack_task_lock(). Only the row this process
+ * registered is removed, by its id, so a holder whose entry was retired
+ * cannot release its successor, even one with the same pid on another host.
  *
  * @param string $task   Task name passed to mactrack_task_lock().
  * @param int    $taskid Task id passed to mactrack_task_lock().
@@ -260,9 +277,18 @@ function mactrack_task_held(string $task, int $taskid): bool {
  * @return void
  */
 function mactrack_task_unlock(string $task, int $taskid): void {
+	$held = $GLOBALS['mactrack_task_held']["$task:$taskid"] ?? null;
+
 	unset($GLOBALS['mactrack_task_held']["$task:$taskid"]);
 
-	unregister_process('mactrack', $task, $taskid, (int) getmypid());
+	if ($held !== null) {
+		db_execute_prepared('DELETE FROM processes
+			WHERE id = ?
+			AND tasktype = ?
+			AND taskname = ?
+			AND taskid = ?',
+			[$held[2], 'mactrack', $task, $taskid]);
+	}
 }
 
 /**

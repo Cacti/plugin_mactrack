@@ -41,6 +41,9 @@ beforeEach(function () {
 
 	$GLOBALS['mactrack_task_registry_core'] = 'mt_tl_core';
 	$GLOBALS['mactrack_task_lock_clock']    = 'mt_tl_clock';
+
+	// The id of the registry row a won registration reads back.
+	mactrack_test_queue_return_for('db_fetch_cell_prepared', 'SELECT id FROM processes', '41');
 });
 
 afterEach(function () {
@@ -110,6 +113,17 @@ function mt_tl_named(): array {
 	$locks = array_filter($GLOBALS['__test_db_calls'], fn ($c) => strpos($c['sql'], '_LOCK(') !== false);
 
 	return array_values(array_map(fn ($c) => [$c['sql'], $c['params']], $locks));
+}
+
+/**
+ * Parameters of each release of a registry row by its id.
+ *
+ * @return array<int, array>
+ */
+function mt_tl_released(): array {
+	$release = 'DELETE FROM processes WHERE id = ? AND tasktype = ? AND taskname = ? AND taskid = ?';
+
+	return array_values(array_map(fn ($c) => $c['params'], array_filter(mt_tl_calls('db_execute_prepared'), fn ($c) => preg_replace('/\s+/', ' ', $c['sql']) === $release)));
 }
 
 /** Whether any recorded SQL contains $fragment. */
@@ -339,7 +353,7 @@ describe('process registry helper', function () {
 
 		expect(mactrack_task_lock('scan', 0, 0, 86400))->toBeTrue()
 			->and(mt_tl_calls('register_process'))->toHaveCount(2)
-			->and(mt_tl_calls('db_fetch_cell_prepared'))->toBe([]);
+			->and(mt_tl_calls('db_fetch_row_prepared'))->toBe([]);
 
 		$sweep = mt_tl_calls('db_execute_prepared');
 		expect($sweep)->toHaveCount(1)
@@ -358,7 +372,7 @@ describe('process registry helper', function () {
 
 	it('keeps an expired entry of a local process that still runs', function () {
 		mt_tl_held_elsewhere();
-		mactrack_test_queue_return_for('db_fetch_cell_prepared', 'SELECT pid', (string) getmypid());
+		mactrack_test_queue_return_for('db_fetch_row_prepared', 'SELECT id, pid', ['id' => '7', 'pid' => (string) getmypid()]);
 
 		expect(mactrack_task_lock('scan', 3, 0, 300, true))->toBeFalse()
 			->and(mt_tl_calls('db_execute_prepared'))->toBe([]);
@@ -366,22 +380,22 @@ describe('process registry helper', function () {
 
 	it('retires an expired entry of a local process that has exited', function () {
 		mactrack_test_queue_return('register_process', false);
-		mactrack_test_queue_return_for('db_fetch_cell_prepared', 'SELECT pid', '99999999');
+		mactrack_test_queue_return_for('db_fetch_row_prepared', 'SELECT id, pid', ['id' => '7', 'pid' => '99999999']);
 		mactrack_test_queue_return('db_affected_rows', 1);
 
 		expect(mactrack_task_lock('scan', 3, 0, 300, true))->toBeTrue();
 
 		$sweep = mt_tl_calls('db_execute_prepared');
 		expect($sweep)->toHaveCount(1)
-			->and($sweep[0]['sql'])->toContain('pid = ?', 'UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()')
-			->and($sweep[0]['params'])->toBe(['mactrack', 'scan', 3, 99999999]);
+			->and($sweep[0]['sql'])->toContain('WHERE id = ?', 'UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()')->not->toContain('pid')
+			->and($sweep[0]['params'])->toBe([7, 'mactrack', 'scan', 3]);
 	});
 
 	it('sweeps nothing for a local task without an expired entry', function () {
 		mt_tl_held_elsewhere();
 
 		expect(mactrack_task_lock('scan', 3, 0, 300, true))->toBeFalse()
-			->and(mt_tl_calls('db_fetch_cell_prepared'))->toHaveCount(1)
+			->and(mt_tl_calls('db_fetch_row_prepared'))->toHaveCount(1)
 			->and(mt_tl_calls('db_execute_prepared'))->toBe([]);
 	});
 
@@ -397,13 +411,29 @@ describe('process registry helper', function () {
 		expect($now)->toBeFloat()->toBeGreaterThanOrEqual($start + 0.019);
 	});
 
-	it('removes only this process\'s entry on release', function () {
+	it('removes only the row it registered on release, by its id', function () {
 		mactrack_task_lock('scan', 0, 0, 300);
+
+		$readback = mt_tl_calls('db_fetch_cell_prepared')[0];
+		expect(preg_replace('/\s+/', ' ', $readback['sql']))->toBe('SELECT id FROM processes WHERE tasktype = ? AND taskname = ? AND taskid = ? AND pid = ?')
+			->and($readback['params'])->toBe(['mactrack', 'scan', 0, getmypid()]);
+
 		mactrack_task_unlock('scan', 0);
 
-		expect(mt_tl_calls('unregister_process'))->toHaveCount(1)
-			->and(mt_tl_calls('unregister_process')[0]['sql'])->toBe('mactrack:scan:0')
-			->and(mt_tl_calls('unregister_process')[0]['params'])->toBe([getmypid()])
+		// No pid in the release: a successor with the same pid on another host keeps its row.
+		expect(mt_tl_released())->toBe([[41, 'mactrack', 'scan', 0]])
+			->and(mt_tl_calls('unregister_process'))->toBe([])
+			->and(mactrack_task_held('scan', 0))->toBeFalse();
+
+		mactrack_task_unlock('scan', 0);
+
+		expect(mt_tl_released())->toHaveCount(1);
+	});
+
+	it('holds nothing when its row is gone before it is read back', function () {
+		$GLOBALS['__test_matched_returns']['db_fetch_cell_prepared'] = [];
+
+		expect(mactrack_task_lock('scan', 0, 0, 300))->toBeFalse()
 			->and(mactrack_task_held('scan', 0))->toBeFalse();
 	});
 
@@ -414,7 +444,7 @@ describe('process registry helper', function () {
 
 		mactrack_task_release_all();
 
-		expect(array_column(mt_tl_calls('unregister_process'), 'sql'))->toBe(['mactrack:scan:0', 'mactrack:partitions:0'])
+		expect(mt_tl_released())->toBe([[41, 'mactrack', 'scan', 0], [41, 'mactrack', 'partitions', 0]])
 			->and($GLOBALS['mactrack_task_held'])->toBe([]);
 	});
 });
@@ -430,7 +460,7 @@ describe('process registry path', function () {
 			->and($worked())->toBeTrue()
 			->and(mt_tl_named())->toBe([])
 			->and(array_map(fn ($c) => [$c['sql'], $c['params']], mt_tl_calls('register_process')))->toBe([["mactrack:$task:0", [getmypid(), $timeout]]])
-			->and(array_map(fn ($c) => [$c['sql'], $c['params']], mt_tl_calls('unregister_process')))->toBe([["mactrack:$task:0", [getmypid()]]])
+			->and(mt_tl_released())->toBe([[41, 'mactrack', $task, 0]])
 			->and($GLOBALS['mactrack_task_held'])->toBe([]);
 	})->with(mt_tl_site_names())->with(['success', 'failure', 'exception']);
 
@@ -442,7 +472,7 @@ describe('process registry path', function () {
 			->and($GLOBALS['mt_tl']['now'] - 1000.0)->toBe((float) $wait)
 			->and($worked())->toBeFalse()
 			->and(mt_tl_named())->toBe([])
-			->and(mt_tl_calls('unregister_process'))->toBe([]);
+			->and(mt_tl_released())->toBe([]);
 
 		if ($log !== null) {
 			expect($GLOBALS['__test_cacti_log'])->toContain($log);
@@ -450,7 +480,7 @@ describe('process registry path', function () {
 	})->with(mt_tl_site_names());
 
 	it('seeds the default site through the converted table on Cacti 1.2.29 to 1.2.31', function () {
-		$GLOBALS['mactrack_task_registry_core'] = 'mt_tl_no_such_core';
+		$GLOBALS['mactrack_task_registry_core']      = 'mt_tl_no_such_core';
 		$GLOBALS['mactrack_task_registry_converted'] = true;
 		mactrack_test_queue_return('db_affected_rows', 1);
 		mactrack_test_queue_return('db_execute_prepared', true);
@@ -458,7 +488,7 @@ describe('process registry path', function () {
 		expect(mt_tl_run_seed('success'))->toBeTrue()
 			->and(mt_tl_calls('db_execute_prepared')[0]['params'])->toBe(['mactrack', 'default_site', 0, getmypid(), 300])
 			->and(mt_tl_named())->toBe([])
-			->and(mt_tl_calls('unregister_process'))->toHaveCount(1);
+			->and(mt_tl_released())->toBe([[41, 'mactrack', 'default_site', 0]]);
 	});
 
 	it('clears the flag of a conversion that died once the scan task is free', function () {
@@ -479,11 +509,11 @@ describe('process registry path', function () {
 
 	it('keeps the poller\'s scan task until the poller ends', function () {
 		expect(mactrack_partition_scan_begin())->toBeTrue()
-			->and(mt_tl_calls('unregister_process'))->toBe([]);
+			->and(mt_tl_released())->toBe([]);
 
 		mactrack_task_release_all();
 
-		expect(array_column(mt_tl_calls('unregister_process'), 'sql'))->toBe(['mactrack:scan:0']);
+		expect(mt_tl_released())->toBe([[41, 'mactrack', 'scan', 0]]);
 	});
 
 	it('gives the database upgrade the same scan task as a scan and a conversion', function () {
@@ -541,6 +571,6 @@ describe('named lock path', function () {
 			->and($worked())->toBeTrue()
 			->and(mt_tl_named())->toBe([$get, ['SELECT RELEASE_LOCK(?)', $release]])
 			->and(mt_tl_calls('register_process'))->toBe([])
-			->and(mt_tl_calls('unregister_process'))->toBe([]);
+			->and(mt_tl_released())->toBe([]);
 	})->with(mt_tl_site_names())->with(['success', 'failure', 'exception']);
 });

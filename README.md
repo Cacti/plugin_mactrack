@@ -83,11 +83,21 @@ every Cacti connection goes to one database server.
 | 1.2.29 to 1.2.31 | Created as `MEMORY`, keyed on the pid | Convert it by hand, as below, before relying on MacTrack's locks in an HA setup |
 
 On Cacti 1.2.29, 1.2.30 or 1.2.31 only, run the same change that 1.2.32 makes,
-once, against the Cacti database (on one node; the result replicates once the
-table is InnoDB).  The `DELETE` keeps the newest row of any task registered
-twice, as the unique key can not be added while duplicates exist:
+once, against the Cacti database, on one node.  MacTrack chooses between the
+registry and its named locks when a process first takes a lock, and a process
+using one does not exclude a process using the other.  So first stop every
+MacTrack lock holder on every Cacti host: disable the poller (or wait until a
+cycle has ended and the next has not started), let `cli/upgrade_database.php`
+and `cli/upgrade_partitioning.php` finish, and do not use the Utilities actions
+meanwhile.  Start them again once the check below passes.  The table is made
+InnoDB first because Galera does not replicate changes to a `MEMORY` table;
+the `DELETE` then runs on InnoDB and replicates, and keeps the newest row of
+any task registered twice, as the unique key can not be added while
+duplicates exist:
 
 ```sql
+ALTER TABLE processes ENGINE=InnoDB;
+
 DELETE older
 	FROM processes AS older
 	INNER JOIN processes AS newer
@@ -96,9 +106,7 @@ DELETE older
 	AND older.taskid = newer.taskid
 	AND older.id < newer.id;
 
-ALTER TABLE processes
-	ENGINE=InnoDB,
-	ADD UNIQUE KEY `task` (`tasktype`, `taskname`, `taskid`);
+ALTER TABLE processes ADD UNIQUE KEY `task` (`tasktype`, `taskname`, `taskid`);
 ```
 
 Check the result with:
@@ -120,14 +128,17 @@ which should report `InnoDB` and a `task_key` of 3.  MacTrack detects the
 converted table and uses the registry from then on: through Cacti's
 `cacti_process_registry_ensure_table()` where Cacti has it, otherwise through
 the same check as above.  On Cacti 1.3.0 the registry is therefore used once
-its upgrade has converted the table.  Each
-process reads the table once, so after converting it, let a running
-`cli/upgrade_database.php` or `cli/upgrade_partitioning.php` finish (or stop
-and start it again) and do not convert it while the MacTrack poller is running,
-so that every holder switches to the registry together.  Do not run it on other
-Cacti versions: later ones convert the table themselves.  A single database
-server without failover does not need the change.
+its upgrade has converted the table.  Each process reads the table once, so a
+long-running process started before the conversion keeps its named locks; that
+is why every lock holder is stopped while the table is converted and started
+again after it.  Do not run it on other Cacti versions: later ones convert the
+table themselves.  A single database server without failover does not need
+the change.
 
+With more than one Cacti host sharing the database, use a Cacti release whose
+poller maintenance prunes only its own host's registry entries
+(Cacti/cacti#9353); otherwise one host's maintenance can remove the entry of a
+lock another host still holds.
 ## Documentation
 
 MacTrack documentation, including setup steps and troubleshooting tips, is
