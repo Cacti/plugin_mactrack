@@ -2293,14 +2293,12 @@ msgid "Alias"
 msgstr "Takma Ad"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "InBound %%"
-msgstr "%% InBound"
+msgid "InBound %%%"
+msgstr "% InBound"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "OutBound %%"
-msgstr "Giden %%"
+msgid "OutBound %%%"
+msgstr "Giden %"
 
 #: mactrack_view_interfaces.php
 msgid "In (B/S)"

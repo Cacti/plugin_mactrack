@@ -2291,14 +2291,12 @@ msgid "Alias"
 msgstr "Pseudonim"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "InBound %%"
-msgstr "Ulazni %%"
+msgid "InBound %%%"
+msgstr "Ulazni %%%"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "OutBound %%"
-msgstr "Izlazni %%"
+msgid "OutBound %%%"
+msgstr "Izlazni %%%"
 
 #: mactrack_view_interfaces.php
 msgid "In (B/S)"

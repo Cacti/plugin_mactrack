@@ -2293,13 +2293,11 @@ msgid "Alias"
 msgstr "エイリアス"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "InBound %%"
+msgid "InBound %%%"
 msgstr "インバウンド率"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "OutBound %%"
+msgid "OutBound %%%"
 msgstr "アウトバウンド率"
 
 #: mactrack_view_interfaces.php

@@ -2293,14 +2293,12 @@ msgid "Alias"
 msgstr "Alias"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "InBound %%"
-msgstr "InGezond %%"
+msgid "InBound %%%"
+msgstr "InGezond %"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "OutBound %%"
-msgstr "Uitgaande %%"
+msgid "OutBound %%%"
+msgstr "Uitgaande %"
 
 #: mactrack_view_interfaces.php
 msgid "In (B/S)"

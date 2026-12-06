@@ -2292,13 +2292,11 @@ msgid "Alias"
 msgstr "اسم مستعار"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "InBound %%"
+msgid "InBound %%%"
 msgstr "في الداخل ٪"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "OutBound %%"
+msgid "OutBound %%%"
 msgstr "خارج من ٪"
 
 #: mactrack_view_interfaces.php

@@ -2292,14 +2292,12 @@ msgid "Alias"
 msgstr "Laƙabi"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "InBound %%"
-msgstr "Shigowa %%"
+msgid "InBound %%%"
+msgstr "Shigowa %%%"
 
 #: mactrack_view_interfaces.php
-#, no-php-format
-msgid "OutBound %%"
-msgstr "Fita Waje %%"
+msgid "OutBound %%%"
+msgstr "Fita Waje %%%"
 
 #: mactrack_view_interfaces.php
 msgid "In (B/S)"
