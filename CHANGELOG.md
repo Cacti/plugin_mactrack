@@ -6,6 +6,7 @@
 
 --- 5.1 ---
 
+* security: Encode the current page name when the view tabs rewrite their link, so it can only ever be a file name under the `urlPath`-anchored plugin directory
 * security: Escape site and device names in the views, option lists, edit headers and MAC authorization emails
 * security: Escape values taken from uploaded device and device type CSV files in the import results
 * security: Neutralise spreadsheet formula prefixes and double embedded quotes in CSV exports
