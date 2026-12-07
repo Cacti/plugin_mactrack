@@ -5588,7 +5588,7 @@ function mactrack_tabs(): void {
 
 	print "</ul></nav><script type='text/javascript' " . plugin_mactrack_csp_nonce() . ">\n";
 
-	print "$(function() { if (pageName.indexOf('mactrack_view') >= 0) { $('.maintabs a[href*=\"plugins/mactrack/mactrack_view_\"]').attr('href', urlPath+'plugins/mactrack/'+pageName); } });";
+	print "$(function() { if (pageName.indexOf('mactrack_view') >= 0) { $('.maintabs a[href*=\"plugins/mactrack/mactrack_view_\"]').attr('href', urlPath+'plugins/mactrack/'+encodeURIComponent(pageName)); } });";
 	print '</script></div>';
 }
 
