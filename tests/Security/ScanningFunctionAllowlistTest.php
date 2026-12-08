@@ -69,6 +69,15 @@ test('the scanner reports a defined but unregistered function as not registered'
 	['get_mactrack_test_function_that_is_not_defined', 'Does Not Exist'],
 ]);
 
+test('a refused scanning function is recorded on the device with its reason', function () {
+	$device = ['hostname' => '192.0.2.10', 'snmp_sysDescr' => 'Test Switch'];
+
+	mactrack_scanning_function_refused('HQ', $device, 'strlen', 'IP Address Scanning Function');
+
+	expect($device['last_runmessage'])->toBe("WARNING: IP Address Scanning Function 'strlen' Is Not a Registered Scanning Function.");
+	expect($device['snmp_status'])->toBe(HOST_ERROR);
+});
+
 test('arbitrary PHP functions are refused', function ($function, $column) {
 	expect(mactrack_scanning_function_allowed($function, $column))->toBeFalse();
 	expect(mactrack_scanning_function_allowed($function, $column, true))->toBeFalse();
@@ -112,11 +121,10 @@ test('the scanner, the device type form and the CSV import check the allowlist',
 
 	foreach (['scanning_function', 'ip_scanning_function', 'dot1x_scanning_function'] as $column) {
 		expect($scanner)->toContain("mactrack_scanning_function_allowed((string) \$device_type['$column'], '$column', true) && function_exists(");
-		expect(substr_count($scanner, "mactrack_scanning_function_refusal(\$device_type['$column'])"))->toBe(2);
+		expect($scanner)->toContain("mactrack_scanning_function_refused(\$site, \$device, (string) \$device_type['$column'], ");
 	}
 
 	expect($scanner)->not->toContain("' Does Not Exist.'");
-	expect(substr_count($scanner, "IP Address Scanning Function \\'' . \$device_type['ip_scanning_function']"))->toBe(2);
 
 	$types = plugin_test_read_source('mactrack_device_types.php');
 

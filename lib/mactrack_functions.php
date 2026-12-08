@@ -4877,6 +4877,26 @@ function mactrack_scanning_function_refusal(string $function): string {
 }
 
 /**
+ * Records on a device that the scanner did not call one of its device
+ * type's scanning functions, and logs the reason.
+ *
+ * @param string $site     The site name, for the log.
+ * @param array  $device   The device being scanned; its last run message and status are set.
+ * @param string $function The function name stored on the device type.
+ * @param string $label    The kind of function, such as 'IP Address Scanning Function'.
+ *
+ * @return void
+ */
+function mactrack_scanning_function_refused(string $site, array &$device, string $function, string $label): void {
+	$message = $label . " '" . $function . "' " . mactrack_scanning_function_refusal($function) . '.';
+
+	mactrack_debug('WARNING: SITE: ' . $site . ', IP: ' . $device['hostname'] . ', TYPE: ' . (isset($device['snmp_sysDescr']) ? substr($device['snmp_sysDescr'], 0, 40) : 'N/A') . ', ERROR: ' . $message);
+
+	$device['last_runmessage'] = 'WARNING: ' . $message;
+	$device['snmp_status']     = HOST_ERROR;
+}
+
+/**
  * Triggers an ad hoc rescan of a single device (invoked via AJAX from
  * the interface/device views), logging the action and running the
  * poller script as a synchronous subprocess for just that device,
