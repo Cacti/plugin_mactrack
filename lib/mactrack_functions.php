@@ -4351,7 +4351,7 @@ function mactrack_format_interface_row($stat): string {
 
 	form_selectable_cell(mactrack_interface_actions($stat['device_id'], $stat['ifIndex']), $stat['device_id']);
 	form_selectable_ecell($stat['device_name'], $stat['device_id']);
-	form_selectable_cell(strtoupper($stat['device_type']), $stat['device_id']);
+	form_selectable_ecell(strtoupper($stat['device_type']), $stat['device_id']);
 	form_selectable_cell($stat['ifName'], $stat['device_id']);
 	form_selectable_cell($stat['ifDescr'], $stat['device_id']);
 
@@ -4710,7 +4710,7 @@ function mactrack_format_dot1x_row($port_result): string {
 
 	$row .= "<td class='nowrap'>" . mactrack_interface_actions($port_result['device_id'], $port_result['port_number']) . '</td>';
 	$row .= '<td><b>' . html_escape($port_result['device_name']) . '</b></td>';
-	$row .= '<td>' . $port_result['hostname'] . '</td>';
+	$row .= '<td>' . html_escape($port_result['hostname']) . '</td>';
 	$row .= '<td><b>' . $port_result['username'] . '</b></td>';
 	$row .= '<td>' . mactrack_dot1x_status_pill($port_result) . '</td>';
 	$row .= '<td>' . $port_result['ip_address'] . '</td>';
@@ -5755,7 +5755,7 @@ function mactrack_site_filter($page = 'mactrack_sites.php'): void {
 
 						if (get_request_var('device_type_id') == $device_type['device_type_id']) {
 							print ' selected';
-						} print '>' . $device_type['description'] . ' (' . $device_type['sysDescr_match'] . ')</option>';
+						} print '>' . html_escape($device_type['description'] . ' (' . $device_type['sysDescr_match'] . ')') . '</option>';
 					}
 				}
 				?>

@@ -1417,7 +1417,7 @@ function mactrack_device_filter(): void {
 
 			if (get_request_var('device_type_id') == $device_type['device_type_id']) {
 				print ' selected';
-			} print '>' . $display_text . '</option>';
+			} print '>' . html_escape($display_text) . '</option>';
 		}
 	}
 	?>

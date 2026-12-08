@@ -469,7 +469,7 @@ function mactrack_view_ips(): void {
 
 			form_selectable_ecell($port_result['site_name'], $i);
 			form_selectable_ecell($port_result['device_name'], $i, '10%');
-			form_selectable_cell($port_result['hostname'], $i);
+			form_selectable_ecell($port_result['hostname'], $i);
 			form_selectable_cell(filter_value($port_result['ip_address'], get_request_var('filter')), $i);
 
 			if (read_config_option('mt_reverse_dns') != '') {

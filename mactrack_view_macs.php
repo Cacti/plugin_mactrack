@@ -984,7 +984,7 @@ function mactrack_view_macs(): void {
 			form_selectable_cell(mactrack_interface_actions($port_result['device_id'], $port_result['port_number'], false), $key, '1%');
 			form_selectable_ecell($port_result['site_name'], $key);
 			form_selectable_ecell($port_result['device_name'], $key);
-			form_selectable_cell($port_result['hostname'], $key);
+			form_selectable_ecell($port_result['hostname'], $key);
 			form_selectable_cell(filter_value($port_result['ip_address'], get_request_var('filter')), $key);
 
 			if (read_config_option('mt_reverse_dns') == 'on') {
