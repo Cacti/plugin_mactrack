@@ -4833,6 +4833,8 @@ function mactrack_require_post(): bool {
  * The scanner calls only a function that a vendor library registered for
  * the column. Storing is also allowed for values that name no function,
  * such as the "Not Applicable" placeholders in any language, '0' and ''.
+ * Names are compared without regard to letter case, as PHP resolves
+ * function names.
  *
  * @param string $function The function name.
  * @param string $column   scanning_function, ip_scanning_function or dot1x_scanning_function.
@@ -4851,11 +4853,27 @@ function mactrack_scanning_function_allowed(string $function, string $column, bo
 		return false;
 	}
 
-	if (in_array($function, (array) ($GLOBALS[$registries[$column]] ?? []), true)) {
-		return true;
+	foreach ((array) ($GLOBALS[$registries[$column]] ?? []) as $registered) {
+		if (is_string($registered) && strcasecmp($function, $registered) === 0) {
+			return true;
+		}
 	}
 
 	return !$callable && !function_exists($function);
+}
+
+/**
+ * Says why the scanner did not call a device type's scanning function.
+ *
+ * The scanner calls a function only when it is defined and registered by
+ * a vendor library, so a defined function was refused by the allowlist.
+ *
+ * @param string $function The function name stored on the device type.
+ *
+ * @return string The reason, for the scanner's warning.
+ */
+function mactrack_scanning_function_refusal(string $function): string {
+	return function_exists($function) ? 'Is Not a Registered Scanning Function' : 'Does Not Exist';
 }
 
 /**
