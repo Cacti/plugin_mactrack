@@ -39,8 +39,9 @@ beforeEach(function () {
 	$GLOBALS['mactrack_task_held']     = [];
 	$GLOBALS['mt_tl']                  = ['ready' => true, 'now' => 1000.0, 'paused' => [], 'work' => 0];
 
-	$GLOBALS['mactrack_task_registry_core'] = 'mt_tl_core';
-	$GLOBALS['mactrack_task_lock_clock']    = 'mt_tl_clock';
+	$GLOBALS['mactrack_task_registry_core']     = 'mt_tl_core';
+	$GLOBALS['mactrack_task_registry_hostname'] = 'mt_tl_hostname';
+	$GLOBALS['mactrack_task_lock_clock']        = 'mt_tl_clock';
 
 	// The insert id of a won registration: its registry row.
 	$GLOBALS['__test_insert_id'] = 41;
@@ -57,6 +58,11 @@ afterEach(function () {
 /** Stands in for cacti_process_registry_ensure_table(). */
 function mt_tl_core(): bool {
 	return $GLOBALS['mt_tl']['ready'];
+}
+
+/** Stands in for cacti_process_registry_hostname(). */
+function mt_tl_hostname(): string {
+	return 'mt-host';
 }
 
 /** A clock that advances by each pause instead of sleeping. */
@@ -270,19 +276,21 @@ describe('process registry helper', function () {
 			->and(mt_tl_calls('register_process'))->toBe([]);
 	});
 
-	it('leaves Cacti 1.2.29 to 1.2.31 on its named lock until the table is converted', function (array $table) {
-		$GLOBALS['mactrack_task_registry_core'] = 'mt_tl_no_such_core';
-		unset($GLOBALS['mactrack_task_registry_converted']);
-		mactrack_test_queue_return_for('db_fetch_row_prepared', 'information_schema.TABLES', $table);
+	it('keeps a core whose registry does not record the host on its named lock', function (string $core, ?array $table) {
+		unset($GLOBALS['mactrack_task_registry_hostname'], $GLOBALS['mactrack_task_registry_converted']);
+		$GLOBALS['mactrack_task_registry_core'] = $core;
+
+		if ($table !== null) {
+			mactrack_test_queue_return_for('db_fetch_row_prepared', 'information_schema.TABLES', $table);
+		}
 
 		expect(mactrack_task_lock('scan', 0, 0, 300))->toBeNull()
-			->and(mactrack_task_lock('scan', 0, 0, 300))->toBeNull()
-			->and(mt_tl_calls('db_fetch_row_prepared'))->toHaveCount(1)
-			->and(mt_tl_ran('INSERT IGNORE'))->toBeFalse();
+			->and(mt_tl_calls('register_process'))->toBe([])
+			->and(mt_tl_calls('db_fetch_row_prepared'))->toBe([])
+			->and(mt_tl_ran('INSERT'))->toBeFalse();
 	})->with([
-		'MEMORY'           => [['engine' => 'MEMORY', 'task_key' => '0']],
-		'InnoDB, no key'   => [['engine' => 'InnoDB', 'task_key' => '0']],
-		'unreadable'       => [[]],
+		'1.2.x with a converted registry'      => ['mt_tl_core', null],
+		'1.2.29 to 1.2.31, converted by hand'  => ['mt_tl_no_such_core', ['engine' => 'InnoDB', 'task_key' => '3']],
 	]);
 
 	it('checks the table as the README does', function () {
@@ -294,24 +302,6 @@ describe('process registry helper', function () {
 		$sql = preg_replace('/\s+/', ' ', mt_tl_calls('db_fetch_row_prepared')[0]['sql']);
 		expect($sql)->toContain("s.INDEX_NAME = 'task'", 's.NON_UNIQUE = 0', 't.TABLE_SCHEMA = SCHEMA()', "t.TABLE_NAME = 'processes'");
 	});
-
-	it('registers through its own INSERT IGNORE once the table is converted', function (int $affected, bool $taken) {
-		$GLOBALS['mactrack_task_registry_core'] = 'mt_tl_no_such_core';
-		unset($GLOBALS['mactrack_task_registry_converted']);
-		mactrack_test_queue_return_for('db_fetch_row_prepared', 'information_schema.TABLES', ['engine' => 'InnoDB', 'task_key' => '3']);
-		mactrack_test_queue_return('db_affected_rows', $affected);
-
-		expect(mactrack_task_lock('scan', 0, 0, 300))->toBe($taken);
-
-		$insert = mt_tl_calls('db_execute_prepared')[0];
-		expect($insert['sql'])->toStartWith('INSERT IGNORE INTO processes')
-			->and($insert['params'])->toBe(['mactrack', 'scan', 0, getmypid(), 300])
-			->and(mt_tl_calls('register_process'))->toBe([])
-			->and(mactrack_task_held('scan', 0))->toBe($taken);
-	})->with([
-		'insert won'  => [1, true],
-		'insert lost' => [0, false],
-	]);
 
 	it('on Cacti 1.3.0 registers through its host-aware register_process() once the upgrade converted the table', function () {
 		$GLOBALS['mactrack_task_registry_core']     = 'mt_tl_no_such_core';
@@ -378,7 +368,7 @@ describe('process registry helper', function () {
 
 		expect(mactrack_task_lock('scan', 0, 0, 86400))->toBeTrue()
 			->and(mt_tl_calls('register_process'))->toHaveCount(2)
-			->and(mt_tl_calls('db_fetch_row_prepared'))->toBe([]);
+			->and(mt_tl_calls('db_fetch_row_prepared'))->toHaveCount(1);
 
 		$sweep = mt_tl_calls('db_execute_prepared');
 		expect($sweep)->toHaveCount(1)
@@ -395,33 +385,41 @@ describe('process registry helper', function () {
 			->and(mt_tl_calls('register_process'))->toHaveCount(2);
 	});
 
-	it('keeps an expired entry of a local process that still runs', function () {
-		mt_tl_held_elsewhere();
-		mactrack_test_queue_return_for('db_fetch_row_prepared', 'SELECT id, pid', ['id' => '7', 'pid' => (string) getmypid()]);
-
-		expect(mactrack_task_lock('scan', 3, 0, 300, true))->toBeFalse()
-			->and(mt_tl_calls('db_execute_prepared'))->toBe([]);
-	});
-
-	it('retires an expired entry of a local process that has exited', function () {
+	it('retires at once the entry of a process on this host that ended without releasing it', function () {
 		mactrack_test_queue_return('register_process', false);
-		mactrack_test_queue_return_for('db_fetch_row_prepared', 'SELECT id, pid', ['id' => '7', 'pid' => '99999999']);
+		mactrack_test_queue_return_for('db_fetch_row_prepared', 'SELECT id, pid, hostname', ['id' => '7', 'pid' => '99999999', 'hostname' => 'mt-host']);
 		mactrack_test_queue_return('db_affected_rows', 1);
 
-		expect(mactrack_task_lock('scan', 3, 0, 300, true))->toBeTrue();
+		expect(mactrack_task_lock('scan', 0, 0, 86400))->toBeTrue()
+			->and(mt_tl_calls('register_process'))->toHaveCount(2);
 
-		$sweep = mt_tl_calls('db_execute_prepared');
-		expect($sweep)->toHaveCount(1)
-			->and($sweep[0]['sql'])->toContain('WHERE id = ?', 'UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()')->not->toContain('pid')
-			->and($sweep[0]['params'])->toBe([7, 'mactrack', 'scan', 3]);
+		$retire = mt_tl_calls('db_execute_prepared');
+		expect($retire)->toHaveCount(1)
+			->and(preg_replace('/\s+/', ' ', $retire[0]['sql']))->toBe('DELETE FROM processes WHERE id = ? AND tasktype = ? AND taskname = ? AND taskid = ? AND pid = ?')
+			->and($retire[0]['params'])->toBe([7, 'mactrack', 'scan', 0, 99999999])
+			->and($GLOBALS['__test_cacti_log'])->toContain('MACTRACK: Retiring the scan task of process 99999999, which ended without releasing it');
 	});
 
-	it('sweeps nothing for a local task without an expired entry', function () {
+	it('leaves a holder it cannot show has ended to its timeout', function (array $holder) {
 		mt_tl_held_elsewhere();
+		mactrack_test_queue_return_for('db_fetch_row_prepared', 'SELECT id, pid, hostname', $holder);
 
-		expect(mactrack_task_lock('scan', 3, 0, 300, true))->toBeFalse()
-			->and(mt_tl_calls('db_fetch_row_prepared'))->toHaveCount(1)
-			->and(mt_tl_calls('db_execute_prepared'))->toBe([]);
+		expect(mactrack_task_lock('scan', 0, 0, 86400))->toBeFalse()
+			->and(array_filter(mt_tl_calls('db_execute_prepared'), fn ($c) => strpos($c['sql'], 'pid = ?') !== false))->toBe([]);
+	})->with([
+		'still running on this host' => [['id' => '7', 'pid' => (string) getmypid(), 'hostname' => 'mt-host']],
+		'registered by another host' => [['id' => '7', 'pid' => '99999999', 'hostname' => 'other-host']],
+		'registered without a host'  => [['id' => '7', 'pid' => '99999999', 'hostname' => '']],
+		'no holder row'              => [[]],
+	]);
+
+	it('makes one retry when retiring a dead holder loses to another process', function () {
+		mt_tl_held_elsewhere();
+		mactrack_test_queue_return_for('db_fetch_row_prepared', 'SELECT id, pid, hostname', ['id' => '7', 'pid' => '99999999', 'hostname' => 'mt-host']);
+		mactrack_test_queue_return('db_affected_rows', 1);
+
+		expect(mactrack_task_lock('scan', 0, 0, 86400))->toBeFalse()
+			->and(mt_tl_calls('register_process'))->toHaveCount(2);
 	});
 
 	it('probes a process with signal 0', function () {
@@ -559,16 +557,16 @@ describe('process registry path', function () {
 		}
 	})->with(mt_tl_site_names());
 
-	it('seeds the default site through the converted table on Cacti 1.2.29 to 1.2.31', function () {
+	it('seeds the default site on its named lock on Cacti 1.2.29 to 1.2.31, even with a converted table', function () {
+		unset($GLOBALS['mactrack_task_registry_hostname']);
 		$GLOBALS['mactrack_task_registry_core']      = 'mt_tl_no_such_core';
 		$GLOBALS['mactrack_task_registry_converted'] = true;
-		mactrack_test_queue_return('db_affected_rows', 1);
-		mactrack_test_queue_return('db_execute_prepared', true);
 
-		expect(mt_tl_run_seed('success'))->toBeTrue()
-			->and(mt_tl_calls('db_execute_prepared')[0]['params'])->toBe(['mactrack', 'default_site', 0, getmypid(), 300])
-			->and(mt_tl_named())->toBe([])
-			->and(mt_tl_released())->toBe([[41, 'mactrack', 'default_site', 0]]);
+		mt_tl_run_seed('success');
+
+		expect(mt_tl_calls('register_process'))->toBe([])
+			->and(mt_tl_ran('GET_LOCK('))->toBeTrue()
+			->and(mt_tl_released())->toBe([]);
 	});
 
 	it('clears the flag of a conversion that died once the scan task is free', function () {
