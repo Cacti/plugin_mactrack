@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 00:08-0500\n"
+"POT-Creation-Date: 2026-12-08 08:19-0500\n"
 "PO-Revision-Date: 2026-11-26 05:52+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Japanese <https://translate.cacti.net/projects/cacti/mactrack/ja/>\n"
@@ -774,13 +774,13 @@ msgstr "不明時は「スイッチ/ハブ」とみなす"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "挿入成功: ベンダー: %s, 説明: %s, タイプ: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "挿入失敗: ベンダー: %s, 説明: %s, タイプ: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "挿入失敗: ベンダー: %s, 説明: %s, タイプ: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "挿入成功: ベンダー: %s, 説明: %s, タイプ: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
@@ -2480,6 +2480,10 @@ msgid "Revoke"
 msgstr "取消し"
 
 #: mactrack_view_macs.php
+msgid "You are not permitted to change Mac Authorizations."
+msgstr "Macの認証を変更することは許可されていません。"
+
+#: mactrack_view_macs.php
 msgid "None of the selected MAC Addresses were valid, so no action was taken."
 msgstr "選択された MAC アドレスに有効なものがなかったため、操作は実行されませんでした。"
 
@@ -2501,8 +2505,8 @@ msgid "You must select at least one MAC Address."
 msgstr "少なくとも1つのMACアドレスを選択する必要があります。"
 
 #: mactrack_view_macs.php
-msgid "You are not permitted to change Mac Authorizations."
-msgstr "Macの認証を変更することは許可されていません。"
+msgid "You are not permitted to delete rows."
+msgstr "行を削除することは許可されていません。"
 
 #: mactrack_view_macs.php
 #, php-format
@@ -2512,10 +2516,6 @@ msgstr "デバイス:%s IP:%s MAC:%s ポート:%s 件数: [%s]"
 #: mactrack_view_macs.php
 msgid "You must select at least one Row."
 msgstr "少なくとも1行選択する必要があります。"
-
-#: mactrack_view_macs.php
-msgid "You are not permitted to delete rows."
-msgstr "行を削除することは許可されていません。"
 
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
