@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 00:08-0500\n"
+"POT-Creation-Date: 2026-12-08 08:19-0500\n"
 "PO-Revision-Date: 2026-11-26 05:52+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hebrew (Israel) <https://translate.cacti.net/projects/cacti/mactrack/he_IL/>\n"
@@ -774,13 +774,13 @@ msgstr "לא ידוע מניח \"מתג / רכזת\""
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "INSERT SUCCEEDED: ספק: %s, תיאור: %s, סוג: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "INSERT FAILED: ספק: %s, תיאור: %s, סוג: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "INSERT FAILED: ספק: %s, תיאור: %s, סוג: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "INSERT SUCCEEDED: ספק: %s, תיאור: %s, סוג: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
@@ -2480,6 +2480,10 @@ msgid "Revoke"
 msgstr "שלול"
 
 #: mactrack_view_macs.php
+msgid "You are not permitted to change Mac Authorizations."
+msgstr "אינך מורשה לשנות הרשאות של Mac."
+
+#: mactrack_view_macs.php
 msgid "None of the selected MAC Addresses were valid, so no action was taken."
 msgstr "אף אחת מכתובות ה-MAC שנבחרו לא הייתה תקינה, ולכן לא ננקטה פעולה."
 
@@ -2501,8 +2505,8 @@ msgid "You must select at least one MAC Address."
 msgstr "עליך לבחור לפחות כתובת MAC אחת."
 
 #: mactrack_view_macs.php
-msgid "You are not permitted to change Mac Authorizations."
-msgstr "אינך מורשה לשנות הרשאות של Mac."
+msgid "You are not permitted to delete rows."
+msgstr "אינך רשאי למחוק שורות."
 
 #: mactrack_view_macs.php
 #, php-format
@@ -2512,10 +2516,6 @@ msgstr "פיתוח:%s IP.:%s MAC.:%s יציאה.:%s ספירה.: [%s]"
 #: mactrack_view_macs.php
 msgid "You must select at least one Row."
 msgstr "עליך לבחור שורה אחת לפחות."
-
-#: mactrack_view_macs.php
-msgid "You are not permitted to delete rows."
-msgstr "אינך רשאי למחוק שורות."
 
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
