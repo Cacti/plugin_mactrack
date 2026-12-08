@@ -76,10 +76,18 @@ set_default_action();
 
 switch (get_request_var('action')) {
 	case 'save':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_save();
 
 		break;
 	case 'actions':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_actions();
 
 		break;
@@ -97,7 +105,10 @@ switch (get_request_var('action')) {
 		break;
 	default:
 		if (isset_request_var('scan')) {
-			mactrack_rescan_device_types();
+			if (mactrack_require_post()) {
+				mactrack_rescan_device_types();
+			}
+
 			exit;
 		}
 
@@ -239,6 +250,13 @@ function api_mactrack_device_type_save($device_type_id, $description,
 	$save['scanning_function']       = form_input_validate($scanning_function, 'scanning_function', '', true, 3);
 	$save['ip_scanning_function']    = form_input_validate($ip_scanning_function, 'ip_scanning_function', '', true, 3);
 	$save['dot1x_scanning_function'] = form_input_validate($dot1x_scanning_function, 'dot1x_scanning_function', '', true, 3);
+
+	foreach (['scanning_function', 'ip_scanning_function', 'dot1x_scanning_function'] as $column) {
+		if (!mactrack_scanning_function_allowed((string) $save[$column], $column)) {
+			$_SESSION['sess_error_fields'][$column] = $column;
+			raise_message(3);
+		}
+	}
 	$save['lowPort']                 = form_input_validate($lowPort, 'lowPort', '', true, 3);
 	$save['highPort']                = form_input_validate($highPort, 'highPort', '', true, 3);
 	$save['disabled']                = $disabled ? 'on' : '';
@@ -384,7 +402,7 @@ function form_actions(): void {
 				WHERE device_type_id = ?',
 				[$matches[1]]);
 
-			$device_types_list .= '<li>' . $device_types_info['description'] . '</li>';
+			$device_types_list .= '<li>' . html_escape($device_types_info['description']) . '</li>';
 			$device_types_array[$i] = $matches[1];
 			$i++;
 		}
@@ -746,6 +764,7 @@ function mactrack_device_type_import_processor(&$device_types): array {
 	$return_array   = [];
 	/** @var list<int> $insert_columns */
 	$insert_columns = [];
+	$scanning_columns = [];
 
 	$save_order           = '(';
 	$update_suffix        = '';
@@ -846,6 +865,9 @@ function mactrack_device_type_import_processor(&$device_types): array {
 					case 'scanning_function':
 					case 'ip_scanning_function':
 					case 'dot1x_scanning_function':
+						$scanning_columns[$j] = $line_item;
+
+						// no break
 					case 'serial_number_oid':
 					case 'lowPort':
 					case 'highPort':
@@ -919,6 +941,7 @@ function mactrack_device_type_import_processor(&$device_types): array {
 			$sysObjectID_match = '';
 			$vendor            = '';
 			$description       = '';
+			$invalid_function  = false;
 			$save_value   = '(';
 			/** @var int $j */
 			$j            = 0;
@@ -998,6 +1021,10 @@ function mactrack_device_type_import_processor(&$device_types): array {
 						$description = $line_item;
 					}
 
+					if (isset($scanning_columns[$j]) && !mactrack_scanning_function_allowed($line_item, $scanning_columns[$j])) {
+						$invalid_function = true;
+					}
+
 					$save_value .= db_qstr($line_item);
 				}
 
@@ -1006,7 +1033,9 @@ function mactrack_device_type_import_processor(&$device_types): array {
 
 			$save_value .= ')';
 
-			if ($j > 0) {
+			if ($invalid_function) {
+				array_push($return_array, __('INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s', html_escape($vendor), html_escape($description), html_escape($device_type), html_escape($sysDescr_match), html_escape($sysObjectID_match), 'mactrack'));
+			} elseif ($j > 0) {
 				if (isset_request_var('allow_update')) {
 					$sql_execute = 'INSERT INTO mac_track_device_types ' . $save_order .
 						' VALUES' . $save_value . $update_suffix;
@@ -1216,8 +1245,8 @@ function mactrack_device_type(): void {
 	if (cacti_sizeof($device_types)) {
 		foreach ($device_types as $device_type) {
 			form_alternate_row('line' . $device_type['device_type_id'], true);
-			form_selectable_cell('<a class="linkEditMain" href="mactrack_device_types.php?action=edit&device_type_id=' . $device_type['device_type_id'] . '">' . $device_type['description'] . '</a>', $device_type['device_type_id']);
-			form_selectable_cell($device_type['vendor'], $device_type['device_type_id']);
+			form_selectable_cell('<a class="linkEditMain" href="mactrack_device_types.php?action=edit&device_type_id=' . $device_type['device_type_id'] . '">' . html_escape($device_type['description']) . '</a>', $device_type['device_type_id']);
+			form_selectable_cell(html_escape($device_type['vendor']), $device_type['device_type_id']);
 			form_selectable_cell($mactrack_device_types[$device_type['device_type']], $device_type['device_type_id']);
 
 			if (!empty($device_type['scanning_function'])) {
@@ -1411,7 +1440,7 @@ function mactrack_device_type_filter(): void {
 
 			function scanDeviceType() {
 				strURL  = urlPath+'plugins/mactrack/mactrack_device_types.php?scan=true';
-				$.get(strURL, function(data) {
+				$.post(strURL, { __csrf_magic: csrfMagicToken }, function(data) {
 					var message = data;
 					applyFilter();
 				});

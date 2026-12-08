@@ -174,3 +174,46 @@ test('the admin actions are sent as POST with the CSRF token and report failures
 	expect(substr_count($js, '__csrf_magic: csrfMagicToken'))->toBe(3);
 	expect(substr_count($js, 'getPresentHTTPError(data);'))->toBe(3);
 });
+
+test('every page save and actions handler refuses a non-POST request first', function ($page, $cases) {
+	$source = plugin_test_read_source($page);
+
+	foreach ($cases as $case) {
+		expect(preg_match("/\tcase '$case':\n\t\tif \(!mactrack_require_post\(\)\) \{\n\t\t\tbreak;\n\t\t\}/", $source))->toBe(1);
+	}
+})->with([
+	['mactrack_snmp.php', ['save', 'actions']],
+	['mactrack_device_types.php', ['save', 'actions']],
+	['mactrack_devices.php', ['save', 'actions']],
+	['mactrack_sites.php', ['save', 'actions']],
+	['mactrack_macwatch.php', ['save', 'actions']],
+	['mactrack_macauth.php', ['save', 'actions']],
+	['mactrack_view_macs.php', ['actions']],
+]);
+
+test('the device type rescan runs only on a POST that carries the CSRF token', function () {
+	$source = plugin_test_read_source('mactrack_device_types.php');
+
+	expect($source)->toContain("if (mactrack_require_post()) {\n\t\t\t\tmactrack_rescan_device_types();");
+	expect($source)->toContain('$.post(strURL, { __csrf_magic: csrfMagicToken }, function(data) {');
+});
+
+test('MAC authorization and aggregated row changes require the MAC authorization realm', function () {
+	$source = plugin_test_read_source('mactrack_view_macs.php');
+
+	foreach (['form_actions', 'form_aggregated_actions'] as $function) {
+		preg_match('/^function ' . $function . '\(\): void \{.*?^\}/ms', $source, $match);
+
+		$guard  = strpos($match[0], "if (!api_plugin_user_realm_auth('mactrack_macauth.php')) {");
+		$decode = strpos($match[0], 'json_decode(');
+
+		expect($guard)->not->toBeFalse();
+		expect($guard)->toBeLessThan($decode);
+	}
+});
+
+test('the core device action imports into MacTrack only for MacTrack device administrators', function () {
+	$source = plugin_test_read_source('mactrack_actions.php');
+
+	expect(substr_count($source, "api_plugin_user_realm_auth('mactrack_devices.php')"))->toBe(2);
+});

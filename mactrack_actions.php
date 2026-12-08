@@ -359,7 +359,9 @@ function sync_cacti_to_mactrack($device): array {
  * @param mixed $action
  */
 function mactrack_device_action_array($action): array {
-	$action['plugin_mactrack_device'] = __('Import into Mactrack Database', 'mactrack');
+	if (api_plugin_user_realm_auth('mactrack_devices.php')) {
+		$action['plugin_mactrack_device'] = __('Import into Mactrack Database', 'mactrack');
+	}
 
 	return $action;
 }
@@ -440,7 +442,7 @@ function mactrack_device_action_execute($action): string {
 
 	if ($action == 'plugin_mactrack_device') {
 		// find out which (if any) hosts have been checked, so we can tell the user
-		if (isset_request_var('selected_items')) {
+		if (isset_request_var('selected_items') && api_plugin_user_realm_auth('mactrack_devices.php')) {
 			$selected_items = sanitize_unserialize_selected_items(get_nfilter_request_var('selected_items'));
 
 			if ($selected_items != false) {

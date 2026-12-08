@@ -37,10 +37,18 @@ set_default_action();
 
 switch (get_request_var('action')) {
 	case 'save':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_save();
 
 		break;
 	case 'actions':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_actions();
 
 		break;
@@ -159,7 +167,7 @@ function form_actions(): void {
 				WHERE site_id = ?',
 				[$matches[1]]);
 
-			$site_list .= '<li>' . $site_info . '</li>';
+			$site_list .= '<li>' . html_escape($site_info) . '</li>';
 			$site_array[$i] = $matches[1];
 			$i++;
 		}

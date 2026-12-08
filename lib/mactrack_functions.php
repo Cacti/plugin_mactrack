@@ -135,7 +135,7 @@ function mactrack_debug($message): void {
 	$print_output = !(isset($web) && $web);
 
 	if (isset($web) && $web && is_string($message) && !substr_count($message, 'SQL')) {
-		print($message . '<br>');
+		print(html_escape($message) . '<br>');
 	}
 
 	$debug_level = POLLER_VERBOSITY_HIGH;
@@ -4828,6 +4828,39 @@ function mactrack_require_post(): bool {
 }
 
 /**
+ * Whether a device type may name this scanning function.
+ *
+ * The scanner calls the named function, so a device type may only name a
+ * function a vendor library registered for that column, its "Not
+ * Applicable" placeholder, or nothing.
+ *
+ * @param string $function The function name.
+ * @param string $column   scanning_function, ip_scanning_function or dot1x_scanning_function.
+ * @param bool   $callable Exclude the empty value and the placeholder.
+ *
+ * @return bool True when the name is allowed.
+ */
+function mactrack_scanning_function_allowed(string $function, string $column, bool $callable = false): bool {
+	$registries = [
+		'scanning_function'       => ['mactrack_scanning_functions', 'Not Applicable - Router'],
+		'ip_scanning_function'    => ['mactrack_scanning_functions_ip', 'Not Applicable - Switch/Hub'],
+		'dot1x_scanning_function' => ['mactrack_scanning_functions_dot1x', 'Not Applicable'],
+	];
+
+	if (!isset($registries[$column])) {
+		return false;
+	}
+
+	[$registry, $placeholder] = $registries[$column];
+
+	if (!$callable && ($function === '' || $function === $placeholder)) {
+		return true;
+	}
+
+	return in_array($function, (array) ($GLOBALS[$registry] ?? []), true);
+}
+
+/**
  * Triggers an ad hoc rescan of a single device (invoked via AJAX from
  * the interface/device views), logging the action and running the
  * poller script as a synchronous subprocess for just that device,
@@ -5461,7 +5494,7 @@ function mactrack_format_device_row($device, $actions = false): void {
 	form_selectable_ecell($device['site_name'], $device['device_id']);
 	form_selectable_cell(get_colored_device_status(($device['disabled'] == 'on' ? true : false), $device['snmp_status']), $device['device_id']);
 	form_selectable_cell(filter_value($device['hostname'], get_request_var('filter')), $device['device_id']);
-	form_selectable_cell(($device['device_type'] == '' ? __('Not Detected', 'mactrack') : $device['device_type']), $device['device_id']);
+	form_selectable_cell(($device['device_type'] == '' ? __('Not Detected', 'mactrack') : html_escape($device['device_type'])), $device['device_id']);
 	form_selectable_cell(($device['scan_type'] == '1' ? __('N/A', 'mactrack') : number_format_i18n($device['ips_total'], -1)), $device['device_id'], '', 'right');
 	form_selectable_cell(($device['scan_type'] == '3' ? __('N/A', 'mactrack') : number_format_i18n($device['ports_total'], -1)), $device['device_id'], '', 'right');
 	form_selectable_cell(($device['scan_type'] == '3' ? __('N/A', 'mactrack') : number_format_i18n($device['ports_active'], -1)), $device['device_id'], '', 'right');

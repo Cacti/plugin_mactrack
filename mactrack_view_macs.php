@@ -42,6 +42,10 @@ set_default_action();
 
 switch (get_request_var('action')) {
 	case 'actions':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		if (get_nfilter_request_var('drp_action') !== '3') {
 			form_actions();
 		} else {
@@ -108,6 +112,12 @@ function form_actions(): void {
 
 	// if we are to save this form, instead of display it
 	if (isset_request_var('selected_items')) {
+		if (!api_plugin_user_realm_auth('mactrack_macauth.php')) {
+			raise_message('mactrack_macauth_denied', __('You are not permitted to change Mac Authorizations.', 'mactrack'), MESSAGE_LEVEL_ERROR);
+			header('Location: mactrack_view_macs.php');
+			exit;
+		}
+
 		$selected_items = json_decode(get_nfilter_request_var('selected_items'), true);
 
 		if (!is_array($selected_items)) {
@@ -275,6 +285,12 @@ function form_aggregated_actions(): void {
 
 	// if we are to save this form, instead of display it
 	if (isset_request_var('selected_items')) {
+		if (!api_plugin_user_realm_auth('mactrack_macauth.php')) {
+			raise_message('mactrack_macauth_denied', __('You are not permitted to delete rows.', 'mactrack'), MESSAGE_LEVEL_ERROR);
+			header('Location: mactrack_view_macs.php');
+			exit;
+		}
+
 		$selected_items = mactrack_normalize_ids((array) json_decode(get_nfilter_request_var('selected_items'), true));
 
 		if (cacti_sizeof($selected_items)) {
@@ -314,7 +330,7 @@ function form_aggregated_actions(): void {
 
 		if (isset($rows_info)) {
 			foreach ($rows_info as $row_info) {
-				$row_list .= '<li>' . __('Dev.:%s IP.:%s MAC.:%s PORT.:%s Count.: [%s]', html_escape($row_info['device_name']), $row_info['ip_address'], mactrack_format_mac($row_info['mac_address']),  $row_info['port_number'], $row_info['count_rec'], 'mactrack') . '</li>';
+				$row_list .= '<li>' . __('Dev.:%s IP.:%s MAC.:%s PORT.:%s Count.: [%s]', html_escape($row_info['device_name']), html_escape($row_info['ip_address']), html_escape(mactrack_format_mac($row_info['mac_address'])), html_escape($row_info['port_number']), html_escape($row_info['count_rec']), 'mactrack') . '</li>';
 			}
 		}
 	}

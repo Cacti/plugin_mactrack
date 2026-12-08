@@ -35,10 +35,18 @@ set_default_action();
 
 switch (get_request_var('action')) {
 	case 'save':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_save();
 
 		break;
 	case 'actions':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_actions();
 
 		break;
@@ -150,7 +158,7 @@ function form_actions(): void {
 				WHERE mac_id = ?',
 				[$matches[1]]);
 
-			$macw_list .= '<li>' . $macw_info . '</li>';
+			$macw_list .= '<li>' . html_escape($macw_info) . '</li>';
 			$macw_array[$i] = $matches[1];
 			$i++;
 		}

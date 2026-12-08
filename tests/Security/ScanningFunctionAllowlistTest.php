@@ -1,0 +1,80 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+/*
+ * The scanner calls the function a device type names, so a device type may
+ * only name a function a vendor library registered.
+ */
+
+require_once dirname(__DIR__, 2) . '/lib/mactrack_functions.php';
+
+beforeEach(function () {
+	$this->registries = [];
+
+	foreach (['mactrack_scanning_functions', 'mactrack_scanning_functions_ip', 'mactrack_scanning_functions_dot1x'] as $name) {
+		$this->registries[$name] = $GLOBALS[$name] ?? null;
+	}
+
+	$GLOBALS['mactrack_scanning_functions']       = ['get_IOS_dot1dTpFdbEntry_ports'];
+	$GLOBALS['mactrack_scanning_functions_ip']    = ['get_cisco_vrf_arp_table'];
+	$GLOBALS['mactrack_scanning_functions_dot1x'] = ['get_cisco_dot1x_table'];
+});
+
+afterEach(function () {
+	foreach ($this->registries as $name => $value) {
+		$GLOBALS[$name] = $value;
+	}
+});
+
+test('registered vendor functions are allowed for their own column only', function () {
+	expect(mactrack_scanning_function_allowed('get_IOS_dot1dTpFdbEntry_ports', 'scanning_function', true))->toBeTrue();
+	expect(mactrack_scanning_function_allowed('get_cisco_vrf_arp_table', 'ip_scanning_function', true))->toBeTrue();
+	expect(mactrack_scanning_function_allowed('get_cisco_dot1x_table', 'dot1x_scanning_function', true))->toBeTrue();
+	expect(mactrack_scanning_function_allowed('get_cisco_vrf_arp_table', 'scanning_function', true))->toBeFalse();
+});
+
+test('arbitrary PHP functions are refused', function ($function, $column) {
+	expect(mactrack_scanning_function_allowed($function, $column))->toBeFalse();
+	expect(mactrack_scanning_function_allowed($function, $column, true))->toBeFalse();
+})->with([
+	['exec', 'ip_scanning_function'],
+	['system', 'scanning_function'],
+	['passthru', 'dot1x_scanning_function'],
+	['get_cisco_vrf_arp_table', 'unknown_column'],
+]);
+
+test('empty and Not Applicable values may be stored but never called', function ($function, $column) {
+	expect(mactrack_scanning_function_allowed($function, $column))->toBeTrue();
+	expect(mactrack_scanning_function_allowed($function, $column, true))->toBeFalse();
+})->with([
+	['', 'scanning_function'],
+	['Not Applicable - Router', 'scanning_function'],
+	['Not Applicable - Switch/Hub', 'ip_scanning_function'],
+	['Not Applicable', 'dot1x_scanning_function'],
+]);
+
+test('the scanner, the device type form and the CSV import check the allowlist', function () {
+	$scanner = plugin_test_read_source('mactrack_scanner.php');
+
+	foreach (['scanning_function', 'ip_scanning_function', 'dot1x_scanning_function'] as $column) {
+		expect($scanner)->toContain("mactrack_scanning_function_allowed((string) \$device_type['$column'], '$column', true) && function_exists(");
+	}
+
+	$types = plugin_test_read_source('mactrack_device_types.php');
+
+	expect($types)->toContain('mactrack_scanning_function_allowed((string) $save[$column], $column)');
+	expect($types)->toContain('mactrack_scanning_function_allowed($line_item, $scanning_columns[$j])');
+});

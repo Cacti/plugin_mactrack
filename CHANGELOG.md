@@ -7,11 +7,17 @@
 --- 5.1 ---
 
 * security: Encode the current page name when the view tabs rewrite their link, so it can only ever be a file name under the `urlPath`-anchored plugin directory
+* security: Escape device type descriptions and vendors, SNMP option, site and MAC Watch names in the confirmation lists, the device type in the device lists, the added-by name of MAC authorizations, the scanner output shown after a rescan, and the values substituted into MAC Watch and unauthorized MAC alert emails
 * security: Escape site and device names in the views, option lists, edit headers and MAC authorization emails
 * security: Escape values taken from uploaded device and device type CSV files in the import results
+* security: Let only MacTrack device administrators import Cacti devices into MacTrack from the Devices actions
 * security: Neutralise spreadsheet formula prefixes and double embedded quotes in CSV exports
 * security: Read the Cabletron port table through the Cacti SNMP API instead of building a command line
 * security: Require POST for SNMP option item reorder and removal, and scope removal to its option set
+* security: Require POST for the save and bulk actions of the device, device type, site, SNMP option, MAC Watch and MAC authorization pages, the MAC Addresses view actions, and the device type rescan
+* security: Require the MAC authorization realm to authorize or revoke MAC addresses or delete aggregated rows from the MAC Addresses view, not only to show its Continue button
+* security: Restrict device type scanning functions to the functions MacTrack's vendor libraries register, when a device type is saved or imported and before the scanner calls one
+* security: Use a prepared statement in the one-time conversion of legacy SNMP read strings during upgrade
 * issue#241: Link the README to the MacTrack page in the Cacti documentation instead of the retired repository wiki
 * issue#276: Update a MAC authorization in place when its address is edited instead of adding a second entry with the same id, move the authorized flag on the port, staging and aggregated tables, reject an address another entry already authorizes, and give entries that already share an id their own id on upgrade
 * issue#306: Remove the empty mactrack_ajax.php endpoint and its realm entry, correct the 'aggregated' spelling in Utilities, and make locales/build_gettext.sh read the version from INFO and run with BSD tools

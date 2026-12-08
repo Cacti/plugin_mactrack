@@ -155,3 +155,22 @@ test('the Cabletron port scan stops at its range or a wrapped port number', func
 	expect($GLOBALS['__test_snmp_walk_calls'])->toContain($oid);
 	expect($result['macs_active'])->toBe($expected);
 })->with(['range ends at port 2' => [2, 2], 'port numbering restarts after port 3' => [3, 3]]);
+
+test('names in confirmation lists, device type lists, scan output and alert emails are escaped', function ($file, $needle) {
+	expect(plugin_test_read_source($file))->toContain($needle);
+})->with([
+	['mactrack_sites.php', '\'<li>\' . html_escape($site_info) . \'</li>\''],
+	['mactrack_macwatch.php', '\'<li>\' . html_escape($macw_info) . \'</li>\''],
+	['mactrack_snmp.php', '\'<li>\' . html_escape(db_fetch_cell_prepared(\'SELECT name FROM mac_track_snmp'],
+	['mactrack_device_types.php', '\'<li>\' . html_escape($device_types_info[\'description\']) . \'</li>\''],
+	['mactrack_device_types.php', 'html_escape($device_type[\'description\']) . \'</a>\''],
+	['mactrack_device_types.php', 'form_selectable_cell(html_escape($device_type[\'vendor\'])'],
+	['mactrack_view_devices.php', 'html_escape($device[\'device_type\'])'],
+	['lib/mactrack_functions.php', 'html_escape($device[\'device_type\'])'],
+	['lib/mactrack_functions.php', 'print(html_escape($message) . \'<br>\');'],
+	['mactrack_macauth.php', 'form_selectable_cell(html_escape(db_fetch_cell_prepared(\'SELECT full_name FROM user_auth'],
+	['poller_mactrack.php', 'html_escape($port[\'hostname\'])'],
+	['poller_mactrack.php', 'html_escape($port[\'port_name\'])'],
+	['poller_mactrack.php', 'str_replace(\'<PORTNAME>\', html_escape((string) $found[\'port_name\'])'],
+	['poller_mactrack.php', 'str_replace(\'<DEVICEIP>\', html_escape((string) $found[\'hostname\'])'],
+]);
