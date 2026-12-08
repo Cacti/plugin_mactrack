@@ -164,11 +164,11 @@ $data = unserialize($raw, array('allowed_classes' => false));
 
 ## Version Control
 
-Document all changes in `CHANGELOG.md`; use descriptive commit messages referencing issue/PR numbers when applicable. `INFO` carries the plugin version (5.1) and the Cacti floor (`compat = 1.2.29`); keep the README and these instructions in step with them.
+Document all changes in `CHANGELOG.md`; use descriptive commit messages referencing issue/PR numbers when applicable. `INFO` carries the plugin version (5.2) and the Cacti floor (`compat = 1.2.29`); keep the README and these instructions in step with them.
 
 ### CHANGELOG.md format
 
-The pending release has one section headed `--- 5.1 ---`, followed by a blank line, one `* type: text` line per entry with no blank lines between entries, and a blank line before the next release heading. Only three entry types are allowed for the pending release, in this order:
+The pending release has one section headed `--- 5.2 ---`, followed by a blank line, one `* type: text` line per entry with no blank lines between entries, and a blank line before the next release heading. Only three entry types are allowed for the pending release, in this order:
 
 1. `security`: entries with a number first, ascending (`security#12:`), then entries without a number, alphabetical by their text.
 2. `issue`: numbered entries ascending (`issue#443:`), then unnumbered entries (`issue:`), alphabetical by their text.

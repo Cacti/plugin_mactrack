@@ -4,20 +4,26 @@
 
 [Version 5.0 release notes and upgrade guidance](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/RELEASE_NOTES_5.0.md) · [Contributors and change history](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/COMMITS_5.0.md)
 
---- 5.1 ---
+--- 5.2 ---
 
 * security: Encode the current page name when the view tabs rewrite their link, so it can only ever be a file name under the `urlPath`-anchored plugin directory
 * security: Escape device type descriptions and vendors, SNMP option, site and MAC Watch names in the confirmation lists, the device type in the device lists, the added-by name of MAC authorizations, the scanner output shown after a rescan, and the values substituted into MAC Watch and unauthorized MAC alert emails
-* security: Escape site and device names in the views, option lists, edit headers and MAC authorization emails
-* security: Escape values taken from uploaded device and device type CSV files in the import results
 * security: Let only MacTrack device administrators import Cacti devices into MacTrack from the Devices actions
-* security: Neutralise spreadsheet formula prefixes and double embedded quotes in CSV exports
-* security: Read the Cabletron port table through the Cacti SNMP API instead of building a command line
-* security: Require POST for SNMP option item reorder and removal, and scope removal to its option set
 * security: Require POST for the save and bulk actions of the device, device type, site, SNMP option, MAC Watch and MAC authorization pages, the MAC Addresses view actions, and the device type rescan
 * security: Require the MAC authorization realm to authorize or revoke MAC addresses or delete aggregated rows from the MAC Addresses view, not only to show its Continue button
 * security: Restrict device type scanning functions to the functions MacTrack's vendor libraries register, when a device type is saved or imported and before the scanner calls one
 * security: Use a prepared statement in the one-time conversion of legacy SNMP read strings during upgrade
+* issue: Bundle css/card-widgets.css, a byte-identical copy of the Cacti core Card API chart-widget stylesheet (Cacti/cacti#9322, Cacti/cacti#9323), and load it only on cores that do not ship include/css/card-widgets.css, so card bodies can use the shared .cc* chart widgets, including the CSS-only progress ring, on older cores
+* issue: On Cacti 1.2.32 and later, the scan lock, the partition lock, the aggregated port table rebuild and key repair, and the Default site setup coordinate through Cacti's process registry instead of GET_LOCK(), so each stays exclusive on a database cluster where named locks are granted per node, and each holder renews and releases only the registry row its own insert created, stopping a long copy if that row expired; on Cacti 1.2.29 to 1.2.31 the registry is used once the processes table has been converted to InnoDB as the README describes, on Cacti 1.3.0 once its upgrade has converted the table, and otherwise the named locks are kept (Cacti/plugin_syslog#502)
+* issue: Show the InBound % and OutBound % column headers with one percent sign instead of %%: use %% instead of %%% in the translatable text, mark it as plain text for xgettext
+
+--- 5.1 ---
+
+* security: Escape site and device names in the views, option lists, edit headers and MAC authorization emails
+* security: Escape values taken from uploaded device and device type CSV files in the import results
+* security: Neutralise spreadsheet formula prefixes and double embedded quotes in CSV exports
+* security: Read the Cabletron port table through the Cacti SNMP API instead of building a command line
+* security: Require POST for SNMP option item reorder and removal, and scope removal to its option set
 * issue#241: Link the README to the MacTrack page in the Cacti documentation instead of the retired repository wiki
 * issue#276: Update a MAC authorization in place when its address is edited instead of adding a second entry with the same id, move the authorized flag on the port, staging and aggregated tables, reject an address another entry already authorizes, and give entries that already share an id their own id on upgrade
 * issue#306: Remove the empty mactrack_ajax.php endpoint and its realm entry, correct the 'aggregated' spelling in Utilities, and make locales/build_gettext.sh read the version from INFO and run with BSD tools
@@ -28,11 +34,8 @@
 * issue#477: Keep a VLAN in the MAC Addresses VLAN filter while stored port history still references it, restore VLANs that earlier scans removed with a one-time backfill in the poller, and escape VLAN names in the filter
 * issue#478: Keep filter text made only of zeros, such as 00, instead of letting Cacti's request validation reduce it to 0
 * issue#479: Show the last runtime statistics; the poller stored them with a trailing space that the statistics display could not parse
-* issue: Bundle css/card-widgets.css, a byte-identical copy of the Cacti core Card API chart-widget stylesheet (Cacti/cacti#9322, Cacti/cacti#9323), and load it only on cores that do not ship include/css/card-widgets.css, so card bodies can use the shared .cc* chart widgets, including the CSS-only progress ring, on older cores
-* issue: On Cacti 1.2.32 and later, the scan lock, the partition lock, the aggregated port table rebuild and key repair, and the Default site setup coordinate through Cacti's process registry instead of GET_LOCK(), so each stays exclusive on a database cluster where named locks are granted per node, and each holder renews and releases only the registry row its own insert created, stopping a long copy if that row expired; on Cacti 1.2.29 to 1.2.31 the registry is used once the processes table has been converted to InnoDB as the README describes, on Cacti 1.3.0 once its upgrade has converted the table, and otherwise the named locks are kept (Cacti/plugin_syslog#502)
 * issue: Partition 802.1x history on new installations and include it in partition maintenance and upgrades
 * issue: Refresh README release/source compatibility, installation guidance and source-checked behavior
-* issue: Show the InBound % and OutBound % column headers with one percent sign instead of %%: use %% instead of %%% in the translatable text, mark it as plain text for xgettext
 * issue: Sync js/cards.js with the Cacti core Card API controller (Cacti/cacti#8928): defer a card refresh until an in-flight grow or shrink settles so it no longer reverts the resize, target drops by row start so a taller card no longer captures a drop in a later row and a dragged card alone in its row no longer jumps up a row, and bind the add-card control once so a re-initialised grid receives added cards
 
 --- 5.0 ---

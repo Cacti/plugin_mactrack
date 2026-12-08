@@ -19,8 +19,8 @@ This README describes the `develop` source branch.
 
 | Code | Plugin version | Minimum Cacti declared in `INFO` |
 | --- | --- | --- |
-| [Source branch](https://github.com/Cacti/plugin_mactrack/blob/develop/INFO) | 5.1 | 1.2.29 |
-| [Published v5.0](https://github.com/Cacti/plugin_mactrack/releases/tag/v5.0) | 5.0 | 1.2.29 |
+| [Source branch](https://github.com/Cacti/plugin_mactrack/blob/develop/INFO) | 5.2 | 1.2.29 |
+| [Published v5.1](https://github.com/Cacti/plugin_mactrack/releases/tag/v5.1) | 5.1 | 1.2.29 |
 
 Use the published release’s assets and tagged documentation when installing that
 package. Branch code can include later changes, even when its version number
