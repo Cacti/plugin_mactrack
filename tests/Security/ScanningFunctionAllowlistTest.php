@@ -70,6 +70,9 @@ test('the scanner reports a defined but unregistered function as not registered'
 ]);
 
 test('a refused scanning function is recorded on the device with its reason', function () {
+	// Cacti core defines this status; the unit bootstrap does not load core
+	defined('HOST_ERROR') || define('HOST_ERROR', 4);
+
 	$device = ['hostname' => '192.0.2.10', 'snmp_sysDescr' => 'Test Switch'];
 
 	mactrack_scanning_function_refused('HQ', $device, 'strlen', 'IP Address Scanning Function');

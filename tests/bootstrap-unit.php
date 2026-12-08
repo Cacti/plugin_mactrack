@@ -1109,10 +1109,6 @@ if (!defined('HOST_UP')) {
 	define('HOST_UP', 3);
 }
 
-if (!defined('HOST_ERROR')) {
-	define('HOST_ERROR', 4);
-}
-
 if (!defined('SNMP_POLLER')) {
 	define('SNMP_POLLER', 0);
 }
