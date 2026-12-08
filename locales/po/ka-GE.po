@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 00:08-0500\n"
+"POT-Creation-Date: 2026-12-08 08:19-0500\n"
 "PO-Revision-Date: 2026-11-26 05:52+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Georgian <https://translate.cacti.net/projects/cacti/mactrack/ka/>\n"
@@ -774,13 +774,13 @@ msgstr "უცნობი ჩათვლა \"კომუტატორი\"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "ჩასმა წარმატებით შესრულდა: მწარმოებელი: %s, აღწერა: %s, ტიპი: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "ჩასმა ვერ მოხერხდა: მწარმოებელი: %s, აღწერა: %s, ტიპი: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "ჩასმა ვერ მოხერხდა: მწარმოებელი: %s, აღწერა: %s, ტიპი: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "ჩასმა წარმატებით შესრულდა: მწარმოებელი: %s, აღწერა: %s, ტიპი: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
@@ -2480,6 +2480,10 @@ msgid "Revoke"
 msgstr "გაბათილება"
 
 #: mactrack_view_macs.php
+msgid "You are not permitted to change Mac Authorizations."
+msgstr "თქვენ არ გაქვთ MAC ავტორიზაციების შეცვლის უფლება."
+
+#: mactrack_view_macs.php
 msgid "None of the selected MAC Addresses were valid, so no action was taken."
 msgstr "არჩეული MAC მისამართებიდან არც ერთი არ იყო სწორი, ამიტომ მოქმედება არ შესრულებულა."
 
@@ -2501,8 +2505,8 @@ msgid "You must select at least one MAC Address."
 msgstr "უნდა აირჩიოთ მინიმუმ ერთი MAC მისამართი."
 
 #: mactrack_view_macs.php
-msgid "You are not permitted to change Mac Authorizations."
-msgstr "თქვენ არ გაქვთ MAC ავტორიზაციების შეცვლის უფლება."
+msgid "You are not permitted to delete rows."
+msgstr "თქვენ არ გაქვთ სტრიქონების წაშლის უფლება."
 
 #: mactrack_view_macs.php
 #, php-format
@@ -2512,10 +2516,6 @@ msgstr "მოწყ.:%s IP.:%s MAC.:%s პორტი.:%s რაოდ.: [%s]"
 #: mactrack_view_macs.php
 msgid "You must select at least one Row."
 msgstr "უნდა აირჩიოთ მინიმუმ ერთი სტრიქონი."
-
-#: mactrack_view_macs.php
-msgid "You are not permitted to delete rows."
-msgstr "თქვენ არ გაქვთ სტრიქონების წაშლის უფლება."
 
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
