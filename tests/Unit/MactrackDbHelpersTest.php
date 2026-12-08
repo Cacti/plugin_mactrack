@@ -136,3 +136,29 @@ it('deletes a column only when it already exists', function () {
 	mactrack_delete_column('foo', 'bar', 'ALTER TABLE foo DROP COLUMN bar');
 	expect(mactrack_test_executed_sql())->toBe(array('ALTER TABLE foo DROP COLUMN bar'));
 });
+
+it('binds the legacy SNMP read strings when converting them to option sets', function () {
+	if (!function_exists('get_sequence')) {
+		function get_sequence($id, $field, $table_name, $group_query) {
+			return 1;
+		}
+	}
+
+	mactrack_test_queue_return('db_fetch_assoc', array(array(
+		'snmp_readstrings' => "pub' OR '1'='1:private",
+		'snmp_version'     => '2',
+		'snmp_port'        => '161',
+		'snmp_timeout'     => '500',
+		'snmp_retries'     => '3',
+	)));
+
+	convert_readstrings();
+
+	$updates = array_values(array_filter($GLOBALS['__test_db_calls'], function ($call) {
+		return $call['fn'] === 'db_execute_prepared' && strpos($call['sql'], 'UPDATE mac_track_devices') === 0;
+	}));
+
+	expect($updates)->toHaveCount(1);
+	expect($updates[0]['sql'])->not->toContain("pub'");
+	expect($updates[0]['params'])->toBe(array(0, "pub' OR '1'='1:private", '2', '161', '500', '3'));
+});

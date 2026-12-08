@@ -56,15 +56,33 @@ test('arbitrary PHP functions are refused', function ($function, $column) {
 	['get_cisco_vrf_arp_table', 'unknown_column'],
 ]);
 
-test('empty and Not Applicable values may be stored but never called', function ($function, $column) {
+test('placeholders and empty values may be stored but never called', function ($function, $column) {
 	expect(mactrack_scanning_function_allowed($function, $column))->toBeTrue();
 	expect(mactrack_scanning_function_allowed($function, $column, true))->toBeFalse();
 })->with([
 	['', 'scanning_function'],
+	['0', 'dot1x_scanning_function'],
 	['Not Applicable - Router', 'scanning_function'],
 	['Not Applicable - Switch/Hub', 'ip_scanning_function'],
 	['Not Applicable', 'dot1x_scanning_function'],
+	['Nicht zutreffend - Router', 'scanning_function'],
+	['不适用', 'dot1x_scanning_function'],
 ]);
+
+test('the web scanner output escapes the message', function () {
+	$GLOBALS['web']   = true;
+	$GLOBALS['debug'] = false;
+
+	try {
+		ob_start();
+		mactrack_debug('WARNING: SITE: <img src=x onerror=alert(1)>');
+		$output = (string) ob_get_clean();
+	} finally {
+		unset($GLOBALS['web']);
+	}
+
+	expect($output)->toContain('&lt;img src=x onerror=alert(1)&gt;<br>')->not->toContain('<img');
+});
 
 test('the scanner, the device type form and the CSV import check the allowlist', function () {
 	$scanner = plugin_test_read_source('mactrack_scanner.php');

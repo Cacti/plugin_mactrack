@@ -4830,34 +4830,32 @@ function mactrack_require_post(): bool {
 /**
  * Whether a device type may name this scanning function.
  *
- * The scanner calls the named function, so a device type may only name a
- * function a vendor library registered for that column, its "Not
- * Applicable" placeholder, or nothing.
+ * The scanner calls only a function that a vendor library registered for
+ * the column. Storing is also allowed for values that name no function,
+ * such as the "Not Applicable" placeholders in any language, '0' and ''.
  *
  * @param string $function The function name.
  * @param string $column   scanning_function, ip_scanning_function or dot1x_scanning_function.
- * @param bool   $callable Exclude the empty value and the placeholder.
+ * @param bool   $callable Whether the scanner is about to call the function.
  *
  * @return bool True when the name is allowed.
  */
 function mactrack_scanning_function_allowed(string $function, string $column, bool $callable = false): bool {
 	$registries = [
-		'scanning_function'       => ['mactrack_scanning_functions', 'Not Applicable - Router'],
-		'ip_scanning_function'    => ['mactrack_scanning_functions_ip', 'Not Applicable - Switch/Hub'],
-		'dot1x_scanning_function' => ['mactrack_scanning_functions_dot1x', 'Not Applicable'],
+		'scanning_function'       => 'mactrack_scanning_functions',
+		'ip_scanning_function'    => 'mactrack_scanning_functions_ip',
+		'dot1x_scanning_function' => 'mactrack_scanning_functions_dot1x',
 	];
 
 	if (!isset($registries[$column])) {
 		return false;
 	}
 
-	[$registry, $placeholder] = $registries[$column];
-
-	if (!$callable && ($function === '' || $function === $placeholder)) {
+	if (in_array($function, (array) ($GLOBALS[$registries[$column]] ?? []), true)) {
 		return true;
 	}
 
-	return in_array($function, (array) ($GLOBALS[$registry] ?? []), true);
+	return !$callable && !function_exists($function);
 }
 
 /**
