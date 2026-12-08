@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 00:08-0500\n"
+"POT-Creation-Date: 2026-12-08 08:19-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: French (Morocco)\n"
@@ -773,13 +773,13 @@ msgstr "Inconnu Suppose \"Switch/Hub\""
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "INSERTION RÉUSSIE : Fournisseur : %s, Description : %s, Type : %s, sysDescr : %s, sysObjectID : %s"
+msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "ÉCHEC de l'INSERTION : Fournisseur : %s, Description : %s, Type : %s, sysDescr : %s, sysObjectID : %s"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "ÉCHEC de l'INSERTION : Fournisseur : %s, Description : %s, Type : %s, sysDescr : %s, sysObjectID : %s"
+msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "INSERTION RÉUSSIE : Fournisseur : %s, Description : %s, Type : %s, sysDescr : %s, sysObjectID : %s"
 
 #: mactrack_device_types.php
 #, php-format
@@ -2479,6 +2479,10 @@ msgid "Revoke"
 msgstr "Révoquer"
 
 #: mactrack_view_macs.php
+msgid "You are not permitted to change Mac Authorizations."
+msgstr "Vous n'êtes pas autorisé à modifier les autorisations Mac."
+
+#: mactrack_view_macs.php
 msgid "None of the selected MAC Addresses were valid, so no action was taken."
 msgstr "Aucune des adresses MAC sélectionnées n'était valide, aucune action n'a donc été effectuée."
 
@@ -2500,8 +2504,8 @@ msgid "You must select at least one MAC Address."
 msgstr "Vous devez sélectionner au moins une adresse MAC."
 
 #: mactrack_view_macs.php
-msgid "You are not permitted to change Mac Authorizations."
-msgstr "Vous n'êtes pas autorisé à modifier les autorisations Mac."
+msgid "You are not permitted to delete rows."
+msgstr "Vous n'êtes pas autorisé à supprimer des lignes."
 
 #: mactrack_view_macs.php
 #, php-format
@@ -2511,10 +2515,6 @@ msgstr "Dev.:%s IP.:%s MAC.:%s PORT.:%s Count.. : [%s]"
 #: mactrack_view_macs.php
 msgid "You must select at least one Row."
 msgstr "Vous devez sélectionner au moins une ligne."
-
-#: mactrack_view_macs.php
-msgid "You are not permitted to delete rows."
-msgstr "Vous n'êtes pas autorisé à supprimer des lignes."
 
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
