@@ -4,6 +4,11 @@
 
 [Version 5.0 release notes and upgrade guidance](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/RELEASE_NOTES_5.0.md) · [Contributors and change history](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/COMMITS_5.0.md)
 
+--- develop ---
+
+* issue#496: Escape the device type description and sysDescr match in the Device Type filter options, the device type in the interface list, the sysDescr match, vendor filter values and edit header of the device types page, and the switch hostname in the ARP, MAC address and 802.1x lists
+* issue#497: Match device type scanning functions to the registered names without regard to letter case, as PHP does, and report a defined function that is not registered as not registered instead of missing
+
 --- 5.2 ---
 
 * security: Encode the current page name when the view tabs rewrite their link, so it can only ever be a file name under the `urlPath`-anchored plugin directory
