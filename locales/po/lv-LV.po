@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 00:08-0500\n"
+"POT-Creation-Date: 2026-12-08 08:19-0500\n"
 "PO-Revision-Date: 2026-11-28 02:00+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Latvian <https://translate.cacti.net/projects/cacti/mactrack/lv/>\n"
@@ -773,13 +773,13 @@ msgstr "Nezināms, pieņem \"Komutators/centrmezgls\""
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "IEVIETOŠANA VEIKSMĪGA: Ražotājs: %s, Apraksts: %s, Tips: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "IEVIETOŠANA NEIZDEVĀS: Ražotājs: %s, Apraksts: %s, Tips: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "IEVIETOŠANA NEIZDEVĀS: Ražotājs: %s, Apraksts: %s, Tips: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "IEVIETOŠANA VEIKSMĪGA: Ražotājs: %s, Apraksts: %s, Tips: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
@@ -2479,6 +2479,10 @@ msgid "Revoke"
 msgstr "Atsaukt"
 
 #: mactrack_view_macs.php
+msgid "You are not permitted to change Mac Authorizations."
+msgstr "Jums nav atļaujas mainīt MAC autorizācijas."
+
+#: mactrack_view_macs.php
 msgid "None of the selected MAC Addresses were valid, so no action was taken."
 msgstr "Neviena no atlasītajām MAC adresēm nebija derīga, tāpēc darbība netika veikta."
 
@@ -2500,8 +2504,8 @@ msgid "You must select at least one MAC Address."
 msgstr "Jāatlasa vismaz viena MAC adrese."
 
 #: mactrack_view_macs.php
-msgid "You are not permitted to change Mac Authorizations."
-msgstr "Jums nav atļaujas mainīt MAC autorizācijas."
+msgid "You are not permitted to delete rows."
+msgstr "Jums nav atļaujas dzēst rindas."
 
 #: mactrack_view_macs.php
 #, php-format
@@ -2511,10 +2515,6 @@ msgstr "Ier.:%s IP.:%s MAC.:%s PORTS.:%s Skaits.: [%s]"
 #: mactrack_view_macs.php
 msgid "You must select at least one Row."
 msgstr "Jāatlasa vismaz viena rinda."
-
-#: mactrack_view_macs.php
-msgid "You are not permitted to delete rows."
-msgstr "Jums nav atļaujas dzēst rindas."
 
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
