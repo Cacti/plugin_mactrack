@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: macktrack on cacti 1.1.34\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 00:08-0500\n"
+"POT-Creation-Date: 2026-12-08 08:19-0500\n"
 "PO-Revision-Date: 2026-11-26 05:52+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.cacti.net/projects/cacti/mactrack/zh_Hans/>\n"
@@ -775,13 +775,13 @@ msgstr "未知假设“开关/集线器”"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "插入成功:供应商:%s，描述:%s，类型:%s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "插入失败：供应商： %s ，描述： %s ，类型： %s ， sysDescr ： %s ， sysObjectID ： %s"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "插入失败：供应商： %s ，描述： %s ，类型： %s ， sysDescr ： %s ， sysObjectID ： %s"
+msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "插入成功:供应商:%s，描述:%s，类型:%s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
@@ -2481,6 +2481,10 @@ msgid "Revoke"
 msgstr "撤消"
 
 #: mactrack_view_macs.php
+msgid "You are not permitted to change Mac Authorizations."
+msgstr "您无权更改Mac授权。"
+
+#: mactrack_view_macs.php
 msgid "None of the selected MAC Addresses were valid, so no action was taken."
 msgstr "所选 MAC 地址均无效，因此未执行任何操作。"
 
@@ -2502,8 +2506,8 @@ msgid "You must select at least one MAC Address."
 msgstr "您必须至少选择一个MAC地址。"
 
 #: mactrack_view_macs.php
-msgid "You are not permitted to change Mac Authorizations."
-msgstr "您无权更改Mac授权。"
+msgid "You are not permitted to delete rows."
+msgstr "您不允许删除行。"
 
 #: mactrack_view_macs.php
 #, php-format
@@ -2513,10 +2517,6 @@ msgstr "设备.:%s IP.:%s MAC.:%s 端口.:%s 计数.: [%s]"
 #: mactrack_view_macs.php
 msgid "You must select at least one Row."
 msgstr "您必须至少选择一个行。"
-
-#: mactrack_view_macs.php
-msgid "You are not permitted to delete rows."
-msgstr "您不允许删除行。"
 
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
