@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 00:08-0500\n"
+"POT-Creation-Date: 2026-12-08 08:19-0500\n"
 "PO-Revision-Date: 2026-11-26 18:57+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Bosnian <developers@cacti.net>\n"
@@ -772,13 +772,13 @@ msgstr "Nepoznato, pretpostavi \"Switch/Hub\""
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "UMETANJE USPJEŠNO: Proizvođač: %s, Opis: %s, Tip: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "UMETANJE NEUSPJEŠNO: Proizvođač: %s, Opis: %s, Tip: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "UMETANJE NEUSPJEŠNO: Proizvođač: %s, Opis: %s, Tip: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "UMETANJE USPJEŠNO: Proizvođač: %s, Opis: %s, Tip: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
@@ -2478,6 +2478,10 @@ msgid "Revoke"
 msgstr "Opozovi"
 
 #: mactrack_view_macs.php
+msgid "You are not permitted to change Mac Authorizations."
+msgstr "Nemate dozvolu za izmjenu MAC autorizacija."
+
+#: mactrack_view_macs.php
 msgid "None of the selected MAC Addresses were valid, so no action was taken."
 msgstr "Nijedna od odabranih MAC adresa nije bila važeća, tako da nije poduzeta nikakva radnja."
 
@@ -2499,8 +2503,8 @@ msgid "You must select at least one MAC Address."
 msgstr "Morate odabrati najmanje jednu MAC adresu."
 
 #: mactrack_view_macs.php
-msgid "You are not permitted to change Mac Authorizations."
-msgstr "Nemate dozvolu za izmjenu MAC autorizacija."
+msgid "You are not permitted to delete rows."
+msgstr "Nemate dozvolu za brisanje redova."
 
 #: mactrack_view_macs.php
 #, php-format
@@ -2510,10 +2514,6 @@ msgstr "Uređ.:%s IP.:%s MAC.:%s PORT.:%s Broj.: [%s]"
 #: mactrack_view_macs.php
 msgid "You must select at least one Row."
 msgstr "Morate odabrati najmanje jedan red."
-
-#: mactrack_view_macs.php
-msgid "You are not permitted to delete rows."
-msgstr "Nemate dozvolu za brisanje redova."
 
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
