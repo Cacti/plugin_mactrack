@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 00:08-0500\n"
+"POT-Creation-Date: 2026-12-08 08:19-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Yoruba\n"
@@ -773,13 +773,13 @@ msgstr "Àìmọ̀ Gbà Pé \"Switch/Hub\""
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "ÌFIKÚN YỌRÍ SÍ RERE: Olùtajà: %s, Àpèjúwe: %s, Irú: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "ÌFIKÚN KÙNÀ: Olùtajà: %s, Àpèjúwe: %s, Irú: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
-msgstr "ÌFIKÚN KÙNÀ: Olùtajà: %s, Àpèjúwe: %s, Irú: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgstr "ÌFIKÚN YỌRÍ SÍ RERE: Olùtajà: %s, Àpèjúwe: %s, Irú: %s, sysDescr: %s, sysObjectID: %s"
 
 #: mactrack_device_types.php
 #, php-format
@@ -2479,6 +2479,10 @@ msgid "Revoke"
 msgstr "Gba padà"
 
 #: mactrack_view_macs.php
+msgid "You are not permitted to change Mac Authorizations."
+msgstr "A kò gbà ọ́ láàyè láti yí Àwọn Àṣẹ Mac padà."
+
+#: mactrack_view_macs.php
 msgid "None of the selected MAC Addresses were valid, so no action was taken."
 msgstr "Kò sí èyíkéyìí nínú àwọn Àdírẹ́sì MAC tí a yàn tí ó tọ́, nítorí náà a kò gbé ìgbésẹ̀ kankan."
 
@@ -2500,8 +2504,8 @@ msgid "You must select at least one MAC Address."
 msgstr "O gbọ́dọ̀ yan ó kéré jù Àdírẹ́sì MAC kan."
 
 #: mactrack_view_macs.php
-msgid "You are not permitted to change Mac Authorizations."
-msgstr "A kò gbà ọ́ láàyè láti yí Àwọn Àṣẹ Mac padà."
+msgid "You are not permitted to delete rows."
+msgstr "A kò gbà ọ́ láàyè láti pa àwọn ìlà rẹ́."
 
 #: mactrack_view_macs.php
 #, php-format
@@ -2511,10 +2515,6 @@ msgstr "Ẹ̀rọ.:%s IP.:%s MAC.:%s PỌ́Ọ̀TÌ.:%s Iye.: [%s]"
 #: mactrack_view_macs.php
 msgid "You must select at least one Row."
 msgstr "O gbọ́dọ̀ yan ó kéré jù Ìlà kan."
-
-#: mactrack_view_macs.php
-msgid "You are not permitted to delete rows."
-msgstr "A kò gbà ọ́ láàyè láti pa àwọn ìlà rẹ́."
 
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
