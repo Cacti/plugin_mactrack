@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti 5.1\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-03 00:08-0500\n"
+"POT-Creation-Date: 2026-12-08 08:19-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Cacti Developers <developers@cacti.net>>\n"
 "Language-Team: Cacti Developers <developers@cacti.net>\n"
@@ -773,12 +773,12 @@ msgstr ""
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
 msgstr ""
 
 #: mactrack_device_types.php
 #, php-format
-msgid "INSERT FAILED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
+msgid "INSERT SUCCEEDED: Vendor: %s, Description: %s, Type: %s, sysDescr: %s, sysObjectID: %s"
 msgstr ""
 
 #: mactrack_device_types.php
@@ -2477,6 +2477,10 @@ msgid "Revoke"
 msgstr ""
 
 #: mactrack_view_macs.php
+msgid "You are not permitted to change Mac Authorizations."
+msgstr ""
+
+#: mactrack_view_macs.php
 msgid "None of the selected MAC Addresses were valid, so no action was taken."
 msgstr ""
 
@@ -2498,7 +2502,7 @@ msgid "You must select at least one MAC Address."
 msgstr ""
 
 #: mactrack_view_macs.php
-msgid "You are not permitted to change Mac Authorizations."
+msgid "You are not permitted to delete rows."
 msgstr ""
 
 #: mactrack_view_macs.php
@@ -2508,10 +2512,6 @@ msgstr ""
 
 #: mactrack_view_macs.php
 msgid "You must select at least one Row."
-msgstr ""
-
-#: mactrack_view_macs.php
-msgid "You are not permitted to delete rows."
 msgstr ""
 
 #: mactrack_view_macs.php

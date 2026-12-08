@@ -34,10 +34,18 @@ set_default_action();
 
 switch (get_request_var('action')) {
 	case 'save':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_save();
 
 		break;
 	case 'actions':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_actions();
 
 		break;
@@ -586,7 +594,7 @@ function mactrack_maca(): void {
 			form_selectable_cell(filter_value(mactrack_format_mac($mac['mac_address']), get_request_var('filter'), 'mactrack_macauth.php?action=edit&mac_id=' . $mac['mac_id']), $mac['mac_id']);
 			form_selectable_cell(filter_value($mac['description'], get_request_var('filter')), $mac['mac_id']);
 			form_selectable_cell($mac['added_date'], $mac['mac_id']);
-			form_selectable_cell(db_fetch_cell_prepared('SELECT full_name FROM user_auth WHERE id = ?', [$mac['added_by']]), $mac['mac_id']);
+			form_selectable_cell(html_escape(db_fetch_cell_prepared('SELECT full_name FROM user_auth WHERE id = ?', [$mac['added_by']])), $mac['mac_id']);
 			form_checkbox_cell($mac['mac_address'], $mac['mac_id']);
 			form_end_row();
 		}

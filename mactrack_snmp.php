@@ -37,10 +37,18 @@ set_default_action();
 
 switch (get_request_var('action')) {
 	case 'save':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_mactrack_snmp_save();
 
 		break;
 	case 'actions':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_mactrack_snmp_actions();
 
 		break;
@@ -276,7 +284,7 @@ function form_mactrack_snmp_actions(): void {
 			input_validate_input_number($matches[1]);
 			// ====================================================
 
-			$snmp_groups .= '<li>' . db_fetch_cell_prepared('SELECT name FROM mac_track_snmp WHERE id = ?', [$matches[1]]) . '</li>';
+			$snmp_groups .= '<li>' . html_escape(db_fetch_cell_prepared('SELECT name FROM mac_track_snmp WHERE id = ?', [$matches[1]])) . '</li>';
 			$mactrack_array[$i] = $matches[1];
 			$i++;
 		}

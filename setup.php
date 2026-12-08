@@ -2551,14 +2551,14 @@ function convert_readstrings(): void {
 			} // each readstring added as SNMP Option item
 
 			// now, let's find all devices, that used this snmp_readstrings
-			$sql = 'UPDATE mac_track_devices SET snmp_options=' . $snmp_id .
-					" WHERE snmp_readstrings='" . $device['snmp_readstrings'] .
-					"' AND snmp_version=" . $device['snmp_version'] .
-					' AND snmp_port=' . $device['snmp_port'] .
-					' AND snmp_timeout=' . $device['snmp_timeout'] .
-					' AND snmp_retries=' . $device['snmp_retries'];
-
-			$ok = db_execute($sql);
+			$ok = db_execute_prepared('UPDATE mac_track_devices
+				SET snmp_options = ?
+				WHERE snmp_readstrings = ?
+				AND snmp_version = ?
+				AND snmp_port = ?
+				AND snmp_timeout = ?
+				AND snmp_retries = ?',
+				[$snmp_id, $device['snmp_readstrings'], $device['snmp_version'], $device['snmp_port'], $device['snmp_timeout'], $device['snmp_retries']]);
 		}
 	}
 	db_execute("REPLACE INTO settings (name,value) VALUES ('mt_convert_readstrings', 'on')");

@@ -29,8 +29,11 @@
  * that spreads connections over them, can grant the same named lock twice,
  * and a failover forgets it. The registry is a table in the Cacti database:
  * once it is InnoDB with a unique task key, one insert wins across a cluster.
- * Where it is not, mactrack_task_lock() returns null and the caller keeps its
- * named lock. See the README, "Locks and high availability".
+ * It is used only where Cacti also records the host of each row, so that
+ * poller maintenance on one host never prunes a task another host still holds
+ * (Cacti/cacti#9360). Everywhere else mactrack_task_lock() returns null and the
+ * caller keeps its named lock, which the server frees with its connection.
+ * See the README, "Locks and high availability".
  *
  * Unit test seams: $GLOBALS['mactrack_task_registry_core'] names the Cacti
  * function that makes the registry cluster-safe, $GLOBALS['mactrack_task_registry_hostname']
@@ -50,6 +53,16 @@ function mactrack_task_registry_core(): string {
 }
 
 /**
+ * The Cacti function that names this host in the registry rows it writes.
+ * Present where the registry is host-aware: Cacti 1.3.0 and develop.
+ *
+ * @return string
+ */
+function mactrack_task_registry_hostname(): string {
+	return $GLOBALS['mactrack_task_registry_hostname'] ?? 'cacti_process_registry_hostname';
+}
+
+/**
  * Whether the registry can admit exactly one holder across a cluster.
  *
  * @return bool
@@ -60,27 +73,19 @@ function mactrack_task_registry_ready(): bool {
 	// Every holder must decide alike, and a web request may not have the registry functions loaded yet.
 	function_exists('unregister_process') || include_once($config['base_path'] . '/lib/poller.php');
 
+	// Without the host of each row, poller maintenance prunes other hosts' live tasks (Cacti/cacti#9360).
+	if (!function_exists(mactrack_task_registry_hostname())) {
+		return false;
+	}
+
 	$core = mactrack_task_registry_core();
 
 	if (function_exists($core)) {
 		return (bool) $core();
 	}
 
-	// Cacti 1.3.0 once its upgrade, and 1.2.29 to 1.2.31 once an administrator, converted the table.
+	// Cacti 1.3.0 once its upgrade converted the table.
 	return mactrack_task_registry_converted();
-}
-
-/**
- * Whether Cacti's register_process() reports its own INSERT IGNORE: Cacti
- * 1.2.32 and later 1.2.x (with cacti_process_registry_ensure_table()) and
- * 1.3.0 (whose host-aware registry records the host with each row).
- *
- * @return bool
- */
-function mactrack_task_core_registers(): bool {
-	$host = $GLOBALS['mactrack_task_registry_hostname'] ?? 'cacti_process_registry_hostname';
-
-	return function_exists(mactrack_task_registry_core()) || function_exists($host);
 }
 
 /**
@@ -121,41 +126,88 @@ function mactrack_task_registry_converted(): bool {
  * @return bool True only when this insert won.
  */
 function mactrack_task_register(string $task, int $taskid, int $timeout): bool {
-	if (mactrack_task_core_registers()) {
-		return (bool) register_process('mactrack', $task, $taskid, (int) getmypid(), $timeout);
+	return (bool) register_process('mactrack', $task, $taskid, (int) getmypid(), $timeout);
+}
+
+/**
+ * Retires the registry row of a holder that ended without releasing it: a
+ * row this host registered whose process no longer runs, as after a SIGKILL
+ * or an out-of-memory kill. A row from another host, or one without a host
+ * name, is left to its timeout, because its pid can only be tested where it
+ * was issued.
+ *
+ * @param string $task   Task name.
+ * @param int    $taskid Task id.
+ *
+ * @return bool True when a row was retired.
+ */
+function mactrack_task_reclaim(string $task, int $taskid): bool {
+	$holder = db_fetch_row_prepared('SELECT id, pid, hostname
+		FROM processes
+		WHERE tasktype = ?
+		AND taskname = ?
+		AND taskid = ?',
+		['mactrack', $task, $taskid]);
+
+	if (!is_numeric($holder['id'] ?? null) || !is_numeric($holder['pid'] ?? null)) {
+		return false;
 	}
 
-	// On 1.2.29 to 1.2.31 register_process() neither ignores a duplicate nor reports the outcome.
-	db_execute_prepared('INSERT IGNORE INTO processes (tasktype, taskname, taskid, pid, timeout, started, last_update)
-		VALUES (?, ?, ?, ?, ?, NOW(), NOW())',
-		['mactrack', $task, $taskid, (int) getmypid(), $timeout]);
+	$hostname = (string) ($holder['hostname'] ?? '');
+	$local    = mactrack_task_registry_hostname();
 
-	return db_affected_rows() > 0;
+	if ($hostname === '' || $hostname !== (string) $local() || mactrack_task_pid_running((int) $holder['pid'])) {
+		return false;
+	}
+
+	cacti_log("MACTRACK: Retiring the $task task of process {$holder['pid']}, which ended without releasing it", false, 'MACTRACK');
+
+	// By row id and pid, so a successor that registered since is never removed.
+	return db_execute_prepared('DELETE FROM processes
+		WHERE id = ?
+		AND tasktype = ?
+		AND taskname = ?
+		AND taskid = ?
+		AND pid = ?',
+		[(int) $holder['id'], 'mactrack', $task, $taskid, (int) $holder['pid']]) && db_affected_rows() > 0;
+}
+
+/**
+ * Retires a task's registry row that outlived its timeout.
+ *
+ * @param string $task   Task name.
+ * @param int    $taskid Task id.
+ *
+ * @return bool True when a row was retired.
+ */
+function mactrack_task_sweep_expired(string $task, int $taskid): bool {
+	return db_execute_prepared('DELETE FROM processes
+		WHERE tasktype = ?
+		AND taskname = ?
+		AND taskid = ?
+		AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
+		['mactrack', $task, $taskid]) && db_affected_rows() > 0;
 }
 
 /**
  * Holds a MacTrack task in Cacti's process registry instead of a named lock.
  *
- * A holder is never signalled. An entry older than $timeout seconds is
- * retired, so $timeout must exceed the longest legitimate run, except that
- * with $pid_is_local an expired entry is kept while its process still runs.
- * $pid_is_local is only for command line tasks whose $taskid is this host's
- * poller id; a task a web request can take expires on age alone, because a
- * PHP-FPM worker's pid outlives the request.
+ * A holder is never signalled. A holder on this host whose process has ended
+ * is retired at once; any other entry older than $timeout seconds is retired,
+ * so $timeout must exceed the longest legitimate run.
  *
  * A task that is taken is released when this process ends, if the caller has
  * not released it, the way the server frees a named lock with its connection.
  *
- * @param string $task         Task name, at most 40 characters.
- * @param int    $taskid       Task id.
- * @param int    $wait         Seconds to wait for another holder; 0 tries once.
- * @param int    $timeout      Seconds after which the entry counts as abandoned.
- * @param bool   $pid_is_local Retire an expired entry only once its process has exited.
+ * @param string $task    Task name, at most 40 characters.
+ * @param int    $taskid  Task id.
+ * @param int    $wait    Seconds to wait for another holder; 0 tries once.
+ * @param int    $timeout Seconds after which the entry counts as abandoned.
  *
  * @return bool|null Whether the task was taken, or null when the caller must
  *                   use its named lock.
  */
-function mactrack_task_lock(string $task, int $taskid, int $wait, int $timeout, bool $pid_is_local = false): ?bool {
+function mactrack_task_lock(string $task, int $taskid, int $wait, int $timeout): ?bool {
 	if (!mactrack_task_registry_ready()) {
 		return null;
 	}
@@ -168,34 +220,9 @@ function mactrack_task_lock(string $task, int $taskid, int $wait, int $timeout, 
 			return mactrack_task_held_add($task, $taskid);
 		}
 
-		if ($pid_is_local) {
-			$holder = db_fetch_row_prepared('SELECT id, pid
-				FROM processes
-				WHERE tasktype = ?
-				AND taskname = ?
-				AND taskid = ?
-				AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
-				['mactrack', $task, $taskid]);
+		$swept = mactrack_task_reclaim($task, $taskid) || mactrack_task_sweep_expired($task, $taskid);
 
-			$swept = is_numeric($holder['id'] ?? null) && is_numeric($holder['pid'] ?? null)
-				&& !mactrack_task_pid_running((int) $holder['pid'])
-				&& db_execute_prepared('DELETE FROM processes
-					WHERE id = ?
-					AND tasktype = ?
-					AND taskname = ?
-					AND taskid = ?
-					AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
-					[(int) $holder['id'], 'mactrack', $task, $taskid]);
-		} else {
-			$swept = db_execute_prepared('DELETE FROM processes
-				WHERE tasktype = ?
-				AND taskname = ?
-				AND taskid = ?
-				AND UNIX_TIMESTAMP(started) + timeout < UNIX_TIMESTAMP()',
-				['mactrack', $task, $taskid]);
-		}
-
-		if ($swept && db_affected_rows() > 0 && mactrack_task_register($task, $taskid, $timeout)) {
+		if ($swept && mactrack_task_register($task, $taskid, $timeout)) {
 			return mactrack_task_held_add($task, $taskid);
 		}
 

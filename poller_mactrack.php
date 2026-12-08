@@ -1227,14 +1227,14 @@ function collect_mactrack_data($start, $site_id = 0): void {
 					$subject = "MACAUTH Notification: Mac Address '" . $record['mac_address'] . "' Found, For: '" . $record['name'] . "'";
 
 					// set the message with replacements
-					$message = str_replace('<IP>', $found['ip_address'], (string) $record['description']);
-					$message = str_replace('<MAC>', $found['mac_address'], $message);
-					$message = str_replace('<TICKET>', $record['ticket_number'], $message);
+					$message = str_replace('<IP>', html_escape((string) $found['ip_address']), (string) $record['description']);
+					$message = str_replace('<MAC>', html_escape((string) $found['mac_address']), $message);
+					$message = str_replace('<TICKET>', html_escape((string) $record['ticket_number']), $message);
 					$message = str_replace('<SITENAME>', html_escape((string) db_fetch_cell_prepared('SELECT site_name FROM mac_track_sites WHERE site_id = ?', [$found['site_id']])), $message);
-					$message = str_replace('<DEVICEIP>', $found['hostname'], $message);
+					$message = str_replace('<DEVICEIP>', html_escape((string) $found['hostname']), $message);
 					$message = str_replace('<DEVICENAME>', html_escape((string) $found['device_name']), $message);
-					$message = str_replace('<PORTNUMBER>', $found['port_number'], $message);
-					$message = str_replace('<PORTNAME>', $found['port_name'], $message);
+					$message = str_replace('<PORTNUMBER>', html_escape((string) $found['port_number']), $message);
+					$message = str_replace('<PORTNAME>', html_escape((string) $found['port_name']), $message);
 
 					// send out the email
 					if (mactrack_macwatch_should_mail($record, time())) {
@@ -1361,12 +1361,12 @@ function mactrack_process_mac_auth_report($mac_auth_frequency, $last_macauth_tim
 			$message .= '<tr>';
 			$message .= '<td>' . html_escape($port['site_name']) . '</td>';
 			$message .= '<td>' . html_escape($port['device_name']) . '</td>';
-			$message .= '<td>' . $port['hostname'] . '</td>';
-			$message .= '<td>' . $port['ip_address'] . '</td>';
-			$message .= '<td>' . $port['mac_address'] . '</td>';
-			$message .= '<td>' . $port['port_number'] . '</td>';
-			$message .= '<td>' . $port['port_name'] . '</td>';
-			$message .= '<td>' . $port['scan_date'] . '</td>';
+			$message .= '<td>' . html_escape($port['hostname']) . '</td>';
+			$message .= '<td>' . html_escape($port['ip_address']) . '</td>';
+			$message .= '<td>' . html_escape($port['mac_address']) . '</td>';
+			$message .= '<td>' . html_escape($port['port_number']) . '</td>';
+			$message .= '<td>' . html_escape($port['port_name']) . '</td>';
+			$message .= '<td>' . html_escape($port['scan_date']) . '</td>';
 			$message .= '</tr>';
 		}
 		$message .= '</table>';

@@ -42,10 +42,18 @@ set_default_action();
 
 switch (get_request_var('action')) {
 	case 'save':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_mactrack_save();
 
 		break;
 	case 'actions':
+		if (!mactrack_require_post()) {
+			break;
+		}
+
 		form_mactrack_actions();
 
 		break;

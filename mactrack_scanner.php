@@ -181,7 +181,7 @@ if (valid_snmp_device($device)) {
 				if (!empty($device_type['scanning_function'])) {
 					$scanning_function_name = (string) $device_type['scanning_function'];
 
-					if (function_exists($device_type['scanning_function'])) {
+					if (mactrack_scanning_function_allowed((string) $device_type['scanning_function'], 'scanning_function', true) && function_exists($device_type['scanning_function'])) {
 						mactrack_debug('Scanning function is ' . $scanning_function_name);
 						$device['device_type_id'] = $device_type['device_type_id'];
 						$device['scan_type']      = $device_type['device_type'];
@@ -206,7 +206,7 @@ if (valid_snmp_device($device)) {
 				if (!empty($device_type['ip_scanning_function'])) {
 					$ip_scanning_function_name = (string) $device_type['ip_scanning_function'];
 
-					if (function_exists($device_type['ip_scanning_function'])) {
+					if (mactrack_scanning_function_allowed((string) $device_type['ip_scanning_function'], 'ip_scanning_function', true) && function_exists($device_type['ip_scanning_function'])) {
 						mactrack_debug('IP Scanning function is ' . $ip_scanning_function_name);
 						$device['device_type_id'] = $device_type['device_type_id'];
 						$device['scan_type']      = $device_type['device_type'];
@@ -227,7 +227,7 @@ if (valid_snmp_device($device)) {
 				if (!empty($device_type['dot1x_scanning_function'])) {
 					$dot1x_scanning_function_name = (string) $device_type['dot1x_scanning_function'];
 
-					if (function_exists($device_type['dot1x_scanning_function'])) {
+					if (mactrack_scanning_function_allowed((string) $device_type['dot1x_scanning_function'], 'dot1x_scanning_function', true) && function_exists($device_type['dot1x_scanning_function'])) {
 						mactrack_debug('802.1x Scanning function is ' . $dot1x_scanning_function_name);
 						$device['device_type_id'] = $device_type['device_type_id'];
 						$device['scan_type']      = $device_type['device_type'];
