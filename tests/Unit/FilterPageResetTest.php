@@ -12,31 +12,31 @@
  * kept and the view shows an empty page.
  */
 
-/**
- * Evaluate the $filters array declared in a view's request validation.
- *
- * @param string $file Path relative to the plugin root.
- *
- * @return array
- */
-function mactrack_test_view_filters(string $file): array {
-	$source = (string) file_get_contents(dirname(__DIR__, 2) . '/' . $file);
-	$start  = strpos($source, '_validate_request_vars(): void {');
-	$start  = strpos($source, '$filters = [', $start);
-	$end    = strpos($source, "\n\t];", $start);
+require_once dirname(__DIR__) . '/Support/load_function.php';
 
-	return eval('return ' . substr($source, $start + 11, $end - $start - 8) . ';');
-}
+beforeAll(function () {
+	mactrack_test_load(dirname(__DIR__, 2) . '/lib/mactrack_functions.php');
+});
+
+beforeEach(function () {
+	$GLOBALS['__test_request_vars']      = array();
+	$GLOBALS['__test_validated_filters'] = array();
+	$_SESSION                            = array();
+});
 
 dataset('search_views', [
-	'mactrack_view_macs.php',
-	'mactrack_view_arp.php',
-	'mactrack_view_ips.php',
-	'mactrack_view_dot1x.php',
+	'MAC Addresses' => ['mactrack_view_macs.php', 'mactrack_view_macs_validate_request_vars'],
+	'IP Addresses'  => ['mactrack_view_arp.php', 'mactrack_view_arp_validate_request_vars'],
+	'IP Ranges'     => ['mactrack_view_ips.php', 'mactrack_view_ips_validate_request_vars'],
+	'802.1x'        => ['mactrack_view_dot1x.php', 'mactrack_view_dot1x_validate_request_vars'],
 ]);
 
-it('resets the page when any search filter changes', function (string $file) {
-	$filters = mactrack_test_view_filters($file);
+it('resets the page when any search filter changes', function (string $file, string $function) {
+	mactrack_test_load_function($file, $function);
+
+	$function();
+
+	$filters = $GLOBALS['__test_validated_filters'];
 
 	expect($filters)->toHaveKey('page');
 
