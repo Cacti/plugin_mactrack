@@ -784,13 +784,16 @@ if (!function_exists('validate_store_request_vars')) {
 	/**
 	 * Test stub standing in for Cacti core's validate_store_request_vars(). Filters each set request variable,
 	 * applies defaults, and stores values in the session. Keeps core 1.2's loose comparison with '0', which
-	 * replaces zero-only strings such as "00" with '0'.
+	 * replaces zero-only strings such as "00" with '0'. Records the filter definitions in
+	 * $GLOBALS['__test_validated_filters'] so tests can inspect them.
 	 *
 	 * @param array  $filters     Filter definitions.
 	 * @param string $sess_prefix Session prefix.
 	 * @return void
 	 */
 	function validate_store_request_vars($filters, $sess_prefix = '') {
+		$GLOBALS['__test_validated_filters'] = $filters;
+
 		foreach ($filters as $variable => $options) {
 			if (!isset($GLOBALS['__test_request_vars'][$variable])) {
 				$value = $options['default'] ?? '';

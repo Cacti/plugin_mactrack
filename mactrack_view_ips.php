@@ -58,18 +58,22 @@ function mactrack_view_ips_validate_request_vars(): void {
 			],
 		'site_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '-1'
 			],
 		'device_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '-1'
 			],
 		'mac_filter_type_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '1'
 			],
 		'ip_filter_type_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '1'
 			],
 		'filter' => [
@@ -80,11 +84,13 @@ function mactrack_view_ips_validate_request_vars(): void {
 			],
 		'ip_filter' => [
 			'filter'  => FILTER_CALLBACK,
+			'pageset' => true,
 			'default' => '',
 			'options' => ['options' => 'sanitize_search_string']
 			],
 		'mac_filter' => [
 			'filter'  => FILTER_CALLBACK,
+			'pageset' => true,
 			'default' => '',
 			'options' => ['options' => 'sanitize_search_string']
 			],

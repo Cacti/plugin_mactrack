@@ -51,7 +51,7 @@ if (isset_request_var('export')) {
  *
  * @return void
  */
-function mactrack_view_ips_validate_request_vars(): void {
+function mactrack_view_arp_validate_request_vars(): void {
 	// ================= input validation and session storage =================
 	$filters = [
 		'rows' => [
@@ -65,18 +65,22 @@ function mactrack_view_ips_validate_request_vars(): void {
 			],
 		'site_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '-1'
 			],
 		'device_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '-1'
 			],
 		'mac_filter_type_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '1'
 			],
 		'ip_filter_type_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '1'
 			],
 		'filter' => [
@@ -87,11 +91,13 @@ function mactrack_view_ips_validate_request_vars(): void {
 			],
 		'ip_filter' => [
 			'filter'  => FILTER_CALLBACK,
+			'pageset' => true,
 			'default' => '',
 			'options' => ['options' => 'sanitize_search_string']
 			],
 		'mac_filter' => [
 			'filter'  => FILTER_CALLBACK,
+			'pageset' => true,
 			'default' => '',
 			'options' => ['options' => 'sanitize_search_string']
 			],
@@ -108,6 +114,7 @@ function mactrack_view_ips_validate_request_vars(): void {
 		'scan_date' => [
 			'filter'  => FILTER_CALLBACK,
 			'default' => '2',
+			'pageset' => true,
 			'options' => ['options' => 'sanitize_search_string']
 			]
 	];
@@ -125,7 +132,7 @@ function mactrack_view_ips_validate_request_vars(): void {
  * @return void
  */
 function mactrack_view_export_ips(): void {
-	mactrack_view_ips_validate_request_vars();
+	mactrack_view_arp_validate_request_vars();
 
 	$sql_where = '';
 
@@ -350,7 +357,7 @@ function mactrack_view_ips(): void {
 	global $title, $report, $mactrack_search_types, $rows_selector, $config;
 	global $item_rows;
 
-	mactrack_view_ips_validate_request_vars();
+	mactrack_view_arp_validate_request_vars();
 
 	mactrack_tabs();
 	mactrack_partition_rebuild_notice();
