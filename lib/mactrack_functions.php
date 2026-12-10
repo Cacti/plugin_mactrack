@@ -4351,7 +4351,7 @@ function mactrack_format_interface_row($stat): string {
 
 	form_selectable_cell(mactrack_interface_actions($stat['device_id'], $stat['ifIndex']), $stat['device_id']);
 	form_selectable_ecell($stat['device_name'], $stat['device_id']);
-	form_selectable_cell(strtoupper($stat['device_type']), $stat['device_id']);
+	form_selectable_ecell(strtoupper($stat['device_type']), $stat['device_id']);
 	form_selectable_cell($stat['ifName'], $stat['device_id']);
 	form_selectable_cell($stat['ifDescr'], $stat['device_id']);
 
@@ -4710,7 +4710,7 @@ function mactrack_format_dot1x_row($port_result): string {
 
 	$row .= "<td class='nowrap'>" . mactrack_interface_actions($port_result['device_id'], $port_result['port_number']) . '</td>';
 	$row .= '<td><b>' . html_escape($port_result['device_name']) . '</b></td>';
-	$row .= '<td>' . $port_result['hostname'] . '</td>';
+	$row .= '<td>' . html_escape($port_result['hostname']) . '</td>';
 	$row .= '<td><b>' . $port_result['username'] . '</b></td>';
 	$row .= '<td>' . mactrack_dot1x_status_pill($port_result) . '</td>';
 	$row .= '<td>' . $port_result['ip_address'] . '</td>';
@@ -4833,6 +4833,8 @@ function mactrack_require_post(): bool {
  * The scanner calls only a function that a vendor library registered for
  * the column. Storing is also allowed for values that name no function,
  * such as the "Not Applicable" placeholders in any language, '0' and ''.
+ * Names are compared without regard to letter case, as PHP resolves
+ * function names.
  *
  * @param string $function The function name.
  * @param string $column   scanning_function, ip_scanning_function or dot1x_scanning_function.
@@ -4851,11 +4853,47 @@ function mactrack_scanning_function_allowed(string $function, string $column, bo
 		return false;
 	}
 
-	if (in_array($function, (array) ($GLOBALS[$registries[$column]] ?? []), true)) {
-		return true;
+	foreach ((array) ($GLOBALS[$registries[$column]] ?? []) as $registered) {
+		if (is_string($registered) && strcasecmp($function, $registered) === 0) {
+			return true;
+		}
 	}
 
 	return !$callable && !function_exists($function);
+}
+
+/**
+ * Says why the scanner did not call a device type's scanning function.
+ *
+ * The scanner calls a function only when it is defined and registered by
+ * a vendor library, so a defined function was refused by the allowlist.
+ *
+ * @param string $function The function name stored on the device type.
+ *
+ * @return string The reason, for the scanner's warning.
+ */
+function mactrack_scanning_function_refusal(string $function): string {
+	return function_exists($function) ? 'Is Not a Registered Scanning Function' : 'Does Not Exist';
+}
+
+/**
+ * Records on a device that the scanner did not call one of its device
+ * type's scanning functions, and logs the reason.
+ *
+ * @param string $site     The site name, for the log.
+ * @param array  $device   The device being scanned; its last run message and status are set.
+ * @param string $function The function name stored on the device type.
+ * @param string $label    The kind of function, such as 'IP Address Scanning Function'.
+ *
+ * @return void
+ */
+function mactrack_scanning_function_refused(string $site, array &$device, string $function, string $label): void {
+	$message = $label . " '" . $function . "' " . mactrack_scanning_function_refusal($function) . '.';
+
+	mactrack_debug('WARNING: SITE: ' . $site . ', IP: ' . $device['hostname'] . ', TYPE: ' . (isset($device['snmp_sysDescr']) ? substr($device['snmp_sysDescr'], 0, 40) : 'N/A') . ', ERROR: ' . $message);
+
+	$device['last_runmessage'] = 'WARNING: ' . $message;
+	$device['snmp_status']     = HOST_ERROR;
 }
 
 /**
@@ -5755,7 +5793,7 @@ function mactrack_site_filter($page = 'mactrack_sites.php'): void {
 
 						if (get_request_var('device_type_id') == $device_type['device_type_id']) {
 							print ' selected';
-						} print '>' . $device_type['description'] . ' (' . $device_type['sysDescr_match'] . ')</option>';
+						} print '>' . html_escape($device_type['description'] . ' (' . $device_type['sysDescr_match'] . ')') . '</option>';
 					}
 				}
 				?>

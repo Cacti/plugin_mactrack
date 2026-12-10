@@ -187,9 +187,7 @@ if (valid_snmp_device($device)) {
 						$device['scan_type']      = $device_type['device_type'];
 						$device                   = call_user_func_array($device_type['scanning_function'], [$site, &$device, $device_type['lowPort'], $device_type['highPort']]);
 					} else {
-						mactrack_debug('WARNING: SITE: ' . $site . ', IP: ' . $device['hostname'] . ', TYPE: ' . (isset($device['snmp_sysDescr']) ? substr($device['snmp_sysDescr'],0,40) : 'N/A') . ', ERROR: Scanning Function \'' . $device_type['scanning_function'] . '\' Does Not Exist.');
-						$device['last_runmessage'] = 'WARNING: Scanning Function \'' . $device_type['scanning_function'] . '\' Does Not Exist.';
-						$device['snmp_status']     = HOST_ERROR;
+						mactrack_scanning_function_refused($site, $device, (string) $device_type['scanning_function'], 'Scanning Function');
 					}
 				}
 			} else {
@@ -212,9 +210,7 @@ if (valid_snmp_device($device)) {
 						$device['scan_type']      = $device_type['device_type'];
 						call_user_func_array($device_type['ip_scanning_function'], [$site, &$device]);
 					} else {
-						mactrack_debug('WARNING: SITE: ' . $site . ', IP: ' . $device['hostname'] . ', TYPE: ' . (isset($device['snmp_sysDescr']) ? substr($device['snmp_sysDescr'],0,40) : 'N/A') . ', ERROR: IP Address Scanning Function \'' . $device_type['ip_scanning_function'] . '\' Does Not Exist.');
-						$device['last_runmessage'] = 'WARNING: Scanning Function \'' . $device_type['ip_scanning_function'] . '\' Does Not Exist.';
-						$device['snmp_status']     = HOST_ERROR;
+						mactrack_scanning_function_refused($site, $device, (string) $device_type['ip_scanning_function'], 'IP Address Scanning Function');
 					}
 				}
 			} else {
@@ -233,9 +229,7 @@ if (valid_snmp_device($device)) {
 						$device['scan_type']      = $device_type['device_type'];
 						call_user_func_array($device_type['dot1x_scanning_function'], [$site, &$device]);
 					} else {
-						mactrack_debug('WARNING: SITE: ' . $site . ', IP: ' . $device['hostname'] . ', TYPE: ' . (isset($device['snmp_sysDescr']) ? substr($device['snmp_sysDescr'],0,40) : 'N/A') . ', ERROR: 802.1x Address Scanning Function \'' . $device_type['dot1x_scanning_function'] . '\' Does Not Exist.');
-						$device['last_runmessage'] = 'WARNING: 802.1x Address Scanning Function \'' . $device_type['dot1x_scanning_function'] . '\' Does Not Exist.';
-						$device['snmp_status']     = HOST_ERROR;
+						mactrack_scanning_function_refused($site, $device, (string) $device_type['dot1x_scanning_function'], '802.1x Address Scanning Function');
 					}
 				}
 			}

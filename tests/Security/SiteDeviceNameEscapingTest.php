@@ -174,3 +174,131 @@ test('names in confirmation lists, device type lists, scan output and alert emai
 	['poller_mactrack.php', 'str_replace(\'<PORTNAME>\', html_escape((string) $found[\'port_name\'])'],
 	['poller_mactrack.php', 'str_replace(\'<DEVICEIP>\', html_escape((string) $found[\'hostname\'])'],
 ]);
+
+if (!function_exists('html_escape_request_var')) {
+	/**
+	 * Test stub standing in for Cacti core's html_escape_request_var(). Returns the HTML-escaped value of a request variable.
+	 *
+	 * @param  string $name Request variable name.
+	 * @return string
+	 */
+	function html_escape_request_var($name) {
+		return html_escape(get_request_var($name));
+	}
+}
+
+test('the sites filter escapes the device type description and sysDescr match', function () {
+	global $item_rows;
+
+	$item_rows = [10 => '10'];
+
+	$GLOBALS['__test_next_returns']    = [];
+	$GLOBALS['__test_matched_returns'] = [];
+
+	set_request_var('detail', 'true');
+	set_request_var('device_type_id', '-1');
+
+	mactrack_test_queue_return_for('db_fetch_assoc', 'FROM mac_track_sites', [['site_id' => 1, 'site_name' => 'HQ']]);
+	mactrack_test_queue_return_for('db_fetch_assoc', 'FROM mac_track_device_types', [
+		['device_type_id' => 7, 'description' => '<b>Core & Edge</b>', 'sysDescr_match' => '<i>IOS</i>'],
+	]);
+
+	try {
+		ob_start();
+		mactrack_site_filter('mactrack_sites.php');
+		$html = (string) ob_get_clean();
+	} finally {
+		unset($GLOBALS['__test_request_vars']['detail'], $GLOBALS['__test_request_vars']['device_type_id']);
+		$GLOBALS['__test_matched_returns'] = [];
+		$item_rows                         = null;
+	}
+
+	expect($html)->toContain('>&lt;b&gt;Core &amp; Edge&lt;/b&gt; (&lt;i&gt;IOS&lt;/i&gt;)</option>');
+	expect($html)->not->toContain('<b>Core');
+	expect($html)->not->toContain('<i>IOS');
+});
+
+test('the interface row escapes the device type', function () {
+	$GLOBALS['__test_next_returns'] = [];
+
+	mactrack_test_queue_return('db_fetch_row_prepared', ['host_id' => 0, 'disabled' => '']);
+
+	$html = mactrack_format_interface_row([
+		'device_id'             => 10,
+		'ifIndex'               => 2,
+		'device_name'           => 'switch-a',
+		'device_type'           => '<b>Core & Edge</b>',
+		'ifName'                => 'Gi1/0/1',
+		'ifDescr'               => 'GigabitEthernet1/0/1',
+		'ifAlias'               => 'uplink',
+		'inBound'               => 5,
+		'outBound'              => 7,
+		'int_ifHCInOctets'      => 0,
+		'int_ifHCOutOctets'     => 0,
+		'int_ifInErrors'        => 0,
+		'int_ifInDiscards'      => 0,
+		'int_ifInUnknownProtos' => 0,
+		'int_ifOutErrors'       => 0,
+		'int_ifOutDiscards'     => 0,
+		'ifInErrors'            => 0,
+		'ifInDiscards'          => 0,
+		'ifInUnknownProtos'     => 0,
+		'ifOutErrors'           => 0,
+		'ifOutDiscards'         => 0,
+		'ifOperStatus'          => 1,
+		'ifLastChange'          => 0,
+		'sysUptime'             => 100,
+		'last_rundate'          => '2026-01-01 00:00:00',
+		'int_errors_present'    => 0,
+		'int_discards_present'  => 0,
+		'has_graphs'            => 1,
+	]);
+
+	expect($html)->toContain('<td>&lt;B&gt;CORE &amp; EDGE&lt;/B&gt;</td>');
+	expect($html)->not->toContain('<B>');
+});
+
+test('the dot1x row escapes the switch hostname', function () {
+	$GLOBALS['__test_next_returns'] = [];
+
+	mactrack_test_queue_return('db_fetch_row_prepared', ['host_id' => 0, 'disabled' => '']);
+	set_request_var('scan_date', '1');
+
+	try {
+		$html = mactrack_format_dot1x_row([
+			'scan_date'     => '2026-01-01 00:00:00',
+			'max_scan_date' => '2026-01-01 00:00:00',
+			'device_id'     => 10,
+			'port_number'   => '1',
+			'device_name'   => 'switch-a',
+			'hostname'      => '<b>sw1</b>.example.net',
+			'username'      => 'jdoe',
+			'status'        => 7,
+			'ip_address'    => '10.0.0.5',
+			'mac_address'   => '001122334455',
+			'ifName'        => 'Gi1/0/1',
+			'domain'        => 2,
+		]);
+	} finally {
+		unset($GLOBALS['__test_request_vars']['scan_date']);
+	}
+
+	expect($html)->toContain('<td>&lt;b&gt;sw1&lt;/b&gt;.example.net</td>');
+	expect($html)->not->toContain('<b>sw1</b>');
+});
+
+test('device type fields and switch hostnames are not printed raw in table cells', function () {
+	foreach (mactrack_test_plugin_php_files() as $file) {
+		$source = file_get_contents(dirname(__DIR__, 2) . '/' . $file);
+
+		expect($source)->not->toMatch('/form_selectable_cell\((?:strtoupper\()?\$\w+\[\'(?:hostname|sysDescr_match|vendor|description|device_type)\'\]/', "$file prints a device type field or hostname unescaped");
+	}
+});
+
+test('device type options and the device type edit header are escaped', function ($file, $needle) {
+	expect(plugin_test_read_source($file))->toContain($needle);
+})->with([
+	['mactrack_device_types.php', 'print \'<option value="\' . html_escape($type[\'vendor\']) . \'"\';'],
+	['mactrack_device_types.php', '__(\'Mactrack Device Types [edit: %s]\', html_escape($device_type[\'description\']), \'mactrack\')'],
+	['mactrack_devices.php', 'print \'>\' . html_escape($display_text) . \'</option>\';'],
+]);

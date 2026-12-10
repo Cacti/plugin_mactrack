@@ -1100,7 +1100,7 @@ function mactrack_device_type_edit(): void {
 			WHERE device_type_id = ?',
 			[get_request_var('device_type_id')]);
 
-		$header_label = __('Mactrack Device Types [edit: %s]', $device_type['description'], 'mactrack');
+		$header_label = __('Mactrack Device Types [edit: %s]', html_escape($device_type['description']), 'mactrack');
 	} else {
 		$header_label = __('Mactrack Device Types [new]', 'mactrack');
 	}
@@ -1270,7 +1270,7 @@ function mactrack_device_type(): void {
 			}
 			form_selectable_cell($function, $device_type['device_type_id']);
 
-			form_selectable_cell($device_type['sysDescr_match'], $device_type['device_type_id']);
+			form_selectable_ecell($device_type['sysDescr_match'], $device_type['device_type_id']);
 			form_selectable_cell($device_type['sysObjectID_match'], $device_type['device_type_id']);
 			form_selectable_cell($device_type['disabled'] != '' ? __('Yes') : __('No'), $device_type['device_type_id']);
 			form_checkbox_cell($device_type['description'], $device_type['device_type_id']);
@@ -1363,7 +1363,7 @@ function mactrack_device_type_filter(): void {
 
 	if (cacti_sizeof($types)) {
 		foreach ($types as $type) {
-			print '<option value="' . $type['vendor'] . '"';
+			print '<option value="' . html_escape($type['vendor']) . '"';
 
 			if (get_request_var('vendor') == $type['vendor']) {
 				print ' selected';
