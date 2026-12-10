@@ -68,10 +68,12 @@ function mactrack_view_dot1x_validate_request_vars(): void {
 			],
 		'site_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '-1'
 			],
 		'device_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '-1'
 			],
 		'statuses' => [
@@ -82,14 +84,17 @@ function mactrack_view_dot1x_validate_request_vars(): void {
 			],
 		'mac_filter_type_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '1'
 			],
 		'port_name_filter_type_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '1'
 			],
 		'ip_filter_type_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
+			'pageset' => true,
 			'default' => '1'
 			],
 		'domain' => [
@@ -105,21 +110,25 @@ function mactrack_view_dot1x_validate_request_vars(): void {
 			],
 		'ip_filter' => [
 			'filter'  => FILTER_CALLBACK,
+			'pageset' => true,
 			'default' => '',
 			'options' => ['options' => 'sanitize_search_string']
 			],
 		'mac_filter' => [
 			'filter'  => FILTER_CALLBACK,
+			'pageset' => true,
 			'default' => '',
 			'options' => ['options' => 'sanitize_search_string']
 			],
 		'port_name_filter' => [
 			'filter'  => FILTER_CALLBACK,
+			'pageset' => true,
 			'default' => '',
 			'options' => ['options' => 'mactrack_sanitize_port_name_filter']
 			],
 		'scan_date' => [
 			'filter'  => FILTER_CALLBACK,
+			'pageset' => true,
 			'default' => '2',
 			'options' => ['options' => 'sanitize_search_string']
 			],
