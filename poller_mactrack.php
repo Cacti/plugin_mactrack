@@ -1096,6 +1096,11 @@ function collect_mactrack_data($start, $site_id = 0): void {
 			sleep(1);
 		}
 
+		// Name the ARP rows the IP Addresses view reads from the port names.
+		// The resolver does this too, but not when reverse DNS is off (names
+		// from ArpWatch) or when it ran out of time.
+		mactrack_ips_copy_hostnames($scan_date, (int) $site_id);
+
 		// transfer temp port results into permanent table, in batches: no
 		// INSERT ... SELECT, which locks the temp rows under mixed binlogs.
 		// A per-scan partition is filled through the stage table.

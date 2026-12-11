@@ -28,3 +28,12 @@ it('sleeps between checks while it waits for the resolver', function () {
 
 	expect(substr($loop, 0, strpos($loop, '// transfer temp port results into permanent table')))->toContain('sleep(1);');
 });
+
+it('names the ARP rows after the resolver and before the temp ports are moved', function () {
+	$src  = file_get_contents(dirname(__DIR__, 2) . '/poller_mactrack.php');
+	$wait = strpos($src, "WHERE device_id = 0');");
+	$copy = strpos($src, 'mactrack_ips_copy_hostnames($scan_date, (int) $site_id);');
+	$load = strpos($src, '$loaded = mactrack_partition_load_scan($partition_plan);');
+
+	expect($copy)->toBeInt()->toBeGreaterThan($wait)->toBeLessThan($load);
+});

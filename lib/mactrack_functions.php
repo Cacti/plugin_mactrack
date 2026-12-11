@@ -3185,6 +3185,95 @@ function db_check_for_ip($mac_address, $site_id = null) {
 }
 
 /**
+ * Copies the host names resolved for a scan's switch ports onto the ARP
+ * rows of the same scan, which the IP Addresses view shows. The resolver
+ * only names the port rows, so without this the ARP rows of the router
+ * that reported them never get a name. A row that already has one keeps it.
+ *
+ * @param string $scan_date The scan the rows belong to.
+ * @param int    $site_id   The scanned site, or 0 for all sites.
+ *
+ * @return void
+ */
+function mactrack_ips_copy_hostnames(string $scan_date, int $site_id = 0): void {
+	$sql_where  = '';
+	$sql_params = [$scan_date];
+
+	if ($site_id > 0) {
+		$sql_where    = 'AND mti.site_id = ?';
+		$sql_params[] = $site_id;
+	}
+
+	db_execute_prepared("UPDATE mac_track_ips AS mti
+		INNER JOIN mac_track_temp_ports AS mttp
+		ON mttp.site_id = mti.site_id
+		AND mttp.mac_address = mti.mac_address
+		AND mttp.ip_address = mti.ip_address
+		SET mti.dns_hostname = mttp.dns_hostname
+		WHERE mti.scan_date = ?
+		AND (mti.dns_hostname = '' OR mti.dns_hostname IS NULL)
+		AND mttp.dns_hostname != ''
+		$sql_where",
+		$sql_params);
+}
+
+/**
+ * Returns the addresses of a scan's ARP rows that still have no host name.
+ *
+ * @param string $scan_date The scan the rows belong to.
+ * @param int    $site_id   The scanned site, or 0 for all sites.
+ *
+ * @return array<string> The distinct IP addresses.
+ */
+function mactrack_ips_unresolved(string $scan_date, int $site_id = 0): array {
+	$sql_where  = '';
+	$sql_params = [$scan_date];
+
+	if ($site_id > 0) {
+		$sql_where    = 'AND site_id = ?';
+		$sql_params[] = $site_id;
+	}
+
+	$rows = db_fetch_assoc_prepared("SELECT DISTINCT ip_address
+		FROM mac_track_ips
+		WHERE scan_date = ?
+		AND ip_address != ''
+		AND (dns_hostname = '' OR dns_hostname IS NULL)
+		$sql_where",
+		$sql_params);
+
+	return cacti_sizeof($rows) ? array_column($rows, 'ip_address') : [];
+}
+
+/**
+ * Stores the host name of an address on the scan's ARP rows that have none.
+ *
+ * @param string $scan_date    The scan the rows belong to.
+ * @param string $ip_address   The resolved address.
+ * @param string $dns_hostname Its host name, or the address when it did not resolve.
+ * @param int    $site_id      The scanned site, or 0 for all sites.
+ *
+ * @return void
+ */
+function mactrack_ips_store_hostname(string $scan_date, string $ip_address, string $dns_hostname, int $site_id = 0): void {
+	$sql_where  = '';
+	$sql_params = [$dns_hostname, $scan_date, $ip_address];
+
+	if ($site_id > 0) {
+		$sql_where    = 'AND site_id = ?';
+		$sql_params[] = $site_id;
+	}
+
+	db_execute_prepared("UPDATE mac_track_ips
+		SET dns_hostname = ?
+		WHERE scan_date = ?
+		AND ip_address = ?
+		AND (dns_hostname = '' OR dns_hostname IS NULL)
+		$sql_where",
+		$sql_params);
+}
+
+/**
  * Runs a DELETE in batches until a batch comes back short, so a large
  * backlog (tens of millions of rows the first time retention works) never
  * becomes one transaction that holds locks, undo and replica lag for hours.
