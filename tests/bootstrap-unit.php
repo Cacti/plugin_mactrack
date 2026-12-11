@@ -699,10 +699,11 @@ if (!function_exists('is_realm_allowed')) {
 	/**
 	 * Test stub standing in for Cacti core's is_realm_allowed(). Grants every realm.
 	 *
-	 * @param int $realm Realm id.
+	 * @param int  $realm      Realm id.
+	 * @param bool $check_user Whether core would check the user's own realms; accepted so calls match core's signature.
 	 * @return bool Always true.
 	 */
-	function is_realm_allowed($realm) {
+	function is_realm_allowed($realm, $check_user = false) {
 		return true;
 	}
 }
@@ -818,10 +819,12 @@ if (!function_exists('get_filter_request_var')) {
 	/**
 	 * Test stub standing in for Cacti core's get_filter_request_var(). Performs no validation and ignores the request store.
 	 *
-	 * @param string $name Request variable name.
+	 * @param string $name    Request variable name.
+	 * @param int    $filter  Validation filter; accepted so calls match core's signature.
+	 * @param array  $options Filter options; accepted so calls match core's signature.
 	 * @return string Always an empty string.
 	 */
-	function get_filter_request_var($name) {
+	function get_filter_request_var($name, $filter = FILTER_VALIDATE_INT, $options = array()) {
 		return '';
 	}
 }

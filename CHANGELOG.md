@@ -9,6 +9,7 @@
 * issue#496: Escape the device type description and sysDescr match in the Device Type filter options, the device type in the interface list, the sysDescr match, vendor filter values and edit header of the device types page, and the switch hostname in the ARP, MAC address and 802.1x lists
 * issue#497: Match device type scanning functions to the registered names without regard to letter case, as PHP does, and report a defined function that is not registered as not registered instead of missing
 * issue#505: Show DNS host names on the IP Addresses view: copy the names resolved for the switch ports onto the router's ARP rows of the same scan, and have the resolver look up the ARP addresses no switch port carried, such as routed hosts and the router's own interfaces, within the poller's time limit; a device rescan keeps the names instead of clearing them
+* feature#504: Publish the MacTrack Dashboard cards as Intropage panels when Intropage is installed, and add a multi-select Cacti Site filter to the MacTrack Dashboard
 
 --- 5.2 ---
 

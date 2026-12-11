@@ -101,6 +101,69 @@ Add Mactrack Site - Console -> Mactrack -> Sites
 Add/import devices - Console -> Mactrack -> Devices -> Add device or Management -> Choose host -> Import into Mactrack Database
 Create new or enable prepared Device Types - Console -> Mactrack -> Device Types
 
+## Intropage integration
+
+When the Intropage plugin is installed, MacTrack publishes each MacTrack
+Dashboard card as an Intropage panel through Intropage's panel registration
+API.  The panels are registered when MacTrack is installed, re-synced on every
+poller run (a no-op unless the definitions or the plugin version changed, or a
+registration is missing), and withdrawn when MacTrack is uninstalled.  MacTrack
+keeps working unchanged when Intropage is absent or disabled.
+
+| Panel id | Title | Width | Site-aware |
+| --- | --- | --- | --- |
+| `mactrack_fleet_inventory` | Inventory | quarter | yes |
+| `mactrack_fleet_device_status` | Device status | quarter | yes |
+| `mactrack_fleet_address_totals` | Address and port totals | quarter | yes |
+| `mactrack_fleet_settings` | Collection settings | quarter | no |
+| `mactrack_fleet_scan_runtimes` | Scan runtimes | quarter | no |
+| `mactrack_fleet_table_sizes` | Table sizes | quarter | no |
+| `mactrack_fleet_macwatch` | MacWatch activity | quarter | no |
+| `mactrack_fleet_vendors` | Vendors | quarter | yes |
+
+Every panel is a system panel (`PANEL_SYSTEM`): it shows fleet-wide data,
+refreshes every 5 minutes, and Intropage's panel permissions decide who sees
+it.  Intropage does not check the MacTrack Viewer realm for these panels, so
+granting a MacTrack panel in Intropage shows its data (for example the
+slowest device names in Scan runtimes and the MacTrack table names and sizes
+in Table sizes) to users without access to the MacTrack Dashboard.  Grant the
+panels only to users who may see that data.  Device status raises a red alarm when an enabled device is down or in
+error, yellow when one is unknown and green when all are up; the other panels
+are informational (grey).
+
+Every panel registers one column wide (`quarter-panel`) at the normal height.
+Like Intropage's own panels, a panel shows as many rows as the user's
+Intropage "Number of lines" setting allows (5 by default), doubled or tripled
+when the user makes the panel taller.  Each table, key/value and bar row
+counts as one line.  When the card has more rows, the secondary table is
+shortened or left out first, and a final "+N more" line links to the MacTrack
+Dashboard.  The MacTrack Dashboard itself always shows every row.
+
+Intropage only loads the shared Card API stylesheet, so each panel's HTML
+starts with one `<link>` to `css/intropage.css` (with a `?v=<version>`
+cache-buster). That file holds only the `.mtdash*` card-body rules, so it
+cannot restyle the rest of the Intropage page.
+
+The MacTrack Dashboard has a multi-select Site filter for Cacti sites (not
+MacTrack sites).  A MacTrack device belongs to the Cacti site of the Cacti
+device it is linked to (`mac_track_devices.host_id`); devices that are not
+linked to a Cacti device, or whose Cacti device has no site, fall under
+No Site.  The filter lists All Sites first, then No Site and every Cacti
+site.  All Sites cannot be combined with other options: choosing it clears the
+sites, choosing a site clears it, and clearing every site selects All Sites
+again.  On Cacti versions that ship select2, the filter is Cacti's own
+"N Selected" multi-select; on older versions it uses jquery.multiselect.  The
+filter is remembered per user.  Collection settings, Scan
+runtimes, Table sizes and MacWatch activity are global and ignore it.
+
+Site-aware panels declare a `site` request variable (`type` `numeric_list`
+when the installed Intropage supports it, otherwise `string`; default `-1`).
+Upgrading Intropage changes the definitions, so the next poller run
+re-registers the panels with the new type.  Intropage may pass it to the update function as
+`$panel['vars']['site']`, either an array of integers or a comma list:
+`-1` or empty means All Sites, `0` means No Site, and a positive number is a
+Cacti site id; values can be combined, for example `3,7,0`.
+
 ## Command-line scripts
 
 | Script | Purpose |
