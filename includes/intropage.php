@@ -70,7 +70,7 @@ function mactrack_intropage_panels(): array {
 			'name'         => mactrack_intropage_fit($def['title'], 30),
 			'description'  => mactrack_intropage_fit($descriptions[$key] ?? '', 200),
 			'class'        => 'mactrack',
-			'level'        => defined('PANEL_SYSTEM') ? PANEL_SYSTEM : 0,
+			'level'        => defined('PANEL_USER') ? PANEL_USER : 1,
 			'width'        => 'quarter-panel',
 			'height'       => 'normal',
 			'refresh'      => 300,
@@ -174,9 +174,23 @@ function mactrack_intropage_sync(bool $force = false): void {
 		return;
 	}
 
-	$ok = true;
+	$ok       = true;
+	$existing = array_column($registered, null, 'panel_id');
 
 	foreach ($panels as $panel) {
+		$previous = $existing[$panel['panel_id']] ?? null;
+
+		if (is_array($previous)) {
+			// Keep a panel an administrator disabled in Intropage disabled.
+			if (isset($previous['enabled'])) {
+				$panel['enabled'] = (bool) $previous['enabled'];
+			}
+
+			if (isset($previous['level']) && (int) $previous['level'] !== (int) $panel['level']) {
+				mactrack_intropage_drop_shared_data($panel['panel_id']);
+			}
+		}
+
 		$result = intropage_register_panel($panel);
 
 		if ($result !== true) {
@@ -197,6 +211,61 @@ function mactrack_intropage_sync(bool $force = false): void {
 	if ($ok) {
 		set_config_option('mactrack_intropage_sync', $hash);
 	}
+}
+
+/**
+ * Deletes the shared (user 0) result of a panel that was registered at
+ * another level, and its dashboard placements. Intropage keeps that row when
+ * a panel is re-registered as PANEL_USER, so it would keep serving the old
+ * fleet-wide data without the realm check.
+ *
+ * @param string $panel_id The panel id.
+ *
+ * @return void
+ */
+function mactrack_intropage_drop_shared_data(string $panel_id): void {
+	$rows = db_fetch_assoc_prepared('SELECT id
+		FROM plugin_intropage_panel_data
+		WHERE panel_id = ?
+		AND user_id = 0',
+		[$panel_id]);
+
+	$ids = array_map('intval', array_column(is_array($rows) ? $rows : [], 'id'));
+
+	if (cacti_sizeof($ids)) {
+		db_execute_prepared('DELETE FROM plugin_intropage_panel_dashboard
+			WHERE panel_id IN (' . implode(', ', array_fill(0, cacti_sizeof($ids), '?')) . ')',
+			$ids);
+	}
+
+	db_execute_prepared('DELETE FROM plugin_intropage_panel_data
+		WHERE panel_id = ?
+		AND user_id = 0',
+		[$panel_id]);
+}
+
+/**
+ * Whether a user holds the Mactrack Viewer realm (the realm that protects
+ * mactrack_view_dashboard.php), directly or through a user group. Works
+ * without a session, so the poller can check any user.
+ *
+ * @param int $user_id The user to check.
+ *
+ * @return bool
+ */
+function mactrack_intropage_realm_allowed(int $user_id): bool {
+	$realm = (int) db_fetch_cell_prepared('SELECT id
+		FROM plugin_realms
+		WHERE plugin = ?
+		AND FIND_IN_SET(?, file) > 0',
+		['mactrack', 'mactrack_view_dashboard.php']);
+
+	if ($realm <= 0 || $user_id <= 0) {
+		return false;
+	}
+
+	// Plugin realms are stored in the auth tables offset by 100.
+	return (bool) is_realm_allowed($realm + 100, $user_id);
 }
 
 /**
@@ -251,8 +320,9 @@ function mactrack_intropage_lines(array $panel, int $user_id): int {
 
 /**
  * Intropage update callback shared by every MacTrack panel: renders the
- * matching dashboard card body (fleet-wide, as these are PANEL_SYSTEM panels)
- * and stores it with save_panel_result().
+ * matching dashboard card body for a user who holds the Mactrack Viewer
+ * realm (a short notice otherwise) and stores it with save_panel_result().
+ * MacTrack has no per-user device permissions, so the data is fleet-wide.
  *
  * @param array<string, mixed> $panel   The Intropage panel row merged with its definition.
  * @param int                  $user_id The Intropage user id (0 from the poller).
@@ -266,6 +336,15 @@ function mactrack_intropage_update(array $panel, int $user_id): void {
 
 	if (strpos((string) ($panel['panel_id'] ?? ''), $prefix) !== 0 || !isset($meta[$key])) {
 		$panel['data']  = '<p>' . __esc('This MacTrack panel is no longer available.', 'mactrack') . '</p>';
+		$panel['alarm'] = 'grey';
+
+		save_panel_result($panel, $user_id);
+
+		return;
+	}
+
+	if ($user_id > 0 && !mactrack_intropage_realm_allowed($user_id)) {
+		$panel['data']  = '<p>' . __esc('You do not have permission to view the MacTrack Dashboard.', 'mactrack') . '</p>';
 		$panel['alarm'] = 'grey';
 
 		save_panel_result($panel, $user_id);

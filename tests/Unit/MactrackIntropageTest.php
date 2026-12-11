@@ -57,6 +57,7 @@ beforeEach(function () {
 	$GLOBALS['__test_config_options']  = [];
 	$GLOBALS['__test_cacti_log']       = [];
 	$GLOBALS['__test_intropage']       = [];
+	$GLOBALS['__test_realm_calls']     = [];
 });
 
 describe('without Intropage', function () {
@@ -93,7 +94,7 @@ describe('panel definitions', function () {
 			expect(strlen($panel['width']))->toBeLessThanOrEqual(20);
 			expect($panel['update_func'])->toBe('mactrack_intropage_update');
 			expect($panel['include_file'])->toBe('plugins/mactrack/includes/intropage.php');
-			expect($panel['level'])->toBe(0);
+			expect($panel['level'])->toBe(1);
 			expect($panel['refresh'])->toBe(300);
 			expect($panel['trefresh'])->toBe(0);
 		}
@@ -198,6 +199,51 @@ describe('sync', function () {
 		expect($GLOBALS['__test_config_options']['mactrack_intropage_sync'])->toBe(mactrack_intropage_hash(mactrack_intropage_panels()));
 	});
 
+	it('drops the shared user 0 result and its placements when a panel changes level', function () {
+		$GLOBALS['__test_intropage']['existing'] = array_map(function ($row) {
+			return $row + ['level' => 0, 'enabled' => 1];
+		}, mactrack_intropage_test_existing());
+
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'FROM plugin_intropage_panel_data', [['id' => '41'], ['id' => '42']]);
+
+		mactrack_intropage_sync();
+
+		$deletes = array_values(array_filter($GLOBALS['__test_db_calls'], function ($call) {
+			return strpos($call['sql'], 'DELETE') === 0;
+		}));
+
+		expect($deletes)->toHaveCount(2 * cacti_sizeof(mactrack_intropage_panels()));
+		expect(preg_replace('/\s+/', ' ', $deletes[0]['sql']))->toBe('DELETE FROM plugin_intropage_panel_dashboard WHERE panel_id IN (?, ?)');
+		expect($deletes[0]['params'])->toBe([41, 42]);
+		expect(preg_replace('/\s+/', ' ', $deletes[1]['sql']))->toBe('DELETE FROM plugin_intropage_panel_data WHERE panel_id = ? AND user_id = 0');
+		expect($deletes[1]['params'])->toBe(['mactrack_fleet_inventory']);
+		expect($GLOBALS['__test_intropage']['registered'])->toHaveCount(cacti_sizeof(mactrack_intropage_panels()));
+	});
+
+	it('keeps the data of panels already at their level and drops only the shared row when none is placed', function () {
+		$GLOBALS['__test_intropage']['existing'] = [['panel_id' => 'mactrack_fleet_inventory', 'level' => 1, 'enabled' => 1], ['panel_id' => 'mactrack_fleet_vendors', 'level' => 0, 'enabled' => 1]];
+
+		mactrack_intropage_sync();
+
+		$deletes = array_values(array_filter($GLOBALS['__test_db_calls'], function ($call) {
+			return strpos($call['sql'], 'DELETE') === 0;
+		}));
+
+		expect($deletes)->toHaveCount(1);
+		expect($deletes[0]['params'])->toBe(['mactrack_fleet_vendors']);
+	});
+
+	it('keeps a panel an administrator disabled in Intropage disabled', function () {
+		$GLOBALS['__test_intropage']['existing'] = [['panel_id' => 'mactrack_fleet_macwatch', 'level' => 1, 'enabled' => '0']];
+
+		mactrack_intropage_sync();
+
+		$panels = array_column($GLOBALS['__test_intropage']['panels'], 'enabled', 'panel_id');
+
+		expect($panels['mactrack_fleet_macwatch'])->toBeFalse();
+		expect($panels['mactrack_fleet_inventory'])->toBeTrue();
+	});
+
 	it('logs a failed registration and keeps the fingerprint unset so the poller retries', function ($errors, $message) {
 		$GLOBALS['__test_intropage']['errors'] = ['mactrack_fleet_vendors' => $errors];
 
@@ -288,14 +334,36 @@ describe('update', function () {
 	]);
 
 	it('ignores the site variable on panels that are not site-aware', function () {
+		mactrack_test_queue_return_for('db_fetch_cell_prepared', 'FROM plugin_realms', '12');
+
 		mactrack_intropage_update(['id' => 3, 'panel_id' => 'mactrack_fleet_table_sizes', 'vars' => ['site' => '5']], 7);
 
 		$saved = $GLOBALS['__test_intropage']['saved'][0];
 
+		expect($GLOBALS['__test_realm_calls'])->toBe([[112, 7]]);
 		expect($saved['user_id'])->toBe(7);
 		expect($saved['panel']['alarm'])->toBe('grey');
 		expect($saved['panel']['data'])->toContain('No table statistics available.');
 	});
+
+	it('shows a grey permission notice to a user without the Mactrack Viewer realm', function ($realm, $allowed) {
+		mactrack_test_queue_return_for('db_fetch_cell_prepared', 'FROM plugin_realms', $realm);
+		mactrack_test_queue_return('is_realm_allowed', $allowed);
+
+		mactrack_intropage_update(['id' => 7, 'panel_id' => 'mactrack_fleet_scan_runtimes'], 9);
+
+		$saved = $GLOBALS['__test_intropage']['saved'][0];
+		$calls = array_column($GLOBALS['__test_db_calls'], 'sql');
+
+		expect($saved['user_id'])->toBe(9);
+		expect($saved['panel']['alarm'])->toBe('grey');
+		expect($saved['panel']['data'])->toBe('<p>You do not have permission to view the MacTrack Dashboard.</p>');
+		expect(implode(' ', $calls))->not->toContain('mac_track_devices');
+		expect($GLOBALS['__test_db_calls'][0]['params'])->toBe(['mactrack', 'mactrack_view_dashboard.php']);
+	})->with([
+		'realm denied'     => ['12', false],
+		'realm not found'  => ['', true],
+	]);
 
 	it('renders a notice for a panel id it does not know', function ($panel_id) {
 		mactrack_intropage_update(['id' => 4, 'panel_id' => $panel_id], 0);
