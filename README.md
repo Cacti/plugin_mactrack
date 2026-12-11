@@ -123,7 +123,11 @@ keeps working unchanged when Intropage is absent or disabled.
 
 Every panel is a system panel (`PANEL_SYSTEM`): it shows fleet-wide data,
 refreshes every 5 minutes, and Intropage's panel permissions decide who sees
-it.  Device status raises a red alarm when an enabled device is down or in
+it.  Intropage does not check the MacTrack Viewer realm for these panels, so
+granting a MacTrack panel in Intropage shows its data (for example the
+slowest device names in Scan runtimes and the MacTrack table names and sizes
+in Table sizes) to users without access to the MacTrack Dashboard.  Grant the
+panels only to users who may see that data.  Device status raises a red alarm when an enabled device is down or in
 error, yellow when one is unknown and green when all are up; the other panels
 are informational (grey).
 
