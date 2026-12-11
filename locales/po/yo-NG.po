@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Yoruba\n"
@@ -24,6 +24,46 @@ msgstr "MacTrack kò lè bẹ̀rẹ̀ ibùdó Àìyípadà rẹ̀ lẹ́yìn àw
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "MacTrack kò lè bẹ̀rẹ̀ ibùdó Àìyípadà rẹ̀. Ṣàyẹ̀wò àkọọ́lẹ̀ Cacti kí o tó tẹ̀síwájú."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -101,6 +141,284 @@ msgstr "Ìpínsíwẹ́wẹ́ tábìlì ibùdó ìsopọ̀, IP àti 802.1x kò t
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "Àtúnkọ àwọn ibùdó tí a kó jọ kò tíì parí"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "Àkójọpọ̀ Ohun Èlò"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "Ipò ẹ̀rọ"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "Àpapọ̀ àdírẹ́sì àti ibùdó ìsopọ̀"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "Àwọn Ètò Àkójọ"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "Àkókò ìṣiṣẹ́ ìṣàyẹ̀wò"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "Àwọn ìwọ̀n tábìlì"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "Ìṣiṣẹ́ MacWatch"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "Àwọn Olùpèsè"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "Ibùdó"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "Gbogbo Àwọn Ipò"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Ibùdó"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "Àwọn Ipò tí a Yàn"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "Àwọn Ipò tí a Yàn"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "Àwọn Ibùdó"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "Àwọn Ẹ̀rọ"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "Àwọn ẹ̀rọ tó ń ṣiṣẹ́"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "Àwọn ẹ̀rọ àìṣiṣẹ́"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "Àwọn irú ẹ̀rọ"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "Àwọn ìsopọ̀ tí a tọpa"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "Ń Ṣiṣẹ́"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "Kò Ṣiṣẹ́"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "Àìmọ̀"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "Àṣìṣe"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "Àìṣiṣẹ́"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "Àwọn MAC Tí Ó Ń Ṣiṣẹ́"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "Àwọn àdírẹ́sì IP"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "Àpapọ̀ àwọn pọ́ọ̀tì"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "Àwọn ibùdó ìsopọ̀ tí ó ń ṣiṣẹ́"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Àwọn pọ́ọ̀tì trunk"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "Àwọn olùtajà OUI àkànṣe"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "Ìgbàgbà ìṣàyẹ̀wò"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "ìṣẹ́jú"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "Àwọn ìlànà lẹ́ẹ̀kan-náà"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "Àkókò ìṣiṣẹ́ tó pọ̀ jùlọ fún olùṣàyẹ̀wò"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "Ìtọ́jú MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "ọjọ́"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "Ìtọ́jú IP"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "Ṣiṣẹ́"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "DNS Ìdàkejì"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "Àyẹ̀wò tuntun jùlọ"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "Ìpíndọ́gba ìgbà"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "Àkókò tó gùn jùlọ"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "A ṣàyẹ̀wò rẹ̀ ní wákàtí tó kọjá"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "Àkókò Tó Gbà"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "Àyẹ̀wò tó kẹ́yìn"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "Àwọn Ẹ̀rọ tó lọ́ra jùlọ"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "Kò sí àwọn àkókò ìṣiṣẹ́ àyẹ̀wò tí a kọ sílẹ̀ síbẹ̀."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "Àwọn Ìlà"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "Ìwọ̀n"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "Tábìlì"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "Kò sí àwọn ìṣirò tábìlì tí ó wà."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "Àwọn MAC Tí A Ń Ṣọ́"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "Ti ṣàwárí"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "Ìbámu tó kẹ́yìn"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "Àwọn àkọsílẹ̀ ibùdó dátà OUI"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "Olùpèsè"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "Kò sí dátà olùpèsè kankan tí ó wà."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "Ṣàfihàn sí i"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "Ṣàfihàn díẹ̀"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "Ṣí nínú àpótí ìfọ̀rọ̀wérọ̀"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "Sọdọ̀tun"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "Yọ kúrò láti ojú-ewé"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "Fà á láti tún káàdì tò"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -209,16 +527,6 @@ msgstr "Kò sí Àwọn Gíráàfù Ojú-ìsopọ̀ ní Cacti"
 msgid "Since Restart"
 msgstr "Láti ìgbà àtúnbẹ̀rẹ̀"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "Kò Ṣiṣẹ́"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "Ń Ṣiṣẹ́"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "Aláìlórúkọ-ìpè"
@@ -234,11 +542,6 @@ msgstr "Àwọn Ìkọ̀sílẹ̀"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "Láìsí Gíráfù"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "Àìmọ̀"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -332,12 +635,6 @@ msgstr "Ipò: Ń ṣiṣẹ́, Àwọn Ìlànà Ìṣiṣẹ́: %d, Ìlọsíwá
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "Ipò: Wà ní ìsinmi, Àkókò Ìṣiṣẹ́ Tó Kẹ́yìn: ìṣẹ́jú-àáyá %2.1f, Àwọn Ìlànà Ìṣiṣẹ́: ìlànà %d, Àwọn Ẹ̀rọ: %d, Àkókò Ìṣiṣẹ́ Tókàn: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "Àìṣiṣẹ́"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -354,17 +651,6 @@ msgstr "A Kò Rí I"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "Pátákó Àkóso"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "Àwọn Ibùdó"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "Àwọn Ẹ̀rọ"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -429,12 +715,6 @@ msgstr "Nu Kúrò"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "Kó Jáde"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "Ibùdó"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -872,11 +1152,6 @@ msgstr "Kó Àwọn Irú Ẹ̀rọ Wọlé láti Fáìlì CSV"
 msgid "Export Device Types to Share with Others"
 msgstr "Kó Àwọn Irú Ẹ̀rọ Jáde Láti Pín Pẹ̀lú Àwọn Ẹlòmíràn"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "Olùpèsè"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -887,10 +1162,6 @@ msgstr "Gbogbo"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Irú"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "Ṣiṣẹ́"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1151,10 +1422,6 @@ msgstr "Kò sí Àwọn Ẹ̀rọ Mactrack"
 #: setup.php
 msgid "None"
 msgstr "Kò Sí"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "Àṣìṣe"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1424,10 +1691,6 @@ msgstr "Àwọn Àbájáde Ibùdó Dátà Mactrack"
 msgid "Mactrack Process Status"
 msgstr "Ipò Ìlànà Mactrack"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "Sọdọ̀tun"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "Ipò Ìlànà Lọ́wọ́lọ́wọ́"
@@ -1487,10 +1750,6 @@ msgstr "àwọn ìlànà ìṣiṣẹ́"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "Àkókò Àyẹ̀wò Fún Ẹ̀rọ Kọ̀ọ̀kan Tó Pọ̀ Jù Lọ:"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "ìṣẹ́jú"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1591,10 +1850,6 @@ msgstr "Àtọ́ka"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "Àwọn ìlà (ìṣirò)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "Tábìlì"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1970,190 +2225,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - Pátákó Àkóso"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "Àkójọpọ̀ Ohun Èlò"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "Ipò ẹ̀rọ"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "Àpapọ̀ àdírẹ́sì àti ibùdó ìsopọ̀"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "Àwọn Ètò Àkójọ"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "Àkókò ìṣiṣẹ́ ìṣàyẹ̀wò"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "Àwọn ìwọ̀n tábìlì"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "Ìṣiṣẹ́ MacWatch"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "Àwọn Olùpèsè"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "Àwọn ẹ̀rọ tó ń ṣiṣẹ́"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "Àwọn ẹ̀rọ àìṣiṣẹ́"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "Àwọn irú ẹ̀rọ"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "Àwọn ìsopọ̀ tí a tọpa"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "Àwọn MAC Tí Ó Ń Ṣiṣẹ́"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "Àwọn àdírẹ́sì IP"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "Àpapọ̀ àwọn pọ́ọ̀tì"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "Àwọn ibùdó ìsopọ̀ tí ó ń ṣiṣẹ́"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Àwọn pọ́ọ̀tì trunk"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "Àwọn olùtajà OUI àkànṣe"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "Ìgbàgbà ìṣàyẹ̀wò"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "Àwọn ìlànà lẹ́ẹ̀kan-náà"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "Àkókò ìṣiṣẹ́ tó pọ̀ jùlọ fún olùṣàyẹ̀wò"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "Ìtọ́jú MAC"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "ọjọ́"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "Ìtọ́jú IP"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "DNS Ìdàkejì"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "Àyẹ̀wò tuntun jùlọ"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "Ìpíndọ́gba ìgbà"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "Àkókò tó gùn jùlọ"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "A ṣàyẹ̀wò rẹ̀ ní wákàtí tó kọjá"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "Àkókò Tó Gbà"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "Àyẹ̀wò tó kẹ́yìn"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "Àwọn Ẹ̀rọ tó lọ́ra jùlọ"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "Kò sí àwọn àkókò ìṣiṣẹ́ àyẹ̀wò tí a kọ sílẹ̀ síbẹ̀."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "Àwọn Ìlà"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "Ìwọ̀n"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "Kò sí àwọn ìṣirò tábìlì tí ó wà."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "Àwọn MAC Tí A Ń Ṣọ́"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "Ti ṣàwárí"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "Ìbámu tó kẹ́yìn"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "Àwọn àkọsílẹ̀ ibùdó dátà OUI"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "Kò sí dátà olùpèsè kankan tí ó wà."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "Ṣàfihàn sí i"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "Ṣàfihàn díẹ̀"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "Ṣí nínú àpótí ìfọ̀rọ̀wérọ̀"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "Yọ kúrò láti ojú-ewé"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "Fà á láti tún káàdì tò"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
