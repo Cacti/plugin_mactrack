@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Swahili\n"
@@ -24,6 +24,46 @@ msgstr "MacTrack haikuweza kuanzisha eneo lake Chaguomsingi baada ya majaribio y
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "MacTrack haikuweza kuanzisha eneo lake Chaguomsingi. Kagua kumbukumbu ya Cacti kabla ya kuendelea."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -101,6 +141,284 @@ msgstr "Ugawaji wa majedwali ya mlango, IP na 802.1x haujamalizika"
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "Ujenzi upya wa milango iliyojumuishwa haujakamilika"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "Orodha ya Mali"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "Hali ya kifaa"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "Jumla ya anwani na milango"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "Mipangilio ya ukusanyaji"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "Muda wa uendeshaji wa uchanganuzi"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "Ukubwa wa majedwali"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "Shughuli ya MacWatch"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "Wauzaji"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "Eneo"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "Hali Zote"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Eneo"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "Hali Zilizochaguliwa"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "Hali Zilizochaguliwa"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "Maeneo"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "Vifaa"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "Vifaa vilivyowashwa"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "Vifaa vilivyozimwa"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "Aina za vifaa"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "Violesura vinavyofuatiliwa"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "Juu"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "Chini"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "Haijulikani"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "Hitilafu"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "Imezimwa"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "MAC Zinazotumika"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "anwani za IP"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "Jumla ya bandari"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "Milango inayotumika"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Bandari za trunk"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "Wachuuzi wa OUI wa kipekee"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "Marudio ya uchanganuzi"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "dakika"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "Michakato sambamba"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "Muda wa juu wa uendeshaji wa kichanganuzi"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "Uhifadhi wa MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "siku"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "Uhifadhi wa IP"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "Imewashwa"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "DNS Kinyume"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "Uchanganuzi wa hivi karibuni zaidi"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "Muda wa wastani"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "Muda mrefu zaidi"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "Imechanganuliwa katika saa iliyopita"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "Muda"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "Uchanganuzi wa mwisho"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "Vifaa vya polepole zaidi"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "Hakuna muda wa uendeshaji wa uchunguzi uliorekodiwa bado."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "Safu Mlalo"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "Ukubwa"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "Jedwali"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "Hakuna takwimu za jedwali zinazopatikana."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "MAC Zinazofuatiliwa"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "Imegunduliwa"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "Ulinganifu wa mwisho"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "Maingizo ya hifadhidata ya OUI"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "Muuzaji"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "Hakuna data ya muuzaji inayopatikana."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "Onyesha zaidi"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "Onyesha machache"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "Fungua katika kidirisha"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "Onyesha Upya"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "Ondoa kwenye ukurasa"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "Buruta ili kupanga upya kadi"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -209,16 +527,6 @@ msgstr "Hakuna Grafu za Kiolesura katika Cacti"
 msgid "Since Restart"
 msgstr "Tangu Ilipoanzishwa Upya"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "Chini"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "Juu"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "Bila lakabu"
@@ -234,11 +542,6 @@ msgstr "Zilizotupwa"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "Bila Grafu"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "Haijulikani"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -332,12 +635,6 @@ msgstr "Hali: Inatekeleza, Michakato: %d, Maendeleo: %s, Muda wa Mwisho wa Kutek
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "Hali: Tulivu, Muda wa Mwisho wa Kutekeleza: sekunde %2.1f, Michakato: michakato %d, Vifaa: %d, Wakati Ujao wa Kutekeleza: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "Imezimwa"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -354,17 +651,6 @@ msgstr "Haijatambuliwa"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "Dashibodi"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "Maeneo"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "Vifaa"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -429,12 +715,6 @@ msgstr "Futa"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "Hamisha"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "Eneo"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -872,11 +1152,6 @@ msgstr "Leta Aina za Vifaa kutoka Faili ya CSV"
 msgid "Export Device Types to Share with Others"
 msgstr "Hamisha Aina za Vifaa ili Kushiriki na Wengine"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "Muuzaji"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -887,10 +1162,6 @@ msgstr "Zote"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Aina"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "Imewashwa"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1151,10 +1422,6 @@ msgstr "Hakuna Vifaa vya Mactrack"
 #: setup.php
 msgid "None"
 msgstr "Hakuna"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "Hitilafu"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1424,10 +1691,6 @@ msgstr "Matokeo ya Hifadhidata ya Mactrack"
 msgid "Mactrack Process Status"
 msgstr "Hali ya Mchakato wa Mactrack"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "Onyesha Upya"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "Hali ya Mchakato wa Sasa"
@@ -1487,10 +1750,6 @@ msgstr "michakato"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "Muda wa Juu wa Uchanganuzi kwa Kila Kifaa:"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "dakika"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1591,10 +1850,6 @@ msgstr "Kielelezo"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "Safu mlalo (makadirio)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "Jedwali"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1970,190 +2225,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - Dashibodi"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "Orodha ya Mali"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "Hali ya kifaa"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "Jumla ya anwani na milango"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "Mipangilio ya ukusanyaji"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "Muda wa uendeshaji wa uchanganuzi"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "Ukubwa wa majedwali"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "Shughuli ya MacWatch"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "Wauzaji"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "Vifaa vilivyowashwa"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "Vifaa vilivyozimwa"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "Aina za vifaa"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "Violesura vinavyofuatiliwa"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "MAC Zinazotumika"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "anwani za IP"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "Jumla ya bandari"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "Milango inayotumika"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Bandari za trunk"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "Wachuuzi wa OUI wa kipekee"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "Marudio ya uchanganuzi"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "Michakato sambamba"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "Muda wa juu wa uendeshaji wa kichanganuzi"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "Uhifadhi wa MAC"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "siku"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "Uhifadhi wa IP"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "DNS Kinyume"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "Uchanganuzi wa hivi karibuni zaidi"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "Muda wa wastani"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "Muda mrefu zaidi"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "Imechanganuliwa katika saa iliyopita"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "Muda"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "Uchanganuzi wa mwisho"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "Vifaa vya polepole zaidi"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "Hakuna muda wa uendeshaji wa uchunguzi uliorekodiwa bado."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "Safu Mlalo"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "Ukubwa"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "Hakuna takwimu za jedwali zinazopatikana."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "MAC Zinazofuatiliwa"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "Imegunduliwa"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "Ulinganifu wa mwisho"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "Maingizo ya hifadhidata ya OUI"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "Hakuna data ya muuzaji inayopatikana."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "Onyesha zaidi"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "Onyesha machache"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "Fungua katika kidirisha"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "Ondoa kwenye ukurasa"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "Buruta ili kupanga upya kadi"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
