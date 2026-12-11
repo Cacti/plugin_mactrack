@@ -354,6 +354,75 @@ describe('card bodies', function () {
 	});
 });
 
+/**
+ * Queue the scan runtimes data: four summary values and $slow slowest devices.
+ *
+ * @param int $slow Number of slow device rows.
+ *
+ * @return void
+ */
+function mactrack_dashboard_test_scan_runtimes(int $slow): void {
+	$rows = [];
+
+	for ($i = 0; $i < $slow; $i++) {
+		$rows[] = ['device_name' => 'dev' . $i, 'last_runduration' => 60 - $i, 'last_rundate' => '2026-12-11 10:00:00'];
+	}
+
+	mactrack_test_queue_return_for('db_fetch_row_prepared', 'AS last_scan', ['last_scan' => '2026-12-11 10:00:00', 'avg_dur' => 30, 'max_dur' => 60, 'last_hour' => 5]);
+	mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'last_runduration DESC', $rows);
+}
+
+describe('row budget', function () {
+	it('leaves the dashboard body unchanged without a limit or when it fits', function () {
+		mactrack_dashboard_test_scan_runtimes(8);
+
+		$full = mactrack_dashboard_card_body('scan_runtimes');
+
+		expect(mactrack_dashboard_card_body('scan_runtimes', [], null))->toBe($full);
+		expect(mactrack_dashboard_card_body('scan_runtimes', [], 13))->toBe($full);
+		expect($full)->not->toContain('mtdashMore');
+		expect(substr_count($full, '<tr>'))->toBe(13);
+	});
+
+	it('drops the secondary table first and reports the rows it left out', function () {
+		mactrack_dashboard_test_scan_runtimes(8);
+
+		$html = mactrack_dashboard_card_body('scan_runtimes', [], 5);
+
+		expect(substr_count($html, '<tr>'))->toBe(4);
+		expect($html)->not->toContain('Slowest devices');
+		expect($html)->toEndWith('<div class="mtdashMore"><a href="/cacti/plugins/mactrack/mactrack_view_dashboard.php">+8 more</a></div>');
+	});
+
+	it('trims the secondary table to the remaining rows', function () {
+		mactrack_dashboard_test_scan_runtimes(8);
+
+		$html = mactrack_dashboard_card_body('scan_runtimes', [], 10);
+
+		// 4 summary rows + header + 4 devices + the "+4 more" line.
+		expect(substr_count($html, '<tr>'))->toBe(9);
+		expect($html)->toContain('+4 more');
+	});
+
+	it('does not count a dropped empty-table placeholder as more rows', function () {
+		mactrack_dashboard_test_scan_runtimes(0);
+
+		$html = mactrack_dashboard_card_body('scan_runtimes', [], 5);
+
+		expect(substr_count($html, '<tr>'))->toBe(4);
+		expect($html)->not->toContain('mtdashMore');
+	});
+
+	it('keeps at least one row of the first section', function () {
+		$GLOBALS['__test_config_options'] = ['mt_collection_timing' => '5'];
+
+		$html = mactrack_dashboard_card_body('settings', [], 1);
+
+		expect(substr_count($html, '<tr>'))->toBe(1);
+		expect($html)->toContain('+5 more');
+	});
+});
+
 describe('card chrome', function () {
 	it('wraps an expandable card body in the shared card markup', function () {
 		$html = mactrack_dashboard_render_card('table_sizes', true, [3]);

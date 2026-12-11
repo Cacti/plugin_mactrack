@@ -384,64 +384,151 @@ function mactrack_dashboard_card_state(string $key, array $sites = []): string {
 }
 
 /**
- * Renders the inner HTML body for a single dashboard card.
+ * A key/value table section for a card body.
  *
- * @param string $key   The card key.
- * @param int[]  $sites Normalized Cacti site ids; [] means All Sites. Cards
- *                      that are not site-aware ignore it.
+ * @param string[] $rows The <tr> rows from mactrack_dashboard_kv_row().
+ *
+ * @return array{open: string, close: string, rows: string[], overhead: int, empty: bool}
+ */
+function mactrack_dashboard_kv_section(array $rows): array {
+	return ['open' => '<table class="mtdashTable mtdashKv"><tbody>', 'close' => '</tbody></table>', 'rows' => $rows, 'overhead' => 0, 'empty' => false];
+}
+
+/**
+ * A data table section for a card body: a header row plus data rows, or a
+ * single placeholder row when there is no data.
+ *
+ * @param string[] $headings The escaped column headings.
+ * @param string[] $rows     The <tr> data rows.
+ * @param string   $empty    The escaped placeholder shown without data.
+ *
+ * @return array{open: string, close: string, rows: string[], overhead: int, empty: bool}
+ */
+function mactrack_dashboard_table_section(array $headings, array $rows, string $empty): array {
+	$open     = '<table class="mtdashTable"><thead><tr><th>' . implode('</th><th>', $headings) . '</th></tr></thead><tbody>';
+	$is_empty = !cacti_sizeof($rows);
+
+	if ($is_empty) {
+		$rows = ['<tr><td colspan="' . cacti_sizeof($headings) . '" class="mtdashEmpty">' . $empty . '</td></tr>'];
+	}
+
+	return ['open' => $open, 'close' => '</tbody></table>', 'rows' => $rows, 'overhead' => 1, 'empty' => $is_empty];
+}
+
+/**
+ * Renders a card body's sections, optionally within a row budget.
+ *
+ * Without a limit every section is rendered in full, as on the MacTrack
+ * Dashboard. With one, every table, key/value and bar row counts as one line;
+ * later (secondary) sections are cut first, the first section keeps at least
+ * one data row, and a single "+N more" line linking to the dashboard reports
+ * what was left out.
+ *
+ * @param array<int, array{open: string, close: string, rows: string[], overhead: int, empty: bool}> $sections The sections in priority order.
+ * @param int|null                                                                                   $limit    The row budget, or null for no limit.
  *
  * @return string The card body HTML.
  */
-function mactrack_dashboard_card_body(string $key, array $sites = []): string {
-	ob_start();
+function mactrack_dashboard_render_sections(array $sections, ?int $limit = null): string {
+	global $config;
+
+	$total = 0;
+
+	foreach ($sections as $section) {
+		$total += $section['overhead'] + cacti_sizeof($section['rows']);
+	}
+
+	$fits   = $limit === null || $total <= $limit;
+	$avail  = $fits ? $total : max(0, $limit - 1);
+	$hidden = 0;
+	$html   = '';
+
+	foreach ($sections as $i => $section) {
+		$count = cacti_sizeof($section['rows']);
+		$shown = min($count, $avail - $section['overhead']);
+
+		if ($i === 0) {
+			$shown = max(1, $shown);
+		}
+
+		$hidden += $section['empty'] ? 0 : $count - max(0, $shown);
+
+		if ($shown < 1) {
+			continue;
+		}
+
+		$html .= $section['open'] . implode('', array_slice($section['rows'], 0, $shown)) . $section['close'];
+		$avail = max(0, $avail - $section['overhead'] - $shown);
+	}
+
+	if ($hidden > 0) {
+		$html .= '<div class="mtdashMore"><a href="' . html_escape($config['url_path'] . 'plugins/mactrack/mactrack_view_dashboard.php') . '">' . html_escape(__('+%s more', $hidden, 'mactrack')) . '</a></div>';
+	}
+
+	return $html;
+}
+
+/**
+ * Renders the inner HTML body for a single dashboard card.
+ *
+ * @param string   $key   The card key.
+ * @param int[]    $sites Normalized Cacti site ids; [] means All Sites. Cards
+ *                        that are not site-aware ignore it.
+ * @param int|null $limit The row budget (Intropage panels), or null for the
+ *                        full body shown on the MacTrack Dashboard.
+ *
+ * @return string The card body HTML.
+ */
+function mactrack_dashboard_card_body(string $key, array $sites = [], ?int $limit = null): string {
+	$sections = [];
 
 	switch ($key) {
 		case 'inventory':
-			$c = mactrack_dashboard_counts($sites);
-			print '<table class="mtdashTable mtdashKv"><tbody>';
-			print mactrack_dashboard_kv_row(__('Sites', 'mactrack'), mactrack_dashboard_count($c['sites'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Devices', 'mactrack'), mactrack_dashboard_count($c['devices'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Enabled devices', 'mactrack'), mactrack_dashboard_count($c['enabled'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Disabled devices', 'mactrack'), mactrack_dashboard_count($c['disabled'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Device types', 'mactrack'), mactrack_dashboard_count($c['device_types'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Interfaces tracked', 'mactrack'), mactrack_dashboard_count($c['interfaces'] ?? 0));
-			print '</tbody></table>';
+			$c          = mactrack_dashboard_counts($sites);
+			$sections[] = mactrack_dashboard_kv_section([
+				mactrack_dashboard_kv_row(__('Sites', 'mactrack'), mactrack_dashboard_count($c['sites'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Devices', 'mactrack'), mactrack_dashboard_count($c['devices'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Enabled devices', 'mactrack'), mactrack_dashboard_count($c['enabled'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Disabled devices', 'mactrack'), mactrack_dashboard_count($c['disabled'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Device types', 'mactrack'), mactrack_dashboard_count($c['device_types'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Interfaces tracked', 'mactrack'), mactrack_dashboard_count($c['interfaces'] ?? 0)),
+			]);
 
 			break;
 		case 'device_status':
-			$c   = mactrack_dashboard_counts($sites);
-			$max = max(1, (int) ($c['enabled'] ?? 0));
-			print '<div class="mtdashBars">';
-			print mactrack_dashboard_bar(__('Up', 'mactrack'), (int) ($c['up'] ?? 0), $max, 'up');
-			print mactrack_dashboard_bar(__('Down', 'mactrack'), (int) ($c['down'] ?? 0), $max, 'down');
-			print mactrack_dashboard_bar(__('Unknown', 'mactrack'), (int) ($c['unknown'] ?? 0), $max, 'warn');
-			print mactrack_dashboard_bar(__('Error', 'mactrack'), (int) ($c['error'] ?? 0), $max, 'warn');
-			print mactrack_dashboard_bar(__('Disabled', 'mactrack'), (int) ($c['disabled'] ?? 0), max(1, (int) ($c['devices'] ?? 1)), 'none');
-			print '</div>';
+			$c          = mactrack_dashboard_counts($sites);
+			$max        = max(1, (int) ($c['enabled'] ?? 0));
+			$sections[] = ['open' => '<div class="mtdashBars">', 'close' => '</div>', 'overhead' => 0, 'empty' => false, 'rows' => [
+				mactrack_dashboard_bar(__('Up', 'mactrack'), (int) ($c['up'] ?? 0), $max, 'up'),
+				mactrack_dashboard_bar(__('Down', 'mactrack'), (int) ($c['down'] ?? 0), $max, 'down'),
+				mactrack_dashboard_bar(__('Unknown', 'mactrack'), (int) ($c['unknown'] ?? 0), $max, 'warn'),
+				mactrack_dashboard_bar(__('Error', 'mactrack'), (int) ($c['error'] ?? 0), $max, 'warn'),
+				mactrack_dashboard_bar(__('Disabled', 'mactrack'), (int) ($c['disabled'] ?? 0), max(1, (int) ($c['devices'] ?? 1)), 'none'),
+			]];
 
 			break;
 		case 'address_totals':
-			$c = mactrack_dashboard_counts($sites);
-			print '<table class="mtdashTable mtdashKv"><tbody>';
-			print mactrack_dashboard_kv_row(__('Active MACs', 'mactrack'), mactrack_dashboard_count($c['macs_active'] ?? 0));
-			print mactrack_dashboard_kv_row(__('IP addresses', 'mactrack'), mactrack_dashboard_count($c['ips_total'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Total ports', 'mactrack'), mactrack_dashboard_count($c['ports_total'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Active ports', 'mactrack'), mactrack_dashboard_count($c['ports_active'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Trunk ports', 'mactrack'), mactrack_dashboard_count($c['ports_trunk'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Unique OUI vendors', 'mactrack'), mactrack_dashboard_count($c['oui'] ?? 0));
-			print '</tbody></table>';
+			$c          = mactrack_dashboard_counts($sites);
+			$sections[] = mactrack_dashboard_kv_section([
+				mactrack_dashboard_kv_row(__('Active MACs', 'mactrack'), mactrack_dashboard_count($c['macs_active'] ?? 0)),
+				mactrack_dashboard_kv_row(__('IP addresses', 'mactrack'), mactrack_dashboard_count($c['ips_total'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Total ports', 'mactrack'), mactrack_dashboard_count($c['ports_total'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Active ports', 'mactrack'), mactrack_dashboard_count($c['ports_active'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Trunk ports', 'mactrack'), mactrack_dashboard_count($c['ports_trunk'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Unique OUI vendors', 'mactrack'), mactrack_dashboard_count($c['oui'] ?? 0)),
+			]);
 
 			break;
 		case 'settings':
 			$frequency  = read_config_option('mt_collection_timing');
-			print '<table class="mtdashTable mtdashKv"><tbody>';
-			print mactrack_dashboard_kv_row(__('Scanning frequency', 'mactrack'), $frequency === 'disabled' || $frequency === '' ? __('Disabled', 'mactrack') : $frequency . ' ' . __('minutes', 'mactrack'));
-			print mactrack_dashboard_kv_row(__('Concurrent processes', 'mactrack'), (string) (read_config_option('mt_processes') ?: '—'));
-			print mactrack_dashboard_kv_row(__('Scanner max runtime', 'mactrack'), (read_config_option('mt_script_runtime') ?: '—') . ' ' . __('minutes', 'mactrack'));
-			print mactrack_dashboard_kv_row(__('MAC retention', 'mactrack'), (read_config_option('mt_data_retention') ?: '—') . ' ' . __('days', 'mactrack'));
-			print mactrack_dashboard_kv_row(__('IP retention', 'mactrack'), (read_config_option('mt_data_retention_ip') ?: '—') . ' ' . __('days', 'mactrack'));
-			print mactrack_dashboard_kv_row(__('Reverse DNS', 'mactrack'), read_config_option('mt_reverse_dns') != '' ? __('Enabled', 'mactrack') : __('Disabled', 'mactrack'));
-			print '</tbody></table>';
+			$sections[] = mactrack_dashboard_kv_section([
+				mactrack_dashboard_kv_row(__('Scanning frequency', 'mactrack'), $frequency === 'disabled' || $frequency === '' ? __('Disabled', 'mactrack') : $frequency . ' ' . __('minutes', 'mactrack')),
+				mactrack_dashboard_kv_row(__('Concurrent processes', 'mactrack'), (string) (read_config_option('mt_processes') ?: '—')),
+				mactrack_dashboard_kv_row(__('Scanner max runtime', 'mactrack'), (read_config_option('mt_script_runtime') ?: '—') . ' ' . __('minutes', 'mactrack')),
+				mactrack_dashboard_kv_row(__('MAC retention', 'mactrack'), (read_config_option('mt_data_retention') ?: '—') . ' ' . __('days', 'mactrack')),
+				mactrack_dashboard_kv_row(__('IP retention', 'mactrack'), (read_config_option('mt_data_retention_ip') ?: '—') . ' ' . __('days', 'mactrack')),
+				mactrack_dashboard_kv_row(__('Reverse DNS', 'mactrack'), read_config_option('mt_reverse_dns') != '' ? __('Enabled', 'mactrack') : __('Disabled', 'mactrack')),
+			]);
 
 			break;
 		case 'scan_runtimes':
@@ -454,12 +541,12 @@ function mactrack_dashboard_card_body(string $key, array $sites = []): string {
 				WHERE disabled = ""',
 				[]);
 
-			print '<table class="mtdashTable mtdashKv"><tbody>';
-			print mactrack_dashboard_kv_row(__('Most recent scan', 'mactrack'), mactrack_dashboard_time($run['last_scan'] ?? ''));
-			print mactrack_dashboard_kv_row(__('Average duration', 'mactrack'), mactrack_dashboard_seconds($run['avg_dur'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Longest duration', 'mactrack'), mactrack_dashboard_seconds($run['max_dur'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Scanned in last hour', 'mactrack'), mactrack_dashboard_count($run['last_hour'] ?? 0));
-			print '</tbody></table>';
+			$sections[] = mactrack_dashboard_kv_section([
+				mactrack_dashboard_kv_row(__('Most recent scan', 'mactrack'), mactrack_dashboard_time($run['last_scan'] ?? '')),
+				mactrack_dashboard_kv_row(__('Average duration', 'mactrack'), mactrack_dashboard_seconds($run['avg_dur'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Longest duration', 'mactrack'), mactrack_dashboard_seconds($run['max_dur'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Scanned in last hour', 'mactrack'), mactrack_dashboard_count($run['last_hour'] ?? 0)),
+			]);
 
 			$slow = db_fetch_assoc_prepared('SELECT device_name, last_runduration, last_rundate
 				FROM mac_track_devices
@@ -468,17 +555,17 @@ function mactrack_dashboard_card_body(string $key, array $sites = []): string {
 				LIMIT 8',
 				[]);
 
-			print '<table class="mtdashTable"><thead><tr><th>' . __esc('Slowest devices', 'mactrack') . '</th><th>' . __esc('Duration', 'mactrack') . '</th><th>' . __esc('Last scan', 'mactrack') . '</th></tr></thead><tbody>';
+			$rows = [];
 
-			if (cacti_sizeof($slow)) {
-				foreach ($slow as $d) {
-					print '<tr><th scope="row">' . html_escape($d['device_name']) . '</th><td>' . html_escape(mactrack_dashboard_seconds($d['last_runduration'])) . '</td><td>' . html_escape(mactrack_dashboard_time($d['last_rundate'])) . '</td></tr>';
-				}
-			} else {
-				print '<tr><td colspan="3" class="mtdashEmpty">' . __esc('No scan runtimes recorded yet.', 'mactrack') . '</td></tr>';
+			foreach (is_array($slow) ? $slow : [] as $d) {
+				$rows[] = '<tr><th scope="row">' . html_escape($d['device_name']) . '</th><td>' . html_escape(mactrack_dashboard_seconds($d['last_runduration'])) . '</td><td>' . html_escape(mactrack_dashboard_time($d['last_rundate'])) . '</td></tr>';
 			}
 
-			print '</tbody></table>';
+			$sections[] = mactrack_dashboard_table_section(
+				[__esc('Slowest devices', 'mactrack'), __esc('Duration', 'mactrack'), __esc('Last scan', 'mactrack')],
+				$rows,
+				__esc('No scan runtimes recorded yet.', 'mactrack')
+			);
 
 			break;
 		case 'table_sizes':
@@ -490,26 +577,26 @@ function mactrack_dashboard_card_body(string $key, array $sites = []): string {
 				LIMIT 12',
 				[]);
 
-			print '<table class="mtdashTable"><thead><tr><th>' . __esc('Table', 'mactrack') . '</th><th>' . __esc('Rows', 'mactrack') . '</th><th>' . __esc('Size', 'mactrack') . '</th></tr></thead><tbody>';
+			$tables = is_array($tables) ? $tables : [];
+			$rows   = [];
+			$max    = 1;
 
-			if (cacti_sizeof($tables)) {
-				$max = 1;
-
-				foreach ($tables as $t) {
-					$max = max($max, (int) $t['bytes']);
-				}
-
-				foreach ($tables as $t) {
-					$pct = round(((int) $t['bytes'] / $max) * 100);
-					print '<tr><th scope="row">' . html_escape($t['name']) . '</th>'
-						. '<td>' . html_escape(mactrack_dashboard_count($t['rows'])) . '</td>'
-						. '<td><div class="mtdashInlineBar"><span class="mtdashBarFill mtdash-none" style="width:' . $pct . '%"></span></div>' . html_escape(mactrack_dashboard_bytes($t['bytes'])) . '</td></tr>';
-				}
-			} else {
-				print '<tr><td colspan="3" class="mtdashEmpty">' . __esc('No table statistics available.', 'mactrack') . '</td></tr>';
+			foreach ($tables as $t) {
+				$max = max($max, (int) $t['bytes']);
 			}
 
-			print '</tbody></table>';
+			foreach ($tables as $t) {
+				$pct    = round(((int) $t['bytes'] / $max) * 100);
+				$rows[] = '<tr><th scope="row">' . html_escape($t['name']) . '</th>'
+					. '<td>' . html_escape(mactrack_dashboard_count($t['rows'])) . '</td>'
+					. '<td><div class="mtdashInlineBar"><span class="mtdashBarFill mtdash-none" style="width:' . $pct . '%"></span></div>' . html_escape(mactrack_dashboard_bytes($t['bytes'])) . '</td></tr>';
+			}
+
+			$sections[] = mactrack_dashboard_table_section(
+				[__esc('Table', 'mactrack'), __esc('Rows', 'mactrack'), __esc('Size', 'mactrack')],
+				$rows,
+				__esc('No table statistics available.', 'mactrack')
+			);
 
 			break;
 		case 'macwatch':
@@ -519,18 +606,18 @@ function mactrack_dashboard_card_body(string $key, array $sites = []): string {
 				FROM mac_track_macwatch',
 				[]);
 
-			print '<table class="mtdashTable mtdashKv"><tbody>';
-			print mactrack_dashboard_kv_row(__('Watched MACs', 'mactrack'), mactrack_dashboard_count($mw['entries'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Discovered', 'mactrack'), mactrack_dashboard_count($mw['discovered'] ?? 0));
-			print mactrack_dashboard_kv_row(__('Last match', 'mactrack'), mactrack_dashboard_time($mw['last_seen'] ?? ''));
-			print '</tbody></table>';
+			$sections[] = mactrack_dashboard_kv_section([
+				mactrack_dashboard_kv_row(__('Watched MACs', 'mactrack'), mactrack_dashboard_count($mw['entries'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Discovered', 'mactrack'), mactrack_dashboard_count($mw['discovered'] ?? 0)),
+				mactrack_dashboard_kv_row(__('Last match', 'mactrack'), mactrack_dashboard_time($mw['last_seen'] ?? '')),
+			]);
 
 			break;
 		case 'vendors':
-			$c = mactrack_dashboard_counts($sites);
-			print '<table class="mtdashTable mtdashKv"><tbody>';
-			print mactrack_dashboard_kv_row(__('OUI database entries', 'mactrack'), mactrack_dashboard_count($c['oui'] ?? 0));
-			print '</tbody></table>';
+			$c          = mactrack_dashboard_counts($sites);
+			$sections[] = mactrack_dashboard_kv_section([
+				mactrack_dashboard_kv_row(__('OUI database entries', 'mactrack'), mactrack_dashboard_count($c['oui'] ?? 0)),
+			]);
 
 			[$where, $params] = mactrack_dashboard_site_where($sites, 'd');
 
@@ -544,24 +631,23 @@ function mactrack_dashboard_card_body(string $key, array $sites = []): string {
 				LIMIT 8',
 				$params);
 
-			print '<table class="mtdashTable"><thead><tr><th>' . __esc('Vendor', 'mactrack') . '</th><th>' . __esc('Devices', 'mactrack') . '</th></tr></thead><tbody>';
+			$rows = [];
 
-			if (cacti_sizeof($top)) {
-				foreach ($top as $v) {
-					print '<tr><th scope="row">' . html_escape($v['vendor']) . '</th><td>' . html_escape(mactrack_dashboard_count($v['devices'])) . '</td></tr>';
-				}
-			} else {
-				print '<tr><td colspan="2" class="mtdashEmpty">' . __esc('No vendor data available.', 'mactrack') . '</td></tr>';
+			foreach (is_array($top) ? $top : [] as $v) {
+				$rows[] = '<tr><th scope="row">' . html_escape($v['vendor']) . '</th><td>' . html_escape(mactrack_dashboard_count($v['devices'])) . '</td></tr>';
 			}
 
-			print '</tbody></table>';
+			$sections[] = mactrack_dashboard_table_section(
+				[__esc('Vendor', 'mactrack'), __esc('Devices', 'mactrack')],
+				$rows,
+				__esc('No vendor data available.', 'mactrack')
+			);
 
 			break;
 	}
 
-	return (string) ob_get_clean();
+	return mactrack_dashboard_render_sections($sections, $limit);
 }
-
 /**
  * Renders a complete dashboard card (header + tools + body) for the given key.
  *

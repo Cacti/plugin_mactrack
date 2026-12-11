@@ -12,6 +12,22 @@
  */
 
 /**
+ * Test stub standing in for Intropage's get_panel_lines_count().
+ *
+ * @param string $height  The panel height.
+ * @param int    $user_id The user id.
+ *
+ * @return int The base lines from $GLOBALS['__test_intropage']['lines'] (default 5) scaled by height.
+ */
+function get_panel_lines_count(string $height, int $user_id): int {
+	$GLOBALS['__test_intropage']['lines_user'] = $user_id;
+
+	$lines = $GLOBALS['__test_intropage']['lines'] ?? 5;
+
+	return $height === 'double' ? $lines * 2 : ($height === 'triple' ? $lines * 3 : $lines);
+}
+
+/**
  * Test stub standing in for Intropage's intropage_registration_request_var_types().
  *
  * @return array The request-variable types, from $GLOBALS['__test_intropage']['types'].

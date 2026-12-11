@@ -61,7 +61,6 @@ function mactrack_intropage_panels(): array {
 		'vendors'        => __('OUI database entries and the vendors with the most MacTrack devices.', 'mactrack'),
 	];
 
-	$tall   = ['scan_runtimes', 'table_sizes', 'vendors'];
 	$panels = [];
 
 	foreach (mactrack_dashboard_card_meta() as $key => $def) {
@@ -73,7 +72,7 @@ function mactrack_intropage_panels(): array {
 			'class'        => 'mactrack',
 			'level'        => defined('PANEL_SYSTEM') ? PANEL_SYSTEM : 0,
 			'width'        => 'quarter-panel',
-			'height'       => in_array($key, $tall, true) ? 'double' : 'normal',
+			'height'       => 'normal',
 			'refresh'      => 300,
 			'trefresh'     => 0,
 			'update_func'  => 'mactrack_intropage_update',
@@ -220,6 +219,19 @@ function mactrack_intropage_alarm(string $state): string {
 }
 
 /**
+ * The number of rows a panel body may use: Intropage's per-user "Number of
+ * lines" setting scaled by the panel height, as Intropage's own panels do.
+ *
+ * @param array<string, mixed> $panel   The Intropage panel row.
+ * @param int                  $user_id The Intropage user id.
+ *
+ * @return int
+ */
+function mactrack_intropage_lines(array $panel, int $user_id): int {
+	return function_exists('get_panel_lines_count') ? get_panel_lines_count((string) ($panel['height'] ?? 'normal'), (int) $user_id) : 5;
+}
+
+/**
  * Intropage update callback shared by every MacTrack panel: renders the
  * matching dashboard card body (fleet-wide, as these are PANEL_SYSTEM panels)
  * and stores it with save_panel_result().
@@ -244,7 +256,7 @@ function mactrack_intropage_update(array $panel, int $user_id): void {
 	}
 
 	$sites = $meta[$key]['site'] ? mactrack_dashboard_normalize_sites($panel['vars']['site'] ?? '-1') : [];
-	$html  = mactrack_intropage_css_link() . mactrack_dashboard_card_body($key, $sites);
+	$html  = mactrack_intropage_css_link() . mactrack_dashboard_card_body($key, $sites, mactrack_intropage_lines($panel, $user_id));
 
 	if (strlen($html) > MACTRACK_INTROPAGE_MAX_BYTES) {
 		$html = mactrack_intropage_css_link() . '<p>' . __esc('This panel has too much data to show here. Open the MacTrack Dashboard to see it.', 'mactrack') . '</p>';

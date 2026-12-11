@@ -97,3 +97,14 @@
 .mtdashBarFill.mtdash-warn { background: #a85712; }
 .mtdashBarFill.mtdash-down { background: #a12820; }
 .mtdashBarFill.mtdash-none { background: color-mix(in srgb, currentColor 40%, transparent); }
+
+/* The "+N more" line a panel shows when its row budget cut rows (panels only). */
+.mtdashMore {
+	padding: 4px 8px 0;
+	font-size: 12px;
+	color: color-mix(in srgb, currentColor 60%, transparent);
+}
+
+.mtdashMore a {
+	color: inherit;
+}

@@ -68,6 +68,11 @@ describe('without Intropage', function () {
 		expect($GLOBALS['__test_config_options'])->toBe([]);
 		expect($GLOBALS['__test_db_calls'])->toBe([]);
 	});
+
+	it('budgets five rows when Intropage cannot report the line count', function () {
+		expect(function_exists('get_panel_lines_count'))->toBeFalse();
+		expect(mactrack_intropage_lines(['height' => 'double'], 3))->toBe(5);
+	});
 });
 
 describe('panel definitions', function () {
@@ -94,12 +99,11 @@ describe('panel definitions', function () {
 		}
 	});
 
-	it('uses the one-column panel width for every card and keeps the heights', function () {
+	it('uses the one-column panel width and the normal height for every card', function () {
 		$panels = array_column(mactrack_intropage_panels(), null, 'panel_id');
 
 		expect(array_unique(array_column($panels, 'width')))->toBe(['quarter-panel']);
-		expect($panels['mactrack_fleet_inventory']['height'])->toBe('normal');
-		expect($panels['mactrack_fleet_scan_runtimes']['height'])->toBe('double');
+		expect(array_unique(array_column($panels, 'height')))->toBe(['normal']);
 	});
 
 	it('declares the site variable only on site-aware panels', function () {
@@ -304,5 +308,42 @@ describe('update', function () {
 		expect(strlen($saved['panel']['data']))->toBeLessThan(MACTRACK_INTROPAGE_MAX_BYTES);
 		expect($saved['panel']['data'])->toContain('Open the MacTrack Dashboard');
 		expect(substr_count($saved['panel']['data'], '<link'))->toBe(1);
+	});
+});
+
+describe('row budget', function () {
+	it('scales the user line count by the panel height', function ($height, $lines) {
+		mactrack_intropage_test_declare_api();
+
+		$GLOBALS['__test_intropage']['lines'] = 4;
+
+		expect(mactrack_intropage_lines(['height' => $height], 7))->toBe($lines);
+		expect($GLOBALS['__test_intropage']['lines_user'])->toBe(7);
+	})->with([
+		'normal'  => ['normal', 4],
+		'double'  => ['double', 8],
+		'triple'  => ['triple', 12],
+		'missing' => [null, 4],
+	]);
+
+	it('fits a table panel at normal height and links the rest from the dashboard', function () {
+		mactrack_intropage_test_declare_api();
+
+		$tables = [];
+
+		for ($i = 1; $i <= 12; $i++) {
+			$tables[] = ['name' => 'mac_track_t' . $i, 'rows' => $i, 'bytes' => 1024 * $i];
+		}
+
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'information_schema.TABLES', $tables);
+
+		mactrack_intropage_update(['id' => 8, 'panel_id' => 'mactrack_fleet_table_sizes', 'height' => 'normal'], 0);
+
+		$data = $GLOBALS['__test_intropage']['saved'][0]['panel']['data'];
+
+		// Header + 3 data rows + the "+N more" line = 5 rows.
+		expect(substr_count($data, '<tr>'))->toBe(4);
+		expect($data)->toContain('<div class="mtdashMore"><a href="/cacti/plugins/mactrack/mactrack_view_dashboard.php">+9 more</a></div>');
+		expect(substr_count($data, 'mtdashMore'))->toBe(1);
 	});
 });

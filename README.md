@@ -127,6 +127,14 @@ it.  Device status raises a red alarm when an enabled device is down or in
 error, yellow when one is unknown and green when all are up; the other panels
 are informational (grey).
 
+Every panel registers one column wide (`quarter-panel`) at the normal height.
+Like Intropage's own panels, a panel shows as many rows as the user's
+Intropage "Number of lines" setting allows (5 by default), doubled or tripled
+when the user makes the panel taller.  Each table, key/value and bar row
+counts as one line.  When the card has more rows, the secondary table is
+shortened or left out first, and a final "+N more" line links to the MacTrack
+Dashboard.  The MacTrack Dashboard itself always shows every row.
+
 Intropage only loads the shared Card API stylesheet, so each panel's HTML
 starts with one `<link>` to `css/intropage.css` (with a `?v=<version>`
 cache-buster). That file holds only the `.mtdash*` card-body rules, so it
