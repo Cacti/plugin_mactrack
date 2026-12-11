@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-28 02:00+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Latvian <https://translate.cacti.net/projects/cacti/mactrack/lv/>\n"
@@ -24,6 +24,46 @@ msgstr "MacTrack nevarēja inicializēt noklusējuma atrašanās vietu pēc atk�
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "MacTrack nevarēja inicializēt noklusējuma atrašanās vietu. Pirms turpināšanas pārskatiet Cacti žurnālu."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -101,6 +141,284 @@ msgstr "Portu, IP un 802.1x tabulu nodalīšana nav pabeigta"
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "Apkopoto portu pārbūve nav pabeigta"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "Inventārs"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "Ierīču statuss"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "Adrešu un portu kopskaits"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "Datu apkopošanas iestatījumi"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "Skenēšanas izpildes laiki"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "Tabulu izmēri"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "MacWatch aktivitāte"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "Ražotāji"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "Atrašanās vieta"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "Visi statusi"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Atrašanās vieta"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "Atlasītie statusi"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "Atlasītie statusi"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "Atrašanās vietas"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "Ierīces"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "Iespējotās ierīces"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "Atspējotās ierīces"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "Ierīču tipi"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "Izsekotās saskarnes"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "Darbojas"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "Nedarbojas"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "Nezināms"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "Kļūda"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "Atspējots"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "Aktīvās MAC adreses"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "IP adreses"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "Kopā portu"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "Aktīvie porti"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Maģistrālie porti"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "Unikālie OUI ražotāji"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "Skenēšanas biežums"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "minūtes"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "Vienlaicīgie procesi"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "Skenera maks. darbības laiks"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "MAC glabāšana"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "dienas"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "IP glabāšana"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "Iespējots"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "Reversais DNS"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "Jaunākā skenēšana"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "Vidējais ilgums"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "Garākais ilgums"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "Skenēts pēdējā stundā"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "Ilgums"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "Pēdējā skenēšana"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "Lēnākās ierīces"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "Vēl nav reģistrēts neviens skenēšanas izpildes laiks."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "Rindas"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "Izmērs"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "Tabula"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "Tabulu statistika nav pieejama."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "Novērotās MAC adreses"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "Atklāts"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "Pēdējā atbilstība"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "OUI datubāzes ieraksti"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "Ražotājs"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "Ražotāju dati nav pieejami."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "Rādīt vairāk"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "Rādīt mazāk"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "Atvērt dialoglodziņā"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "Atsvaidzināt"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "Noņemt no lapas"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "Velciet, lai mainītu kartītes secību"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -209,16 +527,6 @@ msgstr "Cacti nav saskarņu grafiku"
 msgid "Since Restart"
 msgstr "Kopš pārstartēšanas"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "Nedarbojas"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "Darbojas"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "Bez aizstājvārda"
@@ -234,11 +542,6 @@ msgstr "Atmestās paketes"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "Bez grafika"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "Nezināms"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -332,12 +635,6 @@ msgstr "Statuss: Darbojas, Procesi: %d, Progress: %s, Pēdējais darbības laiks
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "Statuss: Dīkstāvē, Pēdējais darbības laiks: %2.1f sekundes, Procesi: %d procesi, Ierīces: %d, Nākamā palaišana: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "Atspējots"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -354,17 +651,6 @@ msgstr "Nav noteikts"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "Informācijas panelis"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "Atrašanās vietas"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "Ierīces"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -429,12 +715,6 @@ msgstr "Notīrīt"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "Eksportēt"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "Atrašanās vieta"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -872,11 +1152,6 @@ msgstr "Importēt ierīču tipus no CSV faila"
 msgid "Export Device Types to Share with Others"
 msgstr "Eksportēt ierīču tipus koplietošanai ar citiem"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "Ražotājs"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -887,10 +1162,6 @@ msgstr "Visi"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Tips"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "Iespējots"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1151,10 +1422,6 @@ msgstr "Nav MacTrack ierīču"
 #: setup.php
 msgid "None"
 msgstr "Nav"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "Kļūda"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1424,10 +1691,6 @@ msgstr "MacTrack datubāzes rezultāti"
 msgid "Mactrack Process Status"
 msgstr "MacTrack procesu statuss"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "Atsvaidzināt"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "Pašreizējais procesu statuss"
@@ -1487,10 +1750,6 @@ msgstr "procesi"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "Maksimālais skenēšanas laiks vienai ierīcei:"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "minūtes"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1591,10 +1850,6 @@ msgstr "Indekss"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "Rindas (aptuveni)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "Tabula"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1970,190 +2225,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - Informācijas panelis"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "Inventārs"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "Ierīču statuss"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "Adrešu un portu kopskaits"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "Datu apkopošanas iestatījumi"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "Skenēšanas izpildes laiki"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "Tabulu izmēri"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "MacWatch aktivitāte"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "Ražotāji"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "Iespējotās ierīces"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "Atspējotās ierīces"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "Ierīču tipi"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "Izsekotās saskarnes"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "Aktīvās MAC adreses"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "IP adreses"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "Kopā portu"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "Aktīvie porti"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Maģistrālie porti"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "Unikālie OUI ražotāji"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "Skenēšanas biežums"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "Vienlaicīgie procesi"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "Skenera maks. darbības laiks"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "MAC glabāšana"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "dienas"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "IP glabāšana"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "Reversais DNS"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "Jaunākā skenēšana"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "Vidējais ilgums"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "Garākais ilgums"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "Skenēts pēdējā stundā"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "Ilgums"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "Pēdējā skenēšana"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "Lēnākās ierīces"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "Vēl nav reģistrēts neviens skenēšanas izpildes laiks."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "Rindas"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "Izmērs"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "Tabulu statistika nav pieejama."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "Novērotās MAC adreses"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "Atklāts"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "Pēdējā atbilstība"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "OUI datubāzes ieraksti"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "Ražotāju dati nav pieejami."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "Rādīt vairāk"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "Rādīt mazāk"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "Atvērt dialoglodziņā"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "Noņemt no lapas"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "Velciet, lai mainītu kartītes secību"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
