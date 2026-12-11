@@ -99,6 +99,17 @@ describe('panel definitions', function () {
 		}
 	});
 
+	it('shortens multibyte translations to the byte limits without splitting a character', function () {
+		$russian = 'Состояние устройств MacTrack';
+		$fitted  = mactrack_intropage_fit($russian, 30);
+
+		expect(strlen($russian))->toBeGreaterThan(30);
+		expect(strlen($fitted))->toBeLessThanOrEqual(30);
+		expect(mb_check_encoding($fitted, 'UTF-8'))->toBeTrue();
+		expect($fitted)->toEndWith('…');
+		expect(mactrack_intropage_fit('Inventory', 30))->toBe('Inventory');
+	});
+
 	it('uses the one-column panel width and the normal height for every card', function () {
 		$panels = array_column(mactrack_intropage_panels(), null, 'panel_id');
 

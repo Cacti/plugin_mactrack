@@ -67,8 +67,8 @@ function mactrack_intropage_panels(): array {
 		$panels[] = [
 			'panel_id'     => mactrack_intropage_prefix() . $key,
 			'plugin'       => 'mactrack',
-			'name'         => $def['title'],
-			'description'  => $descriptions[$key] ?? '',
+			'name'         => mactrack_intropage_fit($def['title'], 30),
+			'description'  => mactrack_intropage_fit($descriptions[$key] ?? '', 200),
 			'class'        => 'mactrack',
 			'level'        => defined('PANEL_SYSTEM') ? PANEL_SYSTEM : 0,
 			'width'        => 'quarter-panel',
@@ -83,6 +83,24 @@ function mactrack_intropage_panels(): array {
 	}
 
 	return $panels;
+}
+
+/**
+ * Shortens a translated label to Intropage's byte limit without splitting a
+ * UTF-8 character, ending it with an ellipsis when it was cut. Intropage
+ * checks the limits with strlen(), so multibyte translations can exceed them.
+ *
+ * @param string $text  The translated label.
+ * @param int    $bytes The maximum length in bytes.
+ *
+ * @return string
+ */
+function mactrack_intropage_fit(string $text, int $bytes): string {
+	if (strlen($text) <= $bytes) {
+		return $text;
+	}
+
+	return rtrim(mb_strcut($text, 0, $bytes - 3, 'UTF-8')) . '…';
 }
 
 /**

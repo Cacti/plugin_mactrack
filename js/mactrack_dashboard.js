@@ -211,7 +211,27 @@ function mactrackDashboardInitSiteFilter() {
 			close: mactrackDashboardApplySite
 		});
 	} else {
-		$site.on('change', mactrackDashboardApplySite);
+		$site.data('previous', $site.val() || []);
+
+		$site.on('change', function() {
+			var previous = $site.data('previous') || [];
+			var current  = $site.val() || [];
+			var others   = current.filter(function(value) {
+				return value !== '-1';
+			});
+
+			/* a native multiple select has no per-option event, so infer it */
+			if ((current.indexOf('-1') > -1 && previous.indexOf('-1') === -1) || !others.length) {
+				mactrackDashboardSiteExclusive($site, '-1', true);
+				$site.find('option[value="-1"]').prop('selected', true);
+			} else {
+				mactrackDashboardSiteExclusive($site, others[0], true);
+			}
+
+			$site.data('previous', $site.val() || []);
+
+			mactrackDashboardApplySite();
+		});
 	}
 }
 
