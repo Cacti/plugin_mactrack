@@ -101,6 +101,45 @@ Add Mactrack Site - Console -> Mactrack -> Sites
 Add/import devices - Console -> Mactrack -> Devices -> Add device or Management -> Choose host -> Import into Mactrack Database
 Create new or enable prepared Device Types - Console -> Mactrack -> Device Types
 
+## Intropage integration
+
+When the Intropage plugin is installed, MacTrack publishes each MacTrack
+Dashboard card as an Intropage panel through Intropage's panel registration
+API.  The panels are registered when MacTrack is installed, re-synced on every
+poller run (a no-op unless the definitions or the plugin version changed, or a
+registration is missing), and withdrawn when MacTrack is uninstalled.  MacTrack
+keeps working unchanged when Intropage is absent or disabled.
+
+| Panel id | Title | Width | Site-aware |
+| --- | --- | --- | --- |
+| `mactrack_fleet_inventory` | Inventory | quarter | yes |
+| `mactrack_fleet_device_status` | Device status | quarter | yes |
+| `mactrack_fleet_address_totals` | Address and port totals | quarter | yes |
+| `mactrack_fleet_settings` | Collection settings | quarter | no |
+| `mactrack_fleet_scan_runtimes` | Scan runtimes | half | no |
+| `mactrack_fleet_table_sizes` | Table sizes | half | no |
+| `mactrack_fleet_macwatch` | MacWatch activity | quarter | no |
+| `mactrack_fleet_vendors` | Vendors | quarter | yes |
+
+Every panel is a system panel (`PANEL_SYSTEM`): it shows fleet-wide data,
+refreshes every 5 minutes, and Intropage's panel permissions decide who sees
+it.  Device status raises a red alarm when an enabled device is down or in
+error, yellow when one is unknown and green when all are up; the other panels
+are informational (grey).
+
+The MacTrack Dashboard has a multi-select Site filter for Cacti sites (not
+MacTrack sites).  A MacTrack device belongs to the Cacti site of the Cacti
+device it is linked to (`mac_track_devices.host_id`); devices that are not
+linked to a Cacti device, or whose Cacti device has no site, fall under
+No Site.  The filter is remembered per user.  Collection settings, Scan
+runtimes, Table sizes and MacWatch activity are global and ignore it.
+
+Site-aware panels declare a `site` request variable (`type` `string`,
+default `-1`).  Intropage may pass it to the update function as
+`$panel['vars']['site']`, either an array of integers or a comma list:
+`-1` or empty means All Sites, `0` means No Site, and a positive number is a
+Cacti site id; values can be combined, for example `3,7,0`.
+
 ## Command-line scripts
 
 | Script | Purpose |

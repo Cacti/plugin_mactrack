@@ -1,0 +1,237 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ |                                                                         |
+ | This program is free software; you can redistribute it and/or           |
+ | modify it under the terms of the GNU General Public License             |
+ | as published by the Free Software Foundation; either version 2          |
+ | of the License, or (at your option) any later version.                  |
+ |                                                                         |
+ | This program is distributed in the hope that it will be useful,         |
+ | but WITHOUT ANY WARRANTY; without even the implied warranty of          |
+ | MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the           |
+ | GNU General Public License for more details.                            |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDTool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+ | This code is designed, written, and maintained by the Cacti Group. See  |
+ | about.php and/or the AUTHORS file for specific developer information.   |
+ +-------------------------------------------------------------------------+
+ | http://www.cacti.net/                                                   |
+ +-------------------------------------------------------------------------+
+*/
+
+/*
+ * Publishes the MacTrack Dashboard cards as Intropage panels through
+ * Intropage's registration API. Every call into Intropage is guarded, so
+ * MacTrack keeps working when Intropage is absent or disabled.
+ */
+
+require_once(__DIR__ . '/../lib/mactrack_dashboard.php');
+
+if (!defined('MACTRACK_INTROPAGE_MAX_BYTES')) {
+	// plugin_intropage_panel_data.data is a MySQL TEXT column.
+	define('MACTRACK_INTROPAGE_MAX_BYTES', 60000);
+}
+
+/**
+ * The Intropage panel id prefix; the card key follows it.
+ *
+ * @return string
+ */
+function mactrack_intropage_prefix(): string {
+	return 'mactrack_fleet_';
+}
+
+/**
+ * Maps a dashboard card span (out of 8 columns) to an Intropage panel width.
+ *
+ * @param int $span The card's column span.
+ *
+ * @return string quarter-panel, half-panel or full-panel.
+ */
+function mactrack_intropage_width(int $span): string {
+	if ($span <= 2) {
+		return 'quarter-panel';
+	}
+
+	return $span >= 6 ? 'full-panel' : 'half-panel';
+}
+
+/**
+ * The Intropage panel definitions, one per MacTrack Dashboard card.
+ *
+ * @return array<int, array<string, mixed>> Registration arrays for intropage_register_panel().
+ */
+function mactrack_intropage_panels(): array {
+	$descriptions = [
+		'inventory'      => __('MacTrack sites, devices, device types and tracked interfaces.', 'mactrack'),
+		'device_status'  => __('MacTrack device SNMP status: up, down, unknown, error and disabled.', 'mactrack'),
+		'address_totals' => __('Active MAC and IP addresses and total, active and trunk ports across MacTrack devices.', 'mactrack'),
+		'settings'       => __('MacTrack scanning frequency, processes, runtime and retention settings.', 'mactrack'),
+		'scan_runtimes'  => __('Most recent MacTrack scan, scan durations and the slowest devices.', 'mactrack'),
+		'table_sizes'    => __('Row counts and sizes of the largest MacTrack tables.', 'mactrack'),
+		'macwatch'       => __('MacWatch watched, discovered and last matched MAC addresses.', 'mactrack'),
+		'vendors'        => __('OUI database entries and the vendors with the most MacTrack devices.', 'mactrack'),
+	];
+
+	$tall   = ['scan_runtimes', 'table_sizes', 'vendors'];
+	$panels = [];
+
+	foreach (mactrack_dashboard_card_meta() as $key => $def) {
+		$panels[] = [
+			'panel_id'     => mactrack_intropage_prefix() . $key,
+			'plugin'       => 'mactrack',
+			'name'         => $def['title'],
+			'description'  => $descriptions[$key] ?? '',
+			'class'        => 'mactrack',
+			'level'        => defined('PANEL_SYSTEM') ? PANEL_SYSTEM : 0,
+			'width'        => mactrack_intropage_width($def['span']),
+			'height'       => in_array($key, $tall, true) ? 'double' : 'normal',
+			'refresh'      => 300,
+			'trefresh'     => 0,
+			'update_func'  => 'mactrack_intropage_update',
+			'include_file' => 'plugins/mactrack/includes/intropage.php',
+			'enabled'      => true,
+			'request_vars' => $def['site'] ? [['name' => 'site', 'type' => 'string', 'required' => false, 'default' => '-1']] : [],
+		];
+	}
+
+	return $panels;
+}
+
+/**
+ * The fingerprint of the current definitions and plugin version, used to skip
+ * re-registering unchanged panels on every poller run.
+ *
+ * @param array<int, array<string, mixed>> $panels The panel definitions.
+ *
+ * @return string
+ */
+function mactrack_intropage_hash(array $panels): string {
+	$version = function_exists('plugin_mactrack_version') ? (string) (plugin_mactrack_version()['version'] ?? '') : '';
+
+	return sha1((string) json_encode($panels) . $version);
+}
+
+/**
+ * Registers (or re-registers) the MacTrack panels with Intropage when the
+ * definitions changed, a registration is missing, or $force is set, and
+ * withdraws panels MacTrack registered earlier that are no longer defined.
+ *
+ * @param bool $force Register even when the stored fingerprint matches.
+ *
+ * @return void
+ */
+function mactrack_intropage_sync(bool $force = false): void {
+	if (!function_exists('intropage_register_panel') || !function_exists('intropage_get_panel_registrations')) {
+		return;
+	}
+
+	$panels     = mactrack_intropage_panels();
+	$hash       = mactrack_intropage_hash($panels);
+	$registered = intropage_get_panel_registrations('mactrack');
+
+	if (!$force && read_config_option('mactrack_intropage_sync') === $hash && cacti_sizeof($registered) === cacti_sizeof($panels)) {
+		return;
+	}
+
+	$ok = true;
+
+	foreach ($panels as $panel) {
+		$result = intropage_register_panel($panel);
+
+		if ($result !== true) {
+			$ok = false;
+
+			cacti_log('WARNING: Unable to register Intropage panel ' . $panel['panel_id'] . ': ' . (is_array($result) ? implode(' ', $result) : 'unknown error'), false, 'MACTRACK');
+		}
+	}
+
+	$defined = array_column($panels, 'panel_id');
+
+	foreach ($registered as $row) {
+		if (!in_array($row['panel_id'], $defined, true) && function_exists('intropage_unregister_panel')) {
+			intropage_unregister_panel($row['panel_id']);
+		}
+	}
+
+	if ($ok) {
+		set_config_option('mactrack_intropage_sync', $hash);
+	}
+}
+
+/**
+ * Withdraws every MacTrack panel from Intropage and forgets the stored
+ * fingerprint so a reinstall registers again.
+ *
+ * @return void
+ */
+function mactrack_intropage_unregister(): void {
+	if (function_exists('intropage_unregister_plugin_panels')) {
+		intropage_unregister_plugin_panels('mactrack');
+	}
+
+	db_execute_prepared('DELETE FROM settings WHERE name = ?', ['mactrack_intropage_sync']);
+}
+
+/**
+ * Maps a card severity to an Intropage alarm color.
+ *
+ * @param string $state The card severity.
+ *
+ * @return string red, yellow, green or grey.
+ */
+function mactrack_intropage_alarm(string $state): string {
+	switch ($state) {
+		case 'crit':
+		case 'down':
+		case 'error':
+			return 'red';
+		case 'warn':
+			return 'yellow';
+		case 'ok':
+		case 'up':
+			return 'green';
+		default:
+			return 'grey';
+	}
+}
+
+/**
+ * Intropage update callback shared by every MacTrack panel: renders the
+ * matching dashboard card body (fleet-wide, as these are PANEL_SYSTEM panels)
+ * and stores it with save_panel_result().
+ *
+ * @param array<string, mixed> $panel   The Intropage panel row merged with its definition.
+ * @param int                  $user_id The Intropage user id (0 from the poller).
+ *
+ * @return void
+ */
+function mactrack_intropage_update(array $panel, int $user_id): void {
+	$prefix = mactrack_intropage_prefix();
+	$key    = substr((string) ($panel['panel_id'] ?? ''), strlen($prefix));
+	$meta   = mactrack_dashboard_card_meta();
+
+	if (strpos((string) ($panel['panel_id'] ?? ''), $prefix) !== 0 || !isset($meta[$key])) {
+		$panel['data']  = '<p>' . __esc('This MacTrack panel is no longer available.', 'mactrack') . '</p>';
+		$panel['alarm'] = 'grey';
+
+		save_panel_result($panel, $user_id);
+
+		return;
+	}
+
+	$sites = $meta[$key]['site'] ? mactrack_dashboard_normalize_sites($panel['vars']['site'] ?? '-1') : [];
+	$html  = mactrack_dashboard_card_body($key, $sites);
+
+	if (strlen($html) > MACTRACK_INTROPAGE_MAX_BYTES) {
+		$html = '<p>' . __esc('This panel has too much data to show here. Open the MacTrack Dashboard to see it.', 'mactrack') . '</p>';
+	}
+
+	$panel['data']  = $html;
+	$panel['alarm'] = mactrack_intropage_alarm(mactrack_dashboard_card_state($key, $sites));
+
+	save_panel_result($panel, $user_id);
+}

@@ -89,10 +89,61 @@ function mactrackDashboardSaveLayout(grid, state) {
 	grid.__mtLayoutSave = pending.then(post, post);
 }
 
+/*
+ * The Cacti Site filter value for the card endpoints: the selected site ids
+ * joined by ',' (0 is No Site), or '-1' for All Sites when nothing is selected.
+ */
+function mactrackDashboardSiteValue() {
+	var value = $('#site').val();
+
+	return Array.isArray(value) && value.length ? value.join(',') : '-1';
+}
+
+/* Reload the dashboard with the new Site selection once it changes. */
+function mactrackDashboardApplySite() {
+	var $site = $('#site');
+	var value = mactrackDashboardSiteValue();
+
+	if (value === $site.data('applied')) {
+		return;
+	}
+
+	$site.data('applied', value);
+
+	loadPageNoHeader(urlPath + 'plugins/mactrack/mactrack_view_dashboard.php?header=false&site=' + encodeURIComponent(value));
+}
+
+/* Enhance the multi-select Site filter with jquery.multiselect when Cacti provides it. */
+function mactrackDashboardInitSiteFilter() {
+	var $site = $('#site.mactrackSiteFilter');
+
+	if (!$site.length) {
+		return;
+	}
+
+	$site.data('applied', mactrackDashboardSiteValue());
+
+	if ($.fn.multiselect) {
+		$site.multiselect({
+			noneSelectedText: $site.data('none-text'),
+			selectedText: $site.data('selected-text'),
+			checkAllText: $site.data('check-all-text'),
+			uncheckAllText: $site.data('uncheck-all-text'),
+			selectedList: 2,
+			header: true,
+			close: mactrackDashboardApplySite
+		});
+	} else {
+		$site.on('change', mactrackDashboardApplySite);
+	}
+}
+
 /** Wire the MacTrack dashboard grid to the shared card chrome. */
 function initMactrackDashboard() {
 	$(function() {
 		var grid = document.getElementById('mactrack_dashboard');
+
+		mactrackDashboardInitSiteFilter();
 
 		if (!grid || !window.CactiCards) {
 			return;
@@ -106,6 +157,7 @@ function initMactrackDashboard() {
 				return $.post('mactrack_view_dashboard.php', {
 					action: 'dash_card',
 					card: id,
+					site: mactrackDashboardSiteValue(),
 					expanded: state && state.expanded ? '1' : '0',
 					__csrf_magic: csrfMagicToken
 				}, null, 'json').then(function(data) {
@@ -118,6 +170,7 @@ function initMactrackDashboard() {
 				return $.post('mactrack_view_dashboard.php', {
 					action: 'dash_card',
 					card: id,
+					site: mactrackDashboardSiteValue(),
 					__csrf_magic: csrfMagicToken
 				}, null, 'json').then(function(data) {
 					return data && data.html ? data.html : null;

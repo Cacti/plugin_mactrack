@@ -30,13 +30,15 @@ beforeEach(function () {
 it('removes every setting it owns on uninstall', function () {
 	plugin_mactrack_uninstall();
 
-	expect($GLOBALS['__test_db_calls'])->toHaveCount(1);
+	expect($GLOBALS['__test_db_calls'])->toHaveCount(2);
 	expect($GLOBALS['__test_db_calls'][0]['fn'])->toBe('db_execute_prepared');
 	expect($GLOBALS['__test_db_calls'][0]['params'])->toBe(array(
 		'mt_default_site_seed_pending',
 		'mt_default_site_seed_attempts',
 		'mt_default_site_seed_next_retry',
 	));
+	expect($GLOBALS['__test_db_calls'][1]['fn'])->toBe('db_execute_prepared');
+	expect($GLOBALS['__test_db_calls'][1]['params'])->toBe(array('mactrack_intropage_sync'));
 });
 
 it('reports the config as always valid', function () {

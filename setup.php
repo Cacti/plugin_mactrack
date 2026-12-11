@@ -24,7 +24,8 @@
 
 /**
  * Registers this plugin's hooks and permission realms with Cacti, then
- * creates/verifies its database schema and default site. Cacti plugin
+ * creates/verifies its database schema and default site and registers
+ * its Intropage panels when Intropage is installed. Cacti plugin
  * API entry point invoked when the plugin is installed or
  * re-registered during an upgrade.
  *
@@ -60,6 +61,9 @@ function plugin_mactrack_install($operator_initiated = true): bool {
 
 	$site_ready = mactrack_setup_table_new($operator_initiated);
 
+	require_once(__DIR__ . '/includes/intropage.php');
+	mactrack_intropage_sync(true);
+
 	if (!$site_ready && PHP_SAPI === 'cli') {
 		fwrite(STDERR, "WARNING: MacTrack installed without a Default site; review the Cacti log. The poller will retry with backoff.\n");
 	}
@@ -68,7 +72,8 @@ function plugin_mactrack_install($operator_initiated = true): bool {
 }
 
 /**
- * Removes this plugin's default-site seeding retry-state settings.
+ * Removes this plugin's default-site seeding retry-state settings and
+ * withdraws its Intropage panels.
  * Cacti plugin API entry point invoked when the plugin is uninstalled.
  *
  * @return bool Always true.
@@ -78,6 +83,9 @@ function plugin_mactrack_uninstall(): bool {
 		'DELETE FROM settings WHERE name IN (?, ?, ?)',
 		['mt_default_site_seed_pending', 'mt_default_site_seed_attempts', 'mt_default_site_seed_next_retry']
 	);
+
+	require_once(__DIR__ . '/includes/intropage.php');
+	mactrack_intropage_unregister();
 
 	return true;
 }
@@ -789,8 +797,9 @@ function mactrack_page_head() {
 
 /**
  * Launches the MacTrack poller script (poller_mactrack.php) as a
- * background process. Registered as the 'poller_bottom' Cacti hook,
- * invoked at the end of each Cacti poller cycle.
+ * background process and re-syncs the Intropage panel registrations
+ * (a no-op while they are unchanged). Registered as the 'poller_bottom'
+ * Cacti hook, invoked at the end of each Cacti poller cycle.
  *
  * @return void
  *
@@ -803,6 +812,9 @@ function mactrack_poller_bottom() {
 	$command_string = read_config_option('path_php_binary');
 	$extra_args     = '-q ' . $config['base_path'] . '/plugins/mactrack/poller_mactrack.php';
 	exec_background($command_string, $extra_args);
+
+	require_once(__DIR__ . '/includes/intropage.php');
+	mactrack_intropage_sync();
 }
 
 /**

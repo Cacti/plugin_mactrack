@@ -1,0 +1,251 @@
+<?php
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ +-------------------------------------------------------------------------+
+*/
+
+/*
+ * Unit coverage for includes/intropage.php: the MacTrack Dashboard cards
+ * published as Intropage panels. Intropage's API is stubbed only after the
+ * "Intropage absent" case has run, since a declared function cannot be
+ * removed again; the stubs record their calls in $GLOBALS['__test_intropage'].
+ */
+
+if (!function_exists('save_panel_result')) {
+	/**
+	 * Test stub standing in for Intropage's save_panel_result(). Records the panel and user.
+	 *
+	 * @param array $panel   The panel with data and alarm set.
+	 * @param int   $user_id The user id.
+	 *
+	 * @return void
+	 */
+	function save_panel_result(array $panel, int $user_id = 0): void {
+		$GLOBALS['__test_intropage']['saved'][] = ['panel' => $panel, 'user_id' => $user_id];
+	}
+}
+
+/**
+ * Declare stubs for Intropage's registration API.
+ *
+ * @return void
+ */
+function mactrack_intropage_test_declare_api(): void {
+	require_once __DIR__ . '/../Support/intropage_api.php';
+}
+
+/**
+ * The registrations Intropage would hold for the current definitions.
+ *
+ * @return array<int, array{panel_id: string}>
+ */
+function mactrack_intropage_test_existing(): array {
+	return array_map(function ($panel) {
+		return ['panel_id' => $panel['panel_id']];
+	}, mactrack_intropage_panels());
+}
+
+beforeAll(function () {
+	require_once __DIR__ . '/../../includes/intropage.php';
+});
+
+beforeEach(function () {
+	$GLOBALS['__test_db_calls']        = [];
+	$GLOBALS['__test_next_returns']    = [];
+	$GLOBALS['__test_matched_returns'] = [];
+	$GLOBALS['__test_config_options']  = [];
+	$GLOBALS['__test_cacti_log']       = [];
+	$GLOBALS['__test_intropage']       = [];
+});
+
+describe('without Intropage', function () {
+	it('does nothing on sync when the registration API is absent', function () {
+		expect(function_exists('intropage_register_panel'))->toBeFalse();
+
+		mactrack_intropage_sync(true);
+
+		expect($GLOBALS['__test_config_options'])->toBe([]);
+		expect($GLOBALS['__test_db_calls'])->toBe([]);
+	});
+});
+
+describe('panel definitions', function () {
+	it('defines one panel per dashboard card within the registration limits', function () {
+		$panels = mactrack_intropage_panels();
+		$ids    = array_column($panels, 'panel_id');
+
+		expect($panels)->toHaveCount(cacti_sizeof(mactrack_dashboard_card_meta()));
+		expect(array_unique($ids))->toBe($ids);
+
+		foreach ($panels as $panel) {
+			expect($panel['panel_id'])->toMatch('/^[a-z0-9_]{1,50}$/');
+			expect(is_numeric($panel['panel_id']))->toBeFalse();
+			expect(strlen($panel['name']))->toBeLessThanOrEqual(30);
+			expect(strlen($panel['description']))->toBeGreaterThan(0)->toBeLessThanOrEqual(200);
+			expect(strlen($panel['class']))->toBeLessThanOrEqual(30);
+			expect(strlen($panel['update_func']))->toBeLessThanOrEqual(30);
+			expect(strlen($panel['width']))->toBeLessThanOrEqual(20);
+			expect($panel['update_func'])->toBe('mactrack_intropage_update');
+			expect($panel['include_file'])->toBe('plugins/mactrack/includes/intropage.php');
+			expect($panel['level'])->toBe(0);
+			expect($panel['refresh'])->toBe(300);
+			expect($panel['trefresh'])->toBe(0);
+		}
+	});
+
+	it('maps card spans and heights to panel sizes', function () {
+		$panels = array_column(mactrack_intropage_panels(), null, 'panel_id');
+
+		expect($panels['mactrack_fleet_inventory']['width'])->toBe('quarter-panel');
+		expect($panels['mactrack_fleet_inventory']['height'])->toBe('normal');
+		expect($panels['mactrack_fleet_scan_runtimes']['width'])->toBe('half-panel');
+		expect($panels['mactrack_fleet_scan_runtimes']['height'])->toBe('double');
+		expect(mactrack_intropage_width(8))->toBe('full-panel');
+	});
+
+	it('declares the site variable only on site-aware panels', function () {
+		$panels = array_column(mactrack_intropage_panels(), 'request_vars', 'panel_id');
+
+		expect($panels['mactrack_fleet_device_status'])->toBe([['name' => 'site', 'type' => 'string', 'required' => false, 'default' => '-1']]);
+		expect($panels['mactrack_fleet_table_sizes'])->toBe([]);
+	});
+});
+
+describe('alarm mapping', function () {
+	it('maps card severities to Intropage alarm colors', function ($state, $alarm) {
+		expect(mactrack_intropage_alarm($state))->toBe($alarm);
+	})->with([
+		['crit', 'red'], ['down', 'red'], ['error', 'red'],
+		['warn', 'yellow'],
+		['ok', 'green'], ['up', 'green'],
+		['none', 'grey'], ['unknown', 'grey'],
+	]);
+});
+
+describe('sync', function () {
+	beforeEach(function () {
+		mactrack_intropage_test_declare_api();
+	});
+
+	it('registers every panel and stores the fingerprint when forced', function () {
+		$GLOBALS['__test_intropage']['existing']                     = mactrack_intropage_test_existing();
+		$GLOBALS['__test_config_options']['mactrack_intropage_sync'] = mactrack_intropage_hash(mactrack_intropage_panels());
+
+		mactrack_intropage_sync(true);
+
+		expect($GLOBALS['__test_intropage']['registered'])->toBe(array_column(mactrack_intropage_panels(), 'panel_id'));
+		expect($GLOBALS['__test_config_options']['mactrack_intropage_sync'])->toBe(mactrack_intropage_hash(mactrack_intropage_panels()));
+	});
+
+	it('skips registration when the fingerprint and registrations are current', function () {
+		$GLOBALS['__test_intropage']['existing']                     = mactrack_intropage_test_existing();
+		$GLOBALS['__test_config_options']['mactrack_intropage_sync'] = mactrack_intropage_hash(mactrack_intropage_panels());
+
+		mactrack_intropage_sync();
+
+		expect($GLOBALS['__test_intropage'])->not->toHaveKey('registered');
+	});
+
+	it('registers again when a registration is missing', function () {
+		$GLOBALS['__test_intropage']['existing']                     = array_slice(mactrack_intropage_test_existing(), 1);
+		$GLOBALS['__test_config_options']['mactrack_intropage_sync'] = mactrack_intropage_hash(mactrack_intropage_panels());
+
+		mactrack_intropage_sync();
+
+		expect($GLOBALS['__test_intropage']['registered'])->toHaveCount(cacti_sizeof(mactrack_intropage_panels()));
+	});
+
+	it('registers again when the definitions changed and withdraws panels no longer defined', function () {
+		$GLOBALS['__test_intropage']['existing']                     = array_merge(mactrack_intropage_test_existing(), [['panel_id' => 'mactrack_fleet_retired']]);
+		$GLOBALS['__test_config_options']['mactrack_intropage_sync'] = 'stale';
+
+		mactrack_intropage_sync();
+
+		expect($GLOBALS['__test_intropage']['registered'])->toHaveCount(cacti_sizeof(mactrack_intropage_panels()));
+		expect($GLOBALS['__test_intropage']['unregistered'])->toBe(['mactrack_fleet_retired']);
+		expect($GLOBALS['__test_config_options']['mactrack_intropage_sync'])->toBe(mactrack_intropage_hash(mactrack_intropage_panels()));
+	});
+
+	it('logs a failed registration and keeps the fingerprint unset so the poller retries', function ($errors, $message) {
+		$GLOBALS['__test_intropage']['errors'] = ['mactrack_fleet_vendors' => $errors];
+
+		mactrack_intropage_sync();
+
+		expect($GLOBALS['__test_config_options'])->not->toHaveKey('mactrack_intropage_sync');
+		expect($GLOBALS['__test_cacti_log'])->toBe(['WARNING: Unable to register Intropage panel mactrack_fleet_vendors: ' . $message]);
+	})->with([
+		'validation errors' => [['The \'name\' attribute is required.'], 'The \'name\' attribute is required.'],
+		'other failure'     => [false, 'unknown error'],
+	]);
+
+	it('fingerprints the plugin version with the definitions', function () {
+		require_once __DIR__ . '/../../setup.php';
+
+		$panels = mactrack_intropage_panels();
+
+		expect(mactrack_intropage_hash($panels))->toBe(sha1(json_encode($panels) . plugin_mactrack_version()['version']));
+	});
+});
+
+describe('unregister', function () {
+	it('withdraws every MacTrack panel and forgets the fingerprint', function () {
+		mactrack_intropage_test_declare_api();
+
+		mactrack_intropage_unregister();
+
+		expect($GLOBALS['__test_intropage']['unregistered_plugin'])->toBe(['mactrack']);
+		expect($GLOBALS['__test_db_calls'][0]['sql'])->toBe('DELETE FROM settings WHERE name = ?');
+		expect($GLOBALS['__test_db_calls'][0]['params'])->toBe(['mactrack_intropage_sync']);
+	});
+});
+
+describe('update', function () {
+	it('renders the card body fleet-wide with the card severity as the alarm', function () {
+		mactrack_test_queue_return_for('db_fetch_row_prepared', 'AS devices', ['enabled' => 4, 'up' => 3, 'down' => 1]);
+
+		mactrack_intropage_update(['id' => 9, 'panel_id' => 'mactrack_fleet_device_status', 'vars' => ['site' => [201]]], 0);
+
+		$saved = $GLOBALS['__test_intropage']['saved'][0];
+
+		expect($saved['user_id'])->toBe(0);
+		expect($saved['panel']['id'])->toBe(9);
+		expect($saved['panel']['alarm'])->toBe('red');
+		expect($saved['panel']['data'])->toStartWith('<div class="mtdashBars">');
+		expect($saved['panel']['data'])->not->toContain('ccCard');
+		expect($GLOBALS['__test_db_calls'][0]['params'])->toBe([201, 201]);
+	});
+
+	it('ignores the site variable on panels that are not site-aware', function () {
+		mactrack_intropage_update(['id' => 3, 'panel_id' => 'mactrack_fleet_table_sizes', 'vars' => ['site' => '5']], 7);
+
+		$saved = $GLOBALS['__test_intropage']['saved'][0];
+
+		expect($saved['user_id'])->toBe(7);
+		expect($saved['panel']['alarm'])->toBe('grey');
+		expect($saved['panel']['data'])->toContain('No table statistics available.');
+	});
+
+	it('renders a notice for a panel id it does not know', function ($panel_id) {
+		mactrack_intropage_update(['id' => 4, 'panel_id' => $panel_id], 0);
+
+		$saved = $GLOBALS['__test_intropage']['saved'][0];
+
+		expect($saved['panel']['alarm'])->toBe('grey');
+		expect($saved['panel']['data'])->toContain('no longer available');
+	})->with([['mactrack_fleet_retired'], ['other_fleet_inventory']]);
+
+	it('falls back to a short notice when the card is too large for the panel', function () {
+		mactrack_test_queue_return_for('db_fetch_row_prepared', 'AS devices', []);
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'dt.vendor AS vendor', [
+			['vendor' => str_repeat('v', MACTRACK_INTROPAGE_MAX_BYTES), 'devices' => 1],
+		]);
+
+		mactrack_intropage_update(['id' => 5, 'panel_id' => 'mactrack_fleet_vendors', 'vars' => ['site' => '202']], 0);
+
+		$saved = $GLOBALS['__test_intropage']['saved'][0];
+
+		expect(strlen($saved['panel']['data']))->toBeLessThan(MACTRACK_INTROPAGE_MAX_BYTES);
+		expect($saved['panel']['data'])->toContain('Open the MacTrack Dashboard');
+	});
+});
