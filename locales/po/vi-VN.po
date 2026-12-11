@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-26 10:49+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Vietnamese <https://translate.cacti.net/projects/cacti/mactrack/vi/>\n"
@@ -25,6 +25,46 @@ msgstr "MacTrack không thể khởi tạo trang Default sau nhiều lần thử
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "MacTrack không thể khởi tạo trang Default. Vui lòng xem lại nhật ký Cacti trước khi tiếp tục."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -102,6 +142,284 @@ msgstr "Quá trình phân vùng bảng cổng, IP và 802.1x chưa hoàn tất"
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "Quá trình xây dựng lại các cổng tổng hợp chưa hoàn tất"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "Hàng tồn kho"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "Tình trạng thiết bị"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "Tổng số địa chỉ và cổng"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "Cài đặt bộ sưu tập"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "Thời gian chạy quét"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "Kích thước bảng"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "Hoạt động MacWatch"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "Nhà cung cấp"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "Trang"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "Tất cả trạng thái"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Trang"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "Trạng thái đã chọn"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "Trạng thái đã chọn"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "Các địa điểm"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "Thiết bị"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "Thiết bị đã bật"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "Thiết bị đã tắt"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "Các loại thiết bị"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "Giao diện được theo dõi"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "Lên trên"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "Xuống"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "Không xác định"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "Lỗi"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "Vô hiệu hóa"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "Địa chỉ MAC đang hoạt động"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "Các địa chỉ IP"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "Tổng số cổng"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "Cổng đang hoạt động"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Cổng trunk"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "Nhà cung cấp OUI duy nhất"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "Tần suất quét"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "phút"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "Quy trình đồng thời"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "Thời gian chạy tối đa của trình quét"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "Thời gian lưu giữ MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "ngày"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "Thời gian lưu giữ IP"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "Bật"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "DNS ngược"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "Lần quét gần đây nhất"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "Thời lượng trung bình"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "Thời lượng dài nhất"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "Đã quét trong giờ qua"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "Thời lượng"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "Lần quét gần nhất"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "Thiết bị chậm nhất"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "Chưa có thời gian chạy quét nào được ghi nhận."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "Hàng"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "Kích thước"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "Bảng"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "Không có thống kê bảng."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "Địa chỉ MAC được theo dõi"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "Đã phát hiện"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "Lần khớp gần nhất"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "Mục cơ sở dữ liệu OUI"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "Nhà cung cấp"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "Không có dữ liệu nhà cung cấp."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "Hiển thị thêm"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "Hiển thị ít hơn"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "Mở trong hộp thoại"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "Làm mới"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "Xóa khỏi trang"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "Kéo để sắp xếp lại thẻ"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -210,16 +528,6 @@ msgstr "Không có biểu đồ giao diện trong Cacti"
 msgid "Since Restart"
 msgstr "Kể từ khi khởi động lại"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "Xuống"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "Lên trên"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "Chưa đặt bí danh"
@@ -235,11 +543,6 @@ msgstr "Gói bị loại bỏ"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "Không có biểu đồ"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "Không xác định"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -333,12 +636,6 @@ msgstr "Trạng thái: Đang chạy, Tiến trình: %d, Tiến độ: %s, Thời
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "Trạng thái: Nhàn rỗi, Thời gian chạy gần nhất: %2.1f giây, Tiến trình: %d tiến trình, Thiết bị: %d, Lần chạy tiếp theo: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "Vô hiệu hóa"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -355,17 +652,6 @@ msgstr "Không được phát hiện"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "Bảng tổng quan"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "Các địa điểm"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "Thiết bị"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -430,12 +716,6 @@ msgstr "Xóa"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "Xuất ra"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "Trang"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -873,11 +1153,6 @@ msgstr "Nhập loại thiết bị từ tệp cục bộ"
 msgid "Export Device Types to Share with Others"
 msgstr "Xuất loại thiết bị để chia sẻ với người khác"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "Nhà cung cấp"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -888,10 +1163,6 @@ msgstr "Tất cả"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Loại"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "Bật"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1152,10 +1423,6 @@ msgstr "Không có thiết bị MacTrack nào"
 #: setup.php
 msgid "None"
 msgstr "Không"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "Lỗi"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1425,10 +1692,6 @@ msgstr "Kết quả cơ sở dữ liệu Mactrack"
 msgid "Mactrack Process Status"
 msgstr "Trạng thái tiến trình Mactrack"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "Làm mới"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "Tình trạng quy trình hiện tại"
@@ -1488,10 +1751,6 @@ msgstr "Quy trình"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "Thời gian quét tối đa trên mỗi thiết bị:"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "phút"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1592,10 +1851,6 @@ msgstr "Lập chỉ mục"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "Số hàng (ước tính)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "Bảng"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1971,190 +2226,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - Bảng tổng quan"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "Hàng tồn kho"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "Tình trạng thiết bị"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "Tổng số địa chỉ và cổng"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "Cài đặt bộ sưu tập"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "Thời gian chạy quét"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "Kích thước bảng"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "Hoạt động MacWatch"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "Nhà cung cấp"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "Thiết bị đã bật"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "Thiết bị đã tắt"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "Các loại thiết bị"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "Giao diện được theo dõi"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "Địa chỉ MAC đang hoạt động"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "Các địa chỉ IP"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "Tổng số cổng"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "Cổng đang hoạt động"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Cổng trunk"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "Nhà cung cấp OUI duy nhất"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "Tần suất quét"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "Quy trình đồng thời"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "Thời gian chạy tối đa của trình quét"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "Thời gian lưu giữ MAC"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "ngày"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "Thời gian lưu giữ IP"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "DNS ngược"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "Lần quét gần đây nhất"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "Thời lượng trung bình"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "Thời lượng dài nhất"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "Đã quét trong giờ qua"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "Thời lượng"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "Lần quét gần nhất"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "Thiết bị chậm nhất"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "Chưa có thời gian chạy quét nào được ghi nhận."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "Hàng"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "Kích thước"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "Không có thống kê bảng."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "Địa chỉ MAC được theo dõi"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "Đã phát hiện"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "Lần khớp gần nhất"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "Mục cơ sở dữ liệu OUI"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "Không có dữ liệu nhà cung cấp."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "Hiển thị thêm"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "Hiển thị ít hơn"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "Mở trong hộp thoại"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "Xóa khỏi trang"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "Kéo để sắp xếp lại thẻ"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
