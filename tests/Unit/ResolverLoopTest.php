@@ -65,9 +65,19 @@ it('writes only the host name, by primary key', function () {
 	expect($this->flat)->not->toContain('INSERT INTO mac_track_temp_ports');
 });
 
-it('names the ARP rows before it stops', function () {
-	expect($this->flat)->toContain('if (mactrack_resolver_idle_stop($poller_running, cacti_sizeof($unresolved_ips))) { mactrack_resolver_resolve_ips($resolver, $use_resolver, (int) $site_id, $start + $max_script_runtime);');
+it('names the ARP rows before it stops, within the poller\'s window', function () {
+	expect($this->flat)->toContain('if (mactrack_resolver_idle_stop($poller_running, cacti_sizeof($unresolved_ips))) { $deadline = mactrack_resolver_arp_deadline($start, (int) $max_script_runtime, (int) $max_run_duration, (int) read_config_option(\'poller_interval\')); mactrack_resolver_resolve_ips($resolver, $use_resolver, (int) $site_id, $deadline);');
 });
+
+it('stops the ARP lookups an interval before the poller stops waiting', function (int $script, int $run, int $interval, int $deadline) {
+	mactrack_test_load_function('mactrack_resolver.php', 'mactrack_resolver_arp_deadline');
+
+	expect(mactrack_resolver_arp_deadline(1000, $script, $run, $interval))->toBe($deadline);
+})->with([
+	'15 minute scans on a 5 minute poller' => [1200, 720, 300, 1420],
+	'scanner limit is shorter'             => [300, 3270, 300, 1300],
+	'no room left'                         => [1200, 200, 300, 1000],
+]);
 
 describe('mactrack_resolver_resolve_ips', function () {
 	beforeEach(function () {

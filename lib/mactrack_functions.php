@@ -653,9 +653,9 @@ function get_standard_arp_table($site, &$device): void {
 					$scan_date);
 			}
 
-			db_execute_prepared('REPLACE INTO mac_track_ips
+			db_execute_prepared('INSERT INTO mac_track_ips
 				(site_id, device_id, hostname, device_name, port_number, mac_address, ip_address, scan_date)
-				VALUES ' . implode(', ', $rows),
+				VALUES ' . implode(', ', $rows) . ' ' . mactrack_ips_on_duplicate(),
 				$params);
 		}
 	}
@@ -3185,6 +3185,19 @@ function db_check_for_ip($mac_address, $site_id = null) {
 }
 
 /**
+ * Returns the ON DUPLICATE KEY UPDATE clause for the scanners' ARP writes
+ * to mac_track_ips. A device rescan reuses the scan date, so a row can
+ * already exist; it takes the new device and port as REPLACE did, but
+ * keeps the host name the resolver stored, which the scanners do not know.
+ *
+ * @return string
+ */
+function mactrack_ips_on_duplicate(): string {
+	return 'ON DUPLICATE KEY UPDATE device_id = VALUES(device_id), hostname = VALUES(hostname),
+		device_name = VALUES(device_name), port_number = VALUES(port_number)';
+}
+
+/**
  * Copies the host names resolved for a scan's switch ports onto the ARP
  * rows of the same scan, which the IP Addresses view shows. The resolver
  * only names the port rows, so without this the ARP rows of the router
@@ -4282,10 +4295,10 @@ function get_netscreen_arp_table($site, &$device): void {
 	// output details to database
 	if (cacti_sizeof($atEntries)) {
 		foreach ($atEntries as $atEntry) {
-			db_execute_prepared('REPLACE INTO mac_track_ips
+			db_execute_prepared('INSERT INTO mac_track_ips
 				(site_id,device_id,hostname,device_name,port_number,
 				mac_address,ip_address,scan_date)
-				VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?) ' . mactrack_ips_on_duplicate(),
 				[
 					$device['site_id'],
 					$device['device_id'],

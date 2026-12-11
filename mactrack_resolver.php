@@ -209,7 +209,9 @@ while (1) {
 
 	if (cacti_sizeof($unresolved_ips) == 0) {
 		if (mactrack_resolver_idle_stop($poller_running, cacti_sizeof($unresolved_ips))) {
-			mactrack_resolver_resolve_ips($resolver, $use_resolver, (int) $site_id, $start + $max_script_runtime);
+			$deadline = mactrack_resolver_arp_deadline($start, (int) $max_script_runtime, (int) $max_run_duration, (int) read_config_option('poller_interval'));
+
+			mactrack_resolver_resolve_ips($resolver, $use_resolver, (int) $site_id, $deadline);
 
 			mactrack_debug('Terminating DNS resolving, nothing to do');
 
@@ -336,6 +338,23 @@ function display_help(): void {
  */
 function mactrack_resolver_idle_stop(bool $poller_running, int $unresolved): bool {
 	return !$poller_running && $unresolved === 0;
+}
+
+/**
+ * When the ARP lookups must stop. The poller waits for the resolver only
+ * until its own run limit, which the resolver shares but reaches later
+ * because it starts after the poller, so one poller interval is kept in
+ * hand and the scanner limit still applies when it is shorter.
+ *
+ * @param int $start              Unix time the resolver started.
+ * @param int $max_script_runtime The scanner limit, in seconds.
+ * @param int $max_run_duration   The poller's run limit, in seconds.
+ * @param int $poller_interval    The Cacti poller interval, in seconds.
+ *
+ * @return int Unix time after which no further lookup starts.
+ */
+function mactrack_resolver_arp_deadline(int $start, int $max_script_runtime, int $max_run_duration, int $poller_interval): int {
+	return $start + max(0, min($max_script_runtime, $max_run_duration - $poller_interval));
 }
 
 /**

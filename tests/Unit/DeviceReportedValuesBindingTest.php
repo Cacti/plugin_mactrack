@@ -77,7 +77,7 @@ function mactrack_test_walk($oid, $rows) {
 /**
  * The single recorded call whose SQL starts with $prefix.
  *
- * @param string $prefix Leading SQL keywords, e.g. 'REPLACE INTO mac_track_ips'.
+ * @param string $prefix Leading SQL keywords, e.g. 'INSERT INTO mac_track_ips'.
  *
  * @return array
  */
@@ -191,7 +191,7 @@ test('Cisco DHCP snooping rows bind the port, MAC and IP the device reports', fu
 
 	get_cisco_dhcpsnooping_table([], $this->device);
 
-	$call = mactrack_test_find_call('REPLACE INTO mac_track_ips');
+	$call = mactrack_test_find_call('INSERT INTO mac_track_ips');
 
 	mactrack_test_expect_bound($call, ['Gi2/0/7', '001122334455', '192.0.2.10', 'sw-lab-01', 'Lab switch']);
 
@@ -208,7 +208,7 @@ test('standard ARP rows missing an IP look up the MAC within the device site', f
 	$lookup = mactrack_test_find_call('SELECT ip_address');
 	expect($lookup['params'])->toBe(['001122334466', 4]);
 	expect($lookup['sql'])->toContain('site_id = ?');
-	$insert = mactrack_test_find_call('REPLACE INTO mac_track_ips');
+	$insert = mactrack_test_find_call('INSERT INTO mac_track_ips');
 	expect($insert['params'])->toBe([4, 9, 'sw-lab-01', 'Lab switch', '', '001122334466', '192.0.2.20', '2026-10-22 10:00:00']);
 });
 
@@ -246,7 +246,7 @@ test('Aruba AOS-CX ARP rows bind the port, MAC and IP the device reports', funct
 
 	get_aruba_oscx_arp_table([], $this->device);
 
-	$call = mactrack_test_find_call('REPLACE INTO mac_track_ips');
+	$call = mactrack_test_find_call('INSERT INTO mac_track_ips');
 
 	mactrack_test_expect_bound($call, ['001122334455', '192.0.2.40']);
 
@@ -261,7 +261,7 @@ test('Enterasys N7 alias rows bind the MAC and IP text the device reports', func
 
 	get_CTAlias_table([], $this->device);
 
-	$call = mactrack_test_find_call('REPLACE INTO mac_track_ips');
+	$call = mactrack_test_find_call('INSERT INTO mac_track_ips');
 
 	mactrack_test_expect_bound($call, ['001122334488', '192.0.2.50']);
 
@@ -275,7 +275,7 @@ test('H3C/3Com ARP rows bind the interface, MAC and IP the device reports', func
 
 	get_h3c_3com_arp_table([], $this->device);
 
-	$call = mactrack_test_find_call('REPLACE INTO mac_track_ips');
+	$call = mactrack_test_find_call('INSERT INTO mac_track_ips');
 
 	mactrack_test_expect_bound($call, ['Vlan-interface60', '001122334499', '192.0.2.60']);
 
@@ -298,7 +298,7 @@ test('Extreme ARP rows bind the interface description, MAC and IP the device rep
 
 	get_extreme_arp_table([], $this->device, true);
 
-	$call = mactrack_test_find_call('REPLACE INTO mac_track_ips');
+	$call = mactrack_test_find_call('INSERT INTO mac_track_ips');
 
 	mactrack_test_expect_bound($call, ['vlan70 lab uplink', '0011223344AA', '192.0.2.70']);
 

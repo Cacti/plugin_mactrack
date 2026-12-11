@@ -101,7 +101,7 @@ it('stores ARP entries in one batch and looks up a missing IP in the ARP history
 
 	get_standard_arp_table([], $this->device);
 
-	$writes  = array_values(array_filter($GLOBALS['__test_db_calls'], fn ($c) => strpos($c['sql'], 'REPLACE INTO mac_track_ips') !== false));
+	$writes  = array_values(array_filter($GLOBALS['__test_db_calls'], fn ($c) => strpos($c['sql'], 'INSERT INTO mac_track_ips') !== false));
 	$lookups = array_filter($GLOBALS['__test_db_calls'], fn ($c) => strpos($c['sql'], 'FROM mac_track_arp') !== false);
 
 	expect($writes)->toHaveCount(1);
@@ -132,7 +132,7 @@ it('splits a large ARP table into batches of 500', function () {
 
 	get_standard_arp_table([], $this->device);
 
-	$writes = array_values(array_filter($GLOBALS['__test_db_calls'], fn ($c) => strpos($c['sql'], 'REPLACE INTO mac_track_ips') !== false));
+	$writes = array_values(array_filter($GLOBALS['__test_db_calls'], fn ($c) => strpos($c['sql'], 'INSERT INTO mac_track_ips') !== false));
 
 	expect(array_map(fn ($c) => count($c['params']) / 8, $writes))->toBe([500, 1]);
 });

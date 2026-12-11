@@ -53,7 +53,9 @@ final class IpHostnameDatabaseTest extends TestCase {
 	 */
 	private function createFixtureTables(): void {
 		$this->db->exec("CREATE TEMPORARY TABLE mac_track_ips (
-			site_id INT NOT NULL, mac_address VARCHAR(20) NOT NULL DEFAULT '',
+			site_id INT NOT NULL, device_id INT NOT NULL DEFAULT 0,
+			hostname VARCHAR(40) NOT NULL DEFAULT '', device_name VARCHAR(100) NOT NULL DEFAULT '',
+			port_number VARCHAR(30) NOT NULL DEFAULT '', mac_address VARCHAR(20) NOT NULL DEFAULT '',
 			ip_address VARCHAR(20) NOT NULL DEFAULT '', dns_hostname VARCHAR(200) DEFAULT NULL,
 			scan_date TIMESTAMP NOT NULL DEFAULT '2000-01-01 00:00:00',
 			PRIMARY KEY (scan_date, ip_address, mac_address, site_id)
@@ -77,7 +79,7 @@ final class IpHostnameDatabaseTest extends TestCase {
 	 * @return void
 	 */
 	private function arp(int $site, string $mac, string $ip, ?string $name = null, string $date = self::SCAN): void {
-		$this->db->prepare('INSERT INTO mac_track_ips VALUES (?, ?, ?, ?, ?)')->execute([$site, $mac, $ip, $name, $date]);
+		$this->db->prepare('INSERT INTO mac_track_ips (site_id, mac_address, ip_address, dns_hostname, scan_date) VALUES (?, ?, ?, ?, ?)')->execute([$site, $mac, $ip, $name, $date]);
 	}
 
 	/**
@@ -180,6 +182,29 @@ final class IpHostnameDatabaseTest extends TestCase {
 			'1/AA/10.0.0.1/' . self::SCAN => 'fresh.example.net',
 			'1/EE/10.0.0.5/' . self::SCAN => null,
 		], $this->names());
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testRescanOfTheSameScanKeepsTheStoredHostName(): void {
+		$this->arp(1, 'AA', '10.0.0.1', 'gw.example.net');
+
+		// a device rescan reuses the scan date and rewrites the ARP rows
+		$write = $this->db->prepare('INSERT INTO mac_track_ips
+			(site_id, device_id, hostname, device_name, port_number, mac_address, ip_address, scan_date)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?), (?, ?, ?, ?, ?, ?, ?, ?) ' . mactrack_ips_on_duplicate());
+		$write->execute([
+			1, 2, 'core2', 'Core 2', 'Vlan20', 'AA', '10.0.0.1', self::SCAN,
+			1, 2, 'core2', 'Core 2', 'Vlan20', 'BB', '10.0.0.2', self::SCAN,
+		]);
+
+		$rows = $this->db->query('SELECT mac_address, device_id, hostname, device_name, port_number, dns_hostname FROM mac_track_ips ORDER BY mac_address')->fetchAll(PDO::FETCH_ASSOC);
+
+		$this->assertSame([
+			['mac_address' => 'AA', 'device_id' => 2, 'hostname' => 'core2', 'device_name' => 'Core 2', 'port_number' => 'Vlan20', 'dns_hostname' => 'gw.example.net'],
+			['mac_address' => 'BB', 'device_id' => 2, 'hostname' => 'core2', 'device_name' => 'Core 2', 'port_number' => 'Vlan20', 'dns_hostname' => null],
+		], $rows);
 	}
 
 	/**
