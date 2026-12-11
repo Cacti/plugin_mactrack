@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Xhosa\n"
@@ -24,6 +24,46 @@ msgstr "I-MacTrack ayikwazanga ukuqalisa Isiza sayo esimiselweyo emva kweenzame 
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "I-MacTrack ayikwazanga ukuqalisa Isiza sayo esimiselweyo. Jonga ilogi yeCacti phambi kokuba uqhubeke."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -101,6 +141,284 @@ msgstr "Ukwahlulahlula kweetafile zezibuko, i-IP kunye ne-802.1x akukagqitywa"
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "Ukwakhiwa ngokutsha kweephothi ezidityanisiweyo akukagqitywa"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "Uluhlu lwezinto"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "Ubume besixhobo"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "Iitotali zeedilesi neepothi"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "Iisetingi zokuqokelela"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "Amaxesha okusebenza koskeno"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "Ubungakanani betheyibhile"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "Umsebenzi we-MacWatch"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "Abathengisi"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "Isiza"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "Bonke Ubume"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Isiza"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "Ubume obuKhethiweyo"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "Ubume obuKhethiweyo"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "Iisayithi"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "Izixhobo"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "Izixhobo ezivuliweyo"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "Izixhobo ezicinyiweyo"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "Iintlobo zesixhobo"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "Amajongano alandelwayo"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "Phezulu"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "Phantsi"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "Akwaziwa"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "Imposiso"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "Icinyiwe"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "Ii-MAC eziSebenzayo"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "Iidilesi ze-IP"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "Iipoti zizonke"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "Iipothi ezisebenzayo"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Iipoti ze-Trunk"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "Abathengisi be-OUI abazodwa"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "Ukuphindaphindeka koskeno"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "imizuzu"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "Iinkqubo eziqhubeka ngaxeshanye"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "Ubude bexesha lokusebenza kwesikenisi"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "ukugcinwa kwe-MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "iintsuku"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "Ukugcinwa kwe-IP"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "Ivuliwe"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "I-DNS eBuyiselwa Mva"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "Uskeno lwamva nje"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "Ubude bexesha obuphakathi"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "Elona xesha lide"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "Iskenwe kwiyure yokugqibela"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "Ubude Bexesha"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "Uhlolo lokugqibela"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "Izixhobo ezicothayo kakhulu"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "Akukho maxesha okusebenza okuskena arekhodiweyo okwangoku."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "Imiqolo"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "Ubungakanani"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "Itheyibhile"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "Akukho manani etheyibhile akhoyo."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "Ii-MAC eziGadiweyo"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "Ifunyenwe"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "Ungqamaniso lokugqibela"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "Amangenelo esiseko sedatha se-OUI"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "Umthengisi"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "Akukho datha yomthengisi ekhoyo."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "Bonisa okungakumbi"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "Bonisa kancinci"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "Vula kwibhokisi yencoko"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "Hlaziya"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "Susa kwiphepha"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "Tsala ukuze ulungelelanise ikhadi kwakhona"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -209,16 +527,6 @@ msgstr "Akukho Iigrafu zoNxibelelwano kwi-Cacti"
 msgid "Since Restart"
 msgstr "Ukusukela ekuqalisweni ngokutsha"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "Phantsi"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "Phezulu"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "Ayina-alias"
@@ -234,11 +542,6 @@ msgstr "Ezilahliweyo"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "Engenagrafu"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "Akwaziwa"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -332,12 +635,6 @@ msgstr "Ubume: Iyasebenza, Iinkqubo: %d, Inkqubela: %s, Ixesha lokuSebenza lokuG
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "Ubume: Ayenzi nto, Ixesha lokuSebenza lokuGqibela: %2.1f imizuzwana, Iinkqubo: %d iinkqubo, Izixhobo: %d, Ixesha lokuSebenza eliLandelayo: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "Icinyiwe"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -354,17 +651,6 @@ msgstr "Akubhaqwanga"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "Ideshibhodi"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "Iisayithi"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "Izixhobo"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -429,12 +715,6 @@ msgstr "Sula"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "Thumela ngaphandle"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "Isiza"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -872,11 +1152,6 @@ msgstr "Ngenisa Iintlobo zeZixhobo ukusuka kwiFayile ye-CSV"
 msgid "Export Device Types to Share with Others"
 msgstr "Thumela ngaphandle Iintlobo zeSixhobo ukuze Wabelane naBanye"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "Umthengisi"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -887,10 +1162,6 @@ msgstr "Konke"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Uhlobo"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "Ivuliwe"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1151,10 +1422,6 @@ msgstr "Akukho Zixhobo ze-Mactrack"
 #: setup.php
 msgid "None"
 msgstr "Akukho"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "Imposiso"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1424,10 +1691,6 @@ msgstr "Iziphumo zeDathabheyisi ye-Mactrack"
 msgid "Mactrack Process Status"
 msgstr "Ubume beNkqubo ye-Mactrack"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "Hlaziya"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "Ubume beNkqubo yaNgoku"
@@ -1487,10 +1750,6 @@ msgstr "iinkqubo"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "Elona Xesha liPhezulu lokuSkena iSixhobo ngasinye:"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "imizuzu"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1591,10 +1850,6 @@ msgstr "Isalathiso"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "Imiqolo (uqikelelo)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "Itheyibhile"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1970,190 +2225,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - Ibhodi yoLawulo"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "Uluhlu lwezinto"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "Ubume besixhobo"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "Iitotali zeedilesi neepothi"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "Iisetingi zokuqokelela"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "Amaxesha okusebenza koskeno"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "Ubungakanani betheyibhile"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "Umsebenzi we-MacWatch"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "Abathengisi"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "Izixhobo ezivuliweyo"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "Izixhobo ezicinyiweyo"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "Iintlobo zesixhobo"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "Amajongano alandelwayo"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "Ii-MAC eziSebenzayo"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "Iidilesi ze-IP"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "Iipoti zizonke"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "Iipothi ezisebenzayo"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Iipoti ze-Trunk"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "Abathengisi be-OUI abazodwa"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "Ukuphindaphindeka koskeno"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "Iinkqubo eziqhubeka ngaxeshanye"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "Ubude bexesha lokusebenza kwesikenisi"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "ukugcinwa kwe-MAC"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "iintsuku"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "Ukugcinwa kwe-IP"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "I-DNS eBuyiselwa Mva"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "Uskeno lwamva nje"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "Ubude bexesha obuphakathi"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "Elona xesha lide"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "Iskenwe kwiyure yokugqibela"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "Ubude Bexesha"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "Uhlolo lokugqibela"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "Izixhobo ezicothayo kakhulu"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "Akukho maxesha okusebenza okuskena arekhodiweyo okwangoku."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "Imiqolo"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "Ubungakanani"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "Akukho manani etheyibhile akhoyo."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "Ii-MAC eziGadiweyo"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "Ifunyenwe"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "Ungqamaniso lokugqibela"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "Amangenelo esiseko sedatha se-OUI"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "Akukho datha yomthengisi ekhoyo."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "Bonisa okungakumbi"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "Bonisa kancinci"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "Vula kwibhokisi yencoko"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "Susa kwiphepha"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "Tsala ukuze ulungelelanise ikhadi kwakhona"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
