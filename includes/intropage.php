@@ -110,9 +110,33 @@ function mactrack_intropage_panels(): array {
  * @return string
  */
 function mactrack_intropage_hash(array $panels): string {
-	$version = function_exists('plugin_mactrack_version') ? (string) (plugin_mactrack_version()['version'] ?? '') : '';
+	return sha1((string) json_encode($panels) . mactrack_intropage_version());
+}
 
-	return sha1((string) json_encode($panels) . $version);
+/**
+ * The installed MacTrack version, or '' when setup.php is not loaded.
+ *
+ * @return string
+ */
+function mactrack_intropage_version(): string {
+	return function_exists('plugin_mactrack_version') ? (string) (plugin_mactrack_version()['version'] ?? '') : '';
+}
+
+/**
+ * The stylesheet link prefixed to every panel. Intropage only loads the shared
+ * Card API stylesheet, so the panels link css/intropage.css, which holds only
+ * the .mtdash* rules the card bodies use.
+ *
+ * @return string The <link> tag.
+ *
+ * @global array $config Cacti global configuration array; used for url_path.
+ */
+function mactrack_intropage_css_link(): string {
+	global $config;
+
+	$href = $config['url_path'] . 'plugins/mactrack/css/intropage.css?v=' . rawurlencode(mactrack_intropage_version());
+
+	return "<link rel='stylesheet' href='" . html_escape($href) . "'>";
 }
 
 /**
@@ -224,10 +248,10 @@ function mactrack_intropage_update(array $panel, int $user_id): void {
 	}
 
 	$sites = $meta[$key]['site'] ? mactrack_dashboard_normalize_sites($panel['vars']['site'] ?? '-1') : [];
-	$html  = mactrack_dashboard_card_body($key, $sites);
+	$html  = mactrack_intropage_css_link() . mactrack_dashboard_card_body($key, $sites);
 
 	if (strlen($html) > MACTRACK_INTROPAGE_MAX_BYTES) {
-		$html = '<p>' . __esc('This panel has too much data to show here. Open the MacTrack Dashboard to see it.', 'mactrack') . '</p>';
+		$html = mactrack_intropage_css_link() . '<p>' . __esc('This panel has too much data to show here. Open the MacTrack Dashboard to see it.', 'mactrack') . '</p>';
 	}
 
 	$panel['data']  = $html;

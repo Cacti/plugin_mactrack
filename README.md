@@ -127,6 +127,11 @@ it.  Device status raises a red alarm when an enabled device is down or in
 error, yellow when one is unknown and green when all are up; the other panels
 are informational (grey).
 
+Intropage only loads the shared Card API stylesheet, so each panel's HTML
+starts with one `<link>` to `css/intropage.css` (with a `?v=<version>`
+cache-buster). That file holds only the `.mtdash*` card-body rules, so it
+cannot restyle the rest of the Intropage page.
+
 The MacTrack Dashboard has a multi-select Site filter for Cacti sites (not
 MacTrack sites).  A MacTrack device belongs to the Cacti site of the Cacti
 device it is linked to (`mac_track_devices.host_id`); devices that are not

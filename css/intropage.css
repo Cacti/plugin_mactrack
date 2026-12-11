@@ -1,0 +1,99 @@
+/*
+ +-------------------------------------------------------------------------+
+ | Copyright (C) 2004-2026 The Cacti Group                                 |
+ +-------------------------------------------------------------------------+
+ | Cacti: The Complete RRDtool-based Graphing Solution                     |
+ +-------------------------------------------------------------------------+
+*/
+
+/*
+ * MacTrack card-body widgets for the Intropage panels (includes/intropage.php).
+ * Intropage only loads the shared Card API stylesheet, so each panel links this
+ * file. Every selector is scoped to a MacTrack .mtdash* class so nothing leaks
+ * into the Intropage page. Keep these rules in step with the matching rules in
+ * css/mactrack-dashboard.css.
+ */
+
+.mtdashTable {
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 12px;
+}
+
+.mtdashTable th,
+.mtdashTable td {
+	padding: 6px 8px;
+	text-align: left;
+	vertical-align: top;
+	overflow-wrap: anywhere;
+}
+
+.mtdashTable thead th {
+	font-weight: 600;
+	border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent);
+}
+
+.mtdashKv tbody th {
+	font-weight: normal;
+	color: color-mix(in srgb, currentColor 75%, transparent);
+}
+
+.mtdashKv td {
+	text-align: right;
+	font-weight: 600;
+}
+
+.mtdashTable tbody tr + tr > th,
+.mtdashTable tbody tr + tr > td {
+	border-top: 1px solid color-mix(in srgb, currentColor 9%, transparent);
+}
+
+.mtdashEmpty {
+	color: color-mix(in srgb, currentColor 60%, transparent);
+	font-style: italic;
+}
+
+/* Proportion bars (device status, table sizes). */
+.mtdashBars {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.mtdashBarRow {
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
+}
+
+.mtdashBarHead {
+	display: flex;
+	justify-content: space-between;
+	font-size: 12px;
+}
+
+.mtdashBar,
+.mtdashInlineBar {
+	position: relative;
+	height: 8px;
+	border-radius: 4px;
+	background: color-mix(in srgb, currentColor 12%, transparent);
+	overflow: hidden;
+}
+
+.mtdashInlineBar {
+	display: block;
+	margin-bottom: 2px;
+}
+
+.mtdashBarFill {
+	display: block;
+	height: 100%;
+	border-radius: 4px;
+	background: color-mix(in srgb, currentColor 45%, transparent);
+}
+
+.mtdashBarFill.mtdash-up   { background: #2b8435; }
+.mtdashBarFill.mtdash-warn { background: #a85712; }
+.mtdashBarFill.mtdash-down { background: #a12820; }
+.mtdashBarFill.mtdash-none { background: color-mix(in srgb, currentColor 40%, transparent); }

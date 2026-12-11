@@ -188,6 +188,35 @@ describe('sync', function () {
 	});
 });
 
+describe('panel stylesheet', function () {
+	it('links the scoped panel stylesheet under url_path with a version cache-buster', function () {
+		require_once __DIR__ . '/../../setup.php';
+
+		$saved                          = $GLOBALS['config']['url_path'];
+		$GLOBALS['config']['url_path']  = '/monitor/';
+
+		$link = mactrack_intropage_css_link();
+
+		$GLOBALS['config']['url_path'] = $saved;
+
+		expect($link)->toBe("<link rel='stylesheet' href='/monitor/plugins/mactrack/css/intropage.css?v=" . plugin_mactrack_version()['version'] . "'>");
+	});
+
+	it('scopes every rule in the linked stylesheet to a MacTrack class', function () {
+		$css = (string) preg_replace('#/\*.*?\*/#s', '', (string) file_get_contents(__DIR__ . '/../../css/intropage.css'));
+
+		preg_match_all('/([^{}]+)\{/', $css, $matches);
+
+		expect($matches[1])->not->toBeEmpty();
+
+		foreach ($matches[1] as $selectors) {
+			foreach (explode(',', $selectors) as $selector) {
+				expect(trim($selector))->toMatch('/^\.mtdash/');
+			}
+		}
+	});
+});
+
 describe('unregister', function () {
 	it('withdraws every MacTrack panel and forgets the fingerprint', function () {
 		mactrack_intropage_test_declare_api();
@@ -211,7 +240,8 @@ describe('update', function () {
 		expect($saved['user_id'])->toBe(0);
 		expect($saved['panel']['id'])->toBe(9);
 		expect($saved['panel']['alarm'])->toBe('red');
-		expect($saved['panel']['data'])->toStartWith('<div class="mtdashBars">');
+		expect($saved['panel']['data'])->toStartWith(mactrack_intropage_css_link() . '<div class="mtdashBars">');
+		expect(substr_count($saved['panel']['data'], '<link'))->toBe(1);
 		expect($saved['panel']['data'])->not->toContain('ccCard');
 		expect($GLOBALS['__test_db_calls'][0]['params'])->toBe([201, 201]);
 	});
@@ -247,5 +277,6 @@ describe('update', function () {
 
 		expect(strlen($saved['panel']['data']))->toBeLessThan(MACTRACK_INTROPAGE_MAX_BYTES);
 		expect($saved['panel']['data'])->toContain('Open the MacTrack Dashboard');
+		expect(substr_count($saved['panel']['data'], '<link'))->toBe(1);
 	});
 });
