@@ -45,21 +45,6 @@ function mactrack_intropage_prefix(): string {
 }
 
 /**
- * Maps a dashboard card span (out of 8 columns) to an Intropage panel width.
- *
- * @param int $span The card's column span.
- *
- * @return string quarter-panel, half-panel or full-panel.
- */
-function mactrack_intropage_width(int $span): string {
-	if ($span <= 2) {
-		return 'quarter-panel';
-	}
-
-	return $span >= 6 ? 'full-panel' : 'half-panel';
-}
-
-/**
  * The Intropage panel definitions, one per MacTrack Dashboard card.
  *
  * @return array<int, array<string, mixed>> Registration arrays for intropage_register_panel().
@@ -87,7 +72,7 @@ function mactrack_intropage_panels(): array {
 			'description'  => $descriptions[$key] ?? '',
 			'class'        => 'mactrack',
 			'level'        => defined('PANEL_SYSTEM') ? PANEL_SYSTEM : 0,
-			'width'        => mactrack_intropage_width($def['span']),
+			'width'        => 'quarter-panel',
 			'height'       => in_array($key, $tall, true) ? 'double' : 'normal',
 			'refresh'      => 300,
 			'trefresh'     => 0,

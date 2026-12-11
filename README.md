@@ -116,8 +116,8 @@ keeps working unchanged when Intropage is absent or disabled.
 | `mactrack_fleet_device_status` | Device status | quarter | yes |
 | `mactrack_fleet_address_totals` | Address and port totals | quarter | yes |
 | `mactrack_fleet_settings` | Collection settings | quarter | no |
-| `mactrack_fleet_scan_runtimes` | Scan runtimes | half | no |
-| `mactrack_fleet_table_sizes` | Table sizes | half | no |
+| `mactrack_fleet_scan_runtimes` | Scan runtimes | quarter | no |
+| `mactrack_fleet_table_sizes` | Table sizes | quarter | no |
 | `mactrack_fleet_macwatch` | MacWatch activity | quarter | no |
 | `mactrack_fleet_vendors` | Vendors | quarter | yes |
 

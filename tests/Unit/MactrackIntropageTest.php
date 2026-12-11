@@ -94,14 +94,12 @@ describe('panel definitions', function () {
 		}
 	});
 
-	it('maps card spans and heights to panel sizes', function () {
+	it('uses the one-column panel width for every card and keeps the heights', function () {
 		$panels = array_column(mactrack_intropage_panels(), null, 'panel_id');
 
-		expect($panels['mactrack_fleet_inventory']['width'])->toBe('quarter-panel');
+		expect(array_unique(array_column($panels, 'width')))->toBe(['quarter-panel']);
 		expect($panels['mactrack_fleet_inventory']['height'])->toBe('normal');
-		expect($panels['mactrack_fleet_scan_runtimes']['width'])->toBe('half-panel');
 		expect($panels['mactrack_fleet_scan_runtimes']['height'])->toBe('double');
-		expect(mactrack_intropage_width(8))->toBe('full-panel');
 	});
 
 	it('declares the site variable only on site-aware panels', function () {
