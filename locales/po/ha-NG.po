@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Hausa\n"
@@ -24,6 +24,46 @@ msgstr "MacTrack ba ta iya fara tsohon wurin ta ba bayan yunƙuri da yawa. Duba 
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "MacTrack ba ta iya fara tsohon wurin ta ba. Duba rajistar Cacti kafin ci gaba."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -101,6 +141,284 @@ msgstr "Rarraba teburin tashar haɗi (port), IP da 802.1x bai ƙare ba"
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "Sake gina tashoshin da aka tattara bai ƙare ba"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "Lissafin Kayan Aiki"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "Matsayin na'ura"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "Jimillar adireshi da tashoshi"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "Saitunan tattarawa"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "Lokutan gudanar da bincike"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "Girman tebura"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "Ayyukan MacWatch"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "Masu ƙera"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "Wuri"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "Duk Matsayoyi"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Wuri"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "Matsayoyin da Aka Zaɓa"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "Matsayoyin da Aka Zaɓa"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "Wurare"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "Na'urori"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "Na'urorin da aka kunna"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "Na'urorin da aka kashe"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "Nau'ikan na'urori"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "Mahaɗun da ake sa ido"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "Yana Aiki"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "Ba Ya Aiki"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "Ba a sani ba"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "Kuskure"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "An kashe"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "MACs Masu Aiki"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "adireshoshin IP"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "Jimillar tashoshi"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "Tashoshi masu aiki"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Tashoshin trunk"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "Masu samar da OUI na musamman"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "Yawan bincike"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "mintuna"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "Tsare-tsare na lokaci guda"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "Mafi tsawon lokacin bincike"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "Riƙe bayanan MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "kwanaki"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "Riƙe bayanan IP"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "An kunna"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "Juyayyen DNS"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "Binciken kwanan nan"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "Matsakaicin tsawon lokaci"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "Mafi tsawon lokaci"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "An bincika a cikin awa ta ƙarshe"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "Tsawon Lokaci"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "Bincike na ƙarshe"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "Na'urori mafiya jinkiri"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "Ba a yi rikodin lokutan gudanar da bincike tukuna ba."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "Layuka"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "Girma"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "Tebur"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "Babu ƙididdigar tebur da ke samuwa."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "Adiresoshin MAC da Ake Sa Ido"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "An gano"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "Dacewa ta ƙarshe"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "Shigarwar rumbun bayanai na OUI"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "Mai ƙera"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "Babu bayanan mai siyarwa da ke samuwa."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "Nuna ƙari"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "Nuna ƙasa da haka"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "Buɗe a cikin tagar tattaunawa"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "Sabunta"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "Cire daga shafi"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "Ja don sake tsara katin"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -209,16 +527,6 @@ msgstr "Babu Jadawalan Mahadar Sadarwa a Cacti"
 msgid "Since Restart"
 msgstr "Tun Lokacin da Aka Sake Kunna"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "Ba Ya Aiki"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "Yana Aiki"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "Ba shi da laƙabi"
@@ -234,11 +542,6 @@ msgstr "Yashewar Fakiti"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "Maras Jadawali"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "Ba a sani ba"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -332,12 +635,6 @@ msgstr "Matsayi: Yana gudana, Ayyuka: %d, Ci gaba: %s, Lokacin Aiki na Ƙarshe: 
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "Matsayi: A hutu, Lokacin Aiki na Ƙarshe: sakan %2.1f, Ayyuka: ayyuka %d, Na'urori: %d, Lokacin Gudu na Gaba: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "An kashe"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -354,17 +651,6 @@ msgstr "Ba a Gano Ba"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "Allon Kulawa"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "Wurare"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "Na'urori"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -429,12 +715,6 @@ msgstr "Share"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "Fitarwa"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "Wuri"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -872,11 +1152,6 @@ msgstr "Shigo da Nau'ikan Na'ura daga Fayil ɗin CSV"
 msgid "Export Device Types to Share with Others"
 msgstr "Fitar da Nau'ikan Na'ura don Raba wa Wasu"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "Mai ƙera"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -887,10 +1162,6 @@ msgstr "Duka"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Nau'i"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "An kunna"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1151,10 +1422,6 @@ msgstr "Babu Na'urorin Mactrack"
 #: setup.php
 msgid "None"
 msgstr "Babu"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "Kuskure"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1424,10 +1691,6 @@ msgstr "Sakamakon Rumbun Bayanai na Mactrack"
 msgid "Mactrack Process Status"
 msgstr "Matsayin Aikin Mactrack"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "Sabunta"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "Matsayin Aiki na Yanzu"
@@ -1487,10 +1750,6 @@ msgstr "ayyuka"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "Mafi Tsawon Lokacin Binciken Kowace Na'ura:"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "mintuna"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1591,10 +1850,6 @@ msgstr "Fihirisa"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "Layuka (ƙiyasi)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "Tebur"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1970,190 +2225,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - Allon Kulawa"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "Lissafin Kayan Aiki"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "Matsayin na'ura"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "Jimillar adireshi da tashoshi"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "Saitunan tattarawa"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "Lokutan gudanar da bincike"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "Girman tebura"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "Ayyukan MacWatch"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "Masu ƙera"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "Na'urorin da aka kunna"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "Na'urorin da aka kashe"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "Nau'ikan na'urori"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "Mahaɗun da ake sa ido"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "MACs Masu Aiki"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "adireshoshin IP"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "Jimillar tashoshi"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "Tashoshi masu aiki"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Tashoshin trunk"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "Masu samar da OUI na musamman"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "Yawan bincike"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "Tsare-tsare na lokaci guda"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "Mafi tsawon lokacin bincike"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "Riƙe bayanan MAC"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "kwanaki"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "Riƙe bayanan IP"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "Juyayyen DNS"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "Binciken kwanan nan"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "Matsakaicin tsawon lokaci"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "Mafi tsawon lokaci"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "An bincika a cikin awa ta ƙarshe"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "Tsawon Lokaci"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "Bincike na ƙarshe"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "Na'urori mafiya jinkiri"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "Ba a yi rikodin lokutan gudanar da bincike tukuna ba."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "Layuka"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "Girma"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "Babu ƙididdigar tebur da ke samuwa."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "Adiresoshin MAC da Ake Sa Ido"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "An gano"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "Dacewa ta ƙarshe"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "Shigarwar rumbun bayanai na OUI"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "Babu bayanan mai siyarwa da ke samuwa."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "Nuna ƙari"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "Nuna ƙasa da haka"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "Buɗe a cikin tagar tattaunawa"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "Cire daga shafi"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "Ja don sake tsara katin"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
