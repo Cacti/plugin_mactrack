@@ -107,8 +107,26 @@ describe('panel definitions', function () {
 	it('declares the site variable only on site-aware panels', function () {
 		$panels = array_column(mactrack_intropage_panels(), 'request_vars', 'panel_id');
 
-		expect($panels['mactrack_fleet_device_status'])->toBe([['name' => 'site', 'type' => 'string', 'required' => false, 'default' => '-1']]);
+		expect($panels['mactrack_fleet_device_status'])->toBe([['name' => 'site', 'type' => mactrack_intropage_site_var_type(), 'required' => false, 'default' => '-1']]);
 		expect($panels['mactrack_fleet_table_sizes'])->toBe([]);
+	});
+
+	it('declares the site variable as string when Intropage is absent', function () {
+		expect(function_exists('intropage_registration_request_var_types'))->toBeFalse();
+		expect(mactrack_intropage_site_var_type())->toBe('string');
+	});
+
+	it('declares the site variable as numeric_list only when Intropage supports it', function () {
+		mactrack_intropage_test_declare_api();
+
+		$GLOBALS['__test_intropage']['types'] = ['integer' => '', 'string' => ''];
+
+		expect(mactrack_intropage_site_var_type())->toBe('string');
+
+		$GLOBALS['__test_intropage']['types']['numeric_list'] = '';
+
+		expect(mactrack_intropage_site_var_type())->toBe('numeric_list');
+		expect(array_column(mactrack_intropage_panels(), 'request_vars', 'panel_id')['mactrack_fleet_vendors'][0]['type'])->toBe('numeric_list');
 	});
 });
 
@@ -245,6 +263,16 @@ describe('update', function () {
 		expect($saved['panel']['data'])->not->toContain('ccCard');
 		expect($GLOBALS['__test_db_calls'][0]['params'])->toBe([201, 201]);
 	});
+
+	it('scopes a site-aware panel by the site variable as a numeric_list array or a string comma list', function ($site, $params) {
+		mactrack_intropage_update(['id' => 6, 'panel_id' => 'mactrack_fleet_address_totals', 'vars' => ['site' => $site]], 0);
+
+		expect($GLOBALS['__test_db_calls'][0]['params'])->toBe($params);
+		expect($GLOBALS['__test_db_calls'][0]['sql'])->toContain('d.host_id NOT IN (');
+	})->with([
+		'numeric_list array' => [[0, 203, 204], [203, 204, 203, 204]],
+		'string comma list'  => ['205,0', [205, 205]],
+	]);
 
 	it('ignores the site variable on panels that are not site-aware', function () {
 		mactrack_intropage_update(['id' => 3, 'panel_id' => 'mactrack_fleet_table_sizes', 'vars' => ['site' => '5']], 7);

@@ -94,11 +94,22 @@ function mactrack_intropage_panels(): array {
 			'update_func'  => 'mactrack_intropage_update',
 			'include_file' => 'plugins/mactrack/includes/intropage.php',
 			'enabled'      => true,
-			'request_vars' => $def['site'] ? [['name' => 'site', 'type' => 'string', 'required' => false, 'default' => '-1']] : [],
+			'request_vars' => $def['site'] ? [['name' => 'site', 'type' => mactrack_intropage_site_var_type(), 'required' => false, 'default' => '-1']] : [],
 		];
 	}
 
 	return $panels;
+}
+
+/**
+ * The request-variable type for the site filter: numeric_list when the
+ * installed Intropage supports it, otherwise string, since older Intropage
+ * versions reject a registration that declares an unknown type.
+ *
+ * @return string
+ */
+function mactrack_intropage_site_var_type(): string {
+	return (function_exists('intropage_registration_request_var_types') && isset(intropage_registration_request_var_types()['numeric_list'])) ? 'numeric_list' : 'string';
 }
 
 /**

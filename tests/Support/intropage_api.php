@@ -12,6 +12,15 @@
  */
 
 /**
+ * Test stub standing in for Intropage's intropage_registration_request_var_types().
+ *
+ * @return array The request-variable types, from $GLOBALS['__test_intropage']['types'].
+ */
+function intropage_registration_request_var_types(): array {
+	return $GLOBALS['__test_intropage']['types'] ?? ['integer' => '', 'string' => ''];
+}
+
+/**
  * Test stub standing in for Intropage's intropage_register_panel().
  *
  * @param array $panel The registration.

@@ -139,8 +139,10 @@ linked to a Cacti device, or whose Cacti device has no site, fall under
 No Site.  The filter is remembered per user.  Collection settings, Scan
 runtimes, Table sizes and MacWatch activity are global and ignore it.
 
-Site-aware panels declare a `site` request variable (`type` `string`,
-default `-1`).  Intropage may pass it to the update function as
+Site-aware panels declare a `site` request variable (`type` `numeric_list`
+when the installed Intropage supports it, otherwise `string`; default `-1`).
+Upgrading Intropage changes the definitions, so the next poller run
+re-registers the panels with the new type.  Intropage may pass it to the update function as
 `$panel['vars']['site']`, either an array of integers or a comma list:
 `-1` or empty means All Sites, `0` means No Site, and a positive number is a
 Cacti site id; values can be combined, for example `3,7,0`.
