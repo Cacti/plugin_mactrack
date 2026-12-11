@@ -60,7 +60,8 @@ final class IpHostnameDatabaseTest extends TestCase {
 		) ENGINE=InnoDB");
 		$this->db->exec("CREATE TEMPORARY TABLE mac_track_temp_ports (
 			site_id INT NOT NULL, device_id INT NOT NULL, mac_address VARCHAR(20) NOT NULL DEFAULT '',
-			ip_address VARCHAR(20) NOT NULL DEFAULT '', dns_hostname VARCHAR(200) DEFAULT NULL
+			ip_address VARCHAR(20) NOT NULL DEFAULT '', dns_hostname VARCHAR(200) DEFAULT NULL,
+			scan_date TIMESTAMP NOT NULL DEFAULT '2000-01-01 00:00:00'
 		) ENGINE=InnoDB");
 	}
 
@@ -87,11 +88,12 @@ final class IpHostnameDatabaseTest extends TestCase {
 	 * @param string      $mac  MAC address.
 	 * @param string      $ip   IP address.
 	 * @param string|null $name Resolved host name.
+	 * @param string      $date Scan date.
 	 *
 	 * @return void
 	 */
-	private function port(int $site, int $id, string $mac, string $ip, ?string $name): void {
-		$this->db->prepare('INSERT INTO mac_track_temp_ports VALUES (?, ?, ?, ?, ?)')->execute([$site, $id, $mac, $ip, $name]);
+	private function port(int $site, int $id, string $mac, string $ip, ?string $name, string $date = self::SCAN): void {
+		$this->db->prepare('INSERT INTO mac_track_temp_ports VALUES (?, ?, ?, ?, ?, ?)')->execute([$site, $id, $mac, $ip, $name, $date]);
 	}
 
 	/**
@@ -157,6 +159,26 @@ final class IpHostnameDatabaseTest extends TestCase {
 			'1/CC/10.0.0.3/' . self::SCAN => '',
 			'1/DD/10.0.0.9/' . self::SCAN => null,
 			'2/AA/10.0.0.1/' . self::SCAN => null,
+		], $this->names());
+	}
+
+	/**
+	 * @return void
+	 */
+	public function testIgnoresPortRowsRetainedFromAnEarlierScan(): void {
+		$this->arp(1, 'AA', '10.0.0.1');
+		$this->arp(1, 'EE', '10.0.0.5');
+
+		// a failed transfer leaves the earlier scan's rows in the temp table
+		$this->port(1, 10, 'AA', '10.0.0.1', 'stale.example.net', self::LAST);
+		$this->port(1, 10, 'AA', '10.0.0.1', 'fresh.example.net');
+		$this->port(1, 10, 'EE', '10.0.0.5', 'stale-only.example.net', self::LAST);
+
+		$this->execute(fn () => mactrack_ips_copy_hostnames(self::SCAN));
+
+		$this->assertSame([
+			'1/AA/10.0.0.1/' . self::SCAN => 'fresh.example.net',
+			'1/EE/10.0.0.5/' . self::SCAN => null,
 		], $this->names());
 	}
 

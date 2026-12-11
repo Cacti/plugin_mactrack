@@ -3206,7 +3206,8 @@ function mactrack_ips_copy_hostnames(string $scan_date, int $site_id = 0): void 
 
 	db_execute_prepared("UPDATE mac_track_ips AS mti
 		INNER JOIN mac_track_temp_ports AS mttp
-		ON mttp.site_id = mti.site_id
+		ON mttp.scan_date = mti.scan_date
+		AND mttp.site_id = mti.site_id
 		AND mttp.mac_address = mti.mac_address
 		AND mttp.ip_address = mti.ip_address
 		SET mti.dns_hostname = mttp.dns_hostname
