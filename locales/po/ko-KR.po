@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-26 05:52+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Korean <https://translate.cacti.net/projects/cacti/mactrack/ko/>\n"
@@ -25,6 +25,46 @@ msgstr "MacTrack이 여러 번 시도한 후에도 기본 사이트(Default site
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "MacTrack이 기본 사이트(Default site)를 초기화할 수 없었습니다. 계속하기 전에 Cacti 로그를 확인하세요."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -102,6 +142,284 @@ msgstr "포트, IP 및 802.1x 테이블 파티셔닝이 아직 완료되지 않�
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "집계된 포트 재구성이 아직 완료되지 않았습니다"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "목록"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "장치 상태"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "주소 및 포트 합계"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "수집 설정"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "스캔 실행 시간"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "테이블 크기"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "MacWatch 활동"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "공급업체"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "사이트"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "모든 상태"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "사이트"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "선택된 상태"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "선택된 상태"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "사이트"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "장치"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "활성화된 장치"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "비활성화된 장치"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "장치 유형"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "추적된 인터페이스"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "위로"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "다운"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "알 수 없음"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "오류"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "비활성화"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "활성 MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "IP 주소"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "총 포트 수"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "활성 포트"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "트렁크 포트"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "고유 OUI 공급업체"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "스캔 빈도"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "분"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "동시 프로세스"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "스캐너 최대 실행 시간"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "MAC 보존"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "일"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "IP 보존 기간"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "활성화"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "역방향 DNS"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "가장 최근 스캔"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "평균 소요 시간"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "최장 지속 시간"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "지난 1시간 동안 스캔됨"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "기간"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "마지막 스캔"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "가장 느린 장치"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "아직 기록된 검색 실행 시간이 없습니다."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "행"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "크기"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "테이블"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "사용 가능한 테이블 통계가 없습니다."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "감시 대상 MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "검색됨"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "마지막 일치"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "OUI 데이터베이스 항목"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "공급업체"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "사용 가능한 공급업체 데이터가 없습니다."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "더 보기"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "간략히 보기"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "대화 상자에서 열기"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "새로고침"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "페이지에서 제거"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "드래그하여 카드 순서 변경"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -210,16 +528,6 @@ msgstr "Cacti에 인터페이스 그래프 없음"
 msgid "Since Restart"
 msgstr "재시작 이후"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "다운"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "위로"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "별칭 미지정"
@@ -235,11 +543,6 @@ msgstr "폐기"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "그래프 없음"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "알 수 없음"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -333,12 +636,6 @@ msgstr "상태: 실행 중, 프로세스: %d개, 진행률: %s, 마지막 실행
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "상태: 유휴, 마지막 실행 시간: %2.1f초, 프로세스: %d개, 장치: %d개, 다음 실행 시간: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "비활성화"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -355,17 +652,6 @@ msgstr "감지되지 않음"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "대시보드"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "사이트"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "장치"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -430,12 +716,6 @@ msgstr "지우기"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "내보내기"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "사이트"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -873,11 +1153,6 @@ msgstr "로컬 파일에서 장치 유형 가져 오기"
 msgid "Export Device Types to Share with Others"
 msgstr "다른 사용자와 공유할 장치 유형 내보내기"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "공급업체"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -888,10 +1163,6 @@ msgstr "모두"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "유형"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "활성화"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1152,10 +1423,6 @@ msgstr "Mactrack 장치 없음"
 #: setup.php
 msgid "None"
 msgstr "없음"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "오류"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1425,10 +1692,6 @@ msgstr "Mactrack 데이터베이스 결과"
 msgid "Mactrack Process Status"
 msgstr "Mactrack 프로세스 상태"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "새로고침"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "현재 프로세스 상태"
@@ -1488,10 +1751,6 @@ msgstr "프로세스"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "최대 장치 스캔 시간 :"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "분"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1592,10 +1851,6 @@ msgstr "Index"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "행 수 (추정치)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "테이블"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1971,190 +2226,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - 대시보드"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "목록"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "장치 상태"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "주소 및 포트 합계"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "수집 설정"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "스캔 실행 시간"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "테이블 크기"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "MacWatch 활동"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "공급업체"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "활성화된 장치"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "비활성화된 장치"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "장치 유형"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "추적된 인터페이스"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "활성 MAC"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "IP 주소"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "총 포트 수"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "활성 포트"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "트렁크 포트"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "고유 OUI 공급업체"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "스캔 빈도"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "동시 프로세스"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "스캐너 최대 실행 시간"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "MAC 보존"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "일"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "IP 보존 기간"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "역방향 DNS"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "가장 최근 스캔"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "평균 소요 시간"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "최장 지속 시간"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "지난 1시간 동안 스캔됨"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "기간"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "마지막 스캔"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "가장 느린 장치"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "아직 기록된 검색 실행 시간이 없습니다."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "행"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "크기"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "사용 가능한 테이블 통계가 없습니다."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "감시 대상 MAC"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "검색됨"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "마지막 일치"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "OUI 데이터베이스 항목"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "사용 가능한 공급업체 데이터가 없습니다."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "더 보기"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "간략히 보기"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "대화 상자에서 열기"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "페이지에서 제거"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "드래그하여 카드 순서 변경"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
