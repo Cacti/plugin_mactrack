@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-26 10:49+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Greek <https://translate.cacti.net/projects/cacti/mactrack/el/>\n"
@@ -25,6 +25,46 @@ msgstr "Το MacTrack δεν μπόρεσε να αρχικοποιήσει τη
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "Το MacTrack δεν μπόρεσε να αρχικοποιήσει την προεπιλεγμένη τοποθεσία (Default). Ελέγξτε το αρχείο καταγραφής του Cacti πριν συνεχίσετε."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -102,6 +142,284 @@ msgstr "Η διαμερισματοποίηση των πινάκων θυρών
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "Η αναδόμηση των συγκεντρωτικών θυρών δεν έχει ολοκληρωθεί"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "Εμπόρευμα"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "Κατάσταση συσκευής"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "Σύνολα διευθύνσεων και θυρών"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "Ρυθμίσεις συλλογής"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "Χρόνοι εκτέλεσης σάρωσης"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "Μεγέθη πινάκων"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "Δραστηριότητα MacWatch"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "Κατασκευαστές"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "Ιστοσελίδα"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "Όλες οι καταστάσεις"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Ιστοσελίδα"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "Επιλεγμένες καταστάσεις"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "Επιλεγμένες καταστάσεις"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "Ιστοσελίδες"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "Συσκευές"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "Ενεργοποιημένες συσκευές"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "Απενεργοποιημένες συσκευές"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "Τύποι συσκευών"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "Παρακολουθούμενες διεπαφές"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "Πάνω"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "Πεσμένος"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "Άγνωστο"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "Σφάλμα"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "Απενεργοποιημένο"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "Ενεργές διευθύνσεις MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "Διευθύνσεις IP"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "Συνολικές θύρες"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "Ενεργές θύρες"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Θύρες Trunk"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "Μοναδικοί κατασκευαστές OUI"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "Συχνότητα σάρωσης"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "λεπτά"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "Ταυτόχρονες διεργασίες"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "Μέγιστος χρόνος εκτέλεσης σαρωτή"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "Διατήρηση MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "ημέρες"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "Διατήρηση IP"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "Ενεργοποιημένο"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "Αντίστροφο DNS"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "Πιο πρόσφατη σάρωση"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "Μέση διάρκεια"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "Μεγαλύτερη διάρκεια"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "Σαρώθηκαν την τελευταία ώρα"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "Διάρκεια"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "Τελευταία σάρωση"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "Πιο αργές συσκευές"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "Δεν έχουν καταγραφεί ακόμη χρόνοι εκτέλεσης σάρωσης."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "Σειρές"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "Μέγεθος"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "Πίνακας"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "Δεν υπάρχουν διαθέσιμα στατιστικά πινάκων."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "Παρακολουθούμενες διευθύνσεις MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "Εντοπίστηκαν"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "Τελευταία αντιστοίχιση"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "Καταχωρήσεις βάσης δεδομένων OUI"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "Κατασκευαστής"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "Δεν υπάρχουν διαθέσιμα δεδομένα κατασκευαστή."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "Εμφάνιση περισσότερων"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "Εμφάνιση λιγότερων"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "Άνοιγμα σε παράθυρο διαλόγου"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "Ανανέωση"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "Αφαίρεση από τη σελίδα"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "Σύρετε για αναδιάταξη της κάρτας"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -210,16 +528,6 @@ msgstr "Δεν υπάρχουν γραφήματα διεπαφών στο Cacti
 msgid "Since Restart"
 msgstr "Από την επανεκκίνηση"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "Πεσμένος"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "Πάνω"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "Χωρίς ψευδώνυμο"
@@ -235,11 +543,6 @@ msgstr "Απορρίψεις"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "Χωρίς γράφημα"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "Άγνωστο"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -333,12 +636,6 @@ msgstr "Κατάσταση: Εκτελείται, Διεργασίες: %d, Πρ
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "Κατάσταση: Αδρανές, Τελευταία εκτέλεση: %2.1f δευτερόλεπτα, Διεργασίες: %d διεργασίες, Συσκευές: %d, Επόμενη εκτέλεση: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "Απενεργοποιημένο"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -355,17 +652,6 @@ msgstr "Δεν εντοπίστηκε"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "Πίνακας Ελέγχου"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "Ιστοσελίδες"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "Συσκευές"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -430,12 +716,6 @@ msgstr "Καθαρισμός"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "Εξαγωγή"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "Ιστοσελίδα"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -873,11 +1153,6 @@ msgstr "Εισαγωγή τύπων συσκευών από το τοπικό α
 msgid "Export Device Types to Share with Others"
 msgstr "Εξαγωγή τύπων συσκευών για κοινή χρήση με άλλους"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "Κατασκευαστής"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -888,10 +1163,6 @@ msgstr "Όλα"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Τύπος"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "Ενεργοποιημένο"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1152,10 +1423,6 @@ msgstr "Δεν υπάρχουν συσκευές MacTrack"
 #: setup.php
 msgid "None"
 msgstr "Κανένα"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "Σφάλμα"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1425,10 +1692,6 @@ msgstr "Αποτελέσματα βάσης δεδομένων Mactrack"
 msgid "Mactrack Process Status"
 msgstr "Κατάσταση διεργασίας Mactrack"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "Ανανέωση"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "Τρέχουσα κατάσταση διεργασίας"
@@ -1488,10 +1751,6 @@ msgstr "Διαδικασίες"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "Μέγιστη ώρα σάρωσης ανά συσκευή:"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "λεπτά"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1592,10 +1851,6 @@ msgstr "Ευρετήριο"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "Γραμμές (εκτίμηση)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "Πίνακας"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1971,190 +2226,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - Πίνακας ελέγχου"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "Εμπόρευμα"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "Κατάσταση συσκευής"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "Σύνολα διευθύνσεων και θυρών"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "Ρυθμίσεις συλλογής"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "Χρόνοι εκτέλεσης σάρωσης"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "Μεγέθη πινάκων"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "Δραστηριότητα MacWatch"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "Κατασκευαστές"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "Ενεργοποιημένες συσκευές"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "Απενεργοποιημένες συσκευές"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "Τύποι συσκευών"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "Παρακολουθούμενες διεπαφές"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "Ενεργές διευθύνσεις MAC"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "Διευθύνσεις IP"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "Συνολικές θύρες"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "Ενεργές θύρες"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Θύρες Trunk"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "Μοναδικοί κατασκευαστές OUI"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "Συχνότητα σάρωσης"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "Ταυτόχρονες διεργασίες"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "Μέγιστος χρόνος εκτέλεσης σαρωτή"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "Διατήρηση MAC"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "ημέρες"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "Διατήρηση IP"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "Αντίστροφο DNS"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "Πιο πρόσφατη σάρωση"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "Μέση διάρκεια"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "Μεγαλύτερη διάρκεια"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "Σαρώθηκαν την τελευταία ώρα"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "Διάρκεια"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "Τελευταία σάρωση"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "Πιο αργές συσκευές"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "Δεν έχουν καταγραφεί ακόμη χρόνοι εκτέλεσης σάρωσης."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "Σειρές"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "Μέγεθος"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "Δεν υπάρχουν διαθέσιμα στατιστικά πινάκων."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "Παρακολουθούμενες διευθύνσεις MAC"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "Εντοπίστηκαν"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "Τελευταία αντιστοίχιση"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "Καταχωρήσεις βάσης δεδομένων OUI"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "Δεν υπάρχουν διαθέσιμα δεδομένα κατασκευαστή."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "Εμφάνιση περισσότερων"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "Εμφάνιση λιγότερων"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "Άνοιγμα σε παράθυρο διαλόγου"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "Αφαίρεση από τη σελίδα"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "Σύρετε για αναδιάταξη της κάρτας"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
