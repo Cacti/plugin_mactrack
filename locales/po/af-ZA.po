@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Afrikaans\n"
@@ -24,6 +24,46 @@ msgstr "MacTrack kon nie sy Verstek-terrein na herhaalde pogings inisialiseer ni
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "MacTrack kon nie sy Verstek-terrein inisialiseer nie. Gaan die Cacti-log na voordat u voortgaan."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -101,6 +141,284 @@ msgstr "Die partisionering van die poort-, IP- en 802.1x-tabelle is nog nie volt
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "Die herbou van die saamgevoegde poorte is nog nie voltooi nie"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "Inventaris"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "Toestelstatus"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "Adres- en poorttotale"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "Insamelingsinstellings"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "Skandeerlooptye"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "Tabelgroottes"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "MacWatch-aktiwiteit"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "Verskaffers"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "Terrein"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "Alle statusse"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Terrein"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "Statusse gekies"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "Statusse gekies"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "Terreine"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "Toestelle"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "Geaktiveerde toestelle"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "Gedeaktiveerde toestelle"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "Toesteltipes"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "Koppelvlakke nagespoor"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "Op"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "Af"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "Onbekend"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "Fout"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "Gedeaktiveer"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "Aktiewe MAC's"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "IP-adresse"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "Totale poorte"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "Aktiewe poorte"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Trunk-poorte"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "Unieke OUI-verskaffers"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "Skandeerfrekwensie"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "minute"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "Gelyktydige prosesse"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "Maksimum looptyd van skandeerder"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "MAC-retensie"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "dae"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "IP-behoud"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "Geaktiveer"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "Omgekeerde DNS"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "Mees onlangse skandering"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "Gemiddelde duur"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "Langste duur"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "In die afgelope uur geskandeer"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "Duur"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "Laaste skandering"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "Stadigste toestelle"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "Nog geen skandeerlooptye aangeteken nie."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "Rye"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "Grootte"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "Tabel"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "Geen tabelstatistieke beskikbaar nie."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "Dopgehoude MAC's"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "Ontdek"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "Laaste passing"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "OUI-databasisinskrywings"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "Verskaffer"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "Geen verskafferdata beskikbaar nie."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "Wys meer"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "Wys minder"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "Maak in 'n dialoog oop"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "Verfris"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "Verwyder vanaf bladsy"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "Sleep om kaart te herrangskik"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -209,16 +527,6 @@ msgstr "Geen koppelvlakgrafieke in Cacti nie"
 msgid "Since Restart"
 msgstr "Sedert herbegin"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "Af"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "Op"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "Sonder alias"
@@ -234,11 +542,6 @@ msgstr "Verwerpings"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "Sonder grafieke"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "Onbekend"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -332,12 +635,6 @@ msgstr "Status: Loop tans, Prosesse: %d, Vordering: %s, Laaste looptyd: %2.1f"
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "Status: Onaktief, Laaste looptyd: %2.1f sekondes, Prosesse: %d prosesse, Toestelle: %d, Volgende looptyd: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "Gedeaktiveer"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -354,17 +651,6 @@ msgstr "Nie bespeur nie"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "Kontroleskerm"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "Terreine"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "Toestelle"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -429,12 +715,6 @@ msgstr "Maak skoon"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "Voer uit"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "Terrein"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -872,11 +1152,6 @@ msgstr "Voer Toesteltipes vanaf 'n CSV-lêer in"
 msgid "Export Device Types to Share with Others"
 msgstr "Voer toesteltipes uit om met ander te deel"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "Verskaffer"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -887,10 +1162,6 @@ msgstr "Almal"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Tipe"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "Geaktiveer"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1151,10 +1422,6 @@ msgstr "Geen Mactrack-toestelle nie"
 #: setup.php
 msgid "None"
 msgstr "Geen"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "Fout"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1424,10 +1691,6 @@ msgstr "Mactrack-databasisresultate"
 msgid "Mactrack Process Status"
 msgstr "Mactrack-prosesstatus"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "Verfris"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "Huidige Prosesstatus"
@@ -1487,10 +1750,6 @@ msgstr "prosesse"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "Maksimum skandeertyd per toestel:"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "minute"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1591,10 +1850,6 @@ msgstr "Indeks"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "Rye (beraming)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "Tabel"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1970,190 +2225,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - Kontroleskerm"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "Inventaris"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "Toestelstatus"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "Adres- en poorttotale"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "Insamelingsinstellings"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "Skandeerlooptye"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "Tabelgroottes"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "MacWatch-aktiwiteit"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "Verskaffers"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "Geaktiveerde toestelle"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "Gedeaktiveerde toestelle"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "Toesteltipes"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "Koppelvlakke nagespoor"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "Aktiewe MAC's"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "IP-adresse"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "Totale poorte"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "Aktiewe poorte"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Trunk-poorte"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "Unieke OUI-verskaffers"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "Skandeerfrekwensie"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "Gelyktydige prosesse"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "Maksimum looptyd van skandeerder"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "MAC-retensie"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "dae"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "IP-behoud"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "Omgekeerde DNS"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "Mees onlangse skandering"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "Gemiddelde duur"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "Langste duur"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "In die afgelope uur geskandeer"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "Duur"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "Laaste skandering"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "Stadigste toestelle"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "Nog geen skandeerlooptye aangeteken nie."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "Rye"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "Grootte"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "Geen tabelstatistieke beskikbaar nie."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "Dopgehoude MAC's"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "Ontdek"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "Laaste passing"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "OUI-databasisinskrywings"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "Geen verskafferdata beskikbaar nie."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "Wys meer"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "Wys minder"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "Maak in 'n dialoog oop"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "Verwyder vanaf bladsy"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "Sleep om kaart te herrangskik"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
