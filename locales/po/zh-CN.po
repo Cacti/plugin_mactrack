@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: macktrack on cacti 1.1.34\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-26 05:52+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Chinese (Simplified Han script) <https://translate.cacti.net/projects/cacti/mactrack/zh_Hans/>\n"
@@ -26,6 +26,46 @@ msgstr "MacTrack 多次尝试后仍无法初始化其默认站点。请先检查
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "MacTrack 无法初始化其默认站点。请先检查 Cacti 日志再继续。"
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -103,6 +143,284 @@ msgstr "端口、IP 和 802.1x 表的分区尚未完成"
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "聚合端口重建尚未完成"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "库存"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "设备状态"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "地址与端口总计"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "采集设置"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "扫描运行时间"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "表大小"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "MacWatch 活动"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "供应商"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "站点"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "所有状态"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "站点"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "已选择的状态"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "已选择的状态"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "网站"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "设备"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "已启用的设备"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "已禁用的设备"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "设备类型"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "已跟踪的接口"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "在线"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "离线"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "未知"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "错误"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "禁用"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "活动 MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "IP 地址"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "总端口数"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "活动端口"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Trunk 端口"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "唯一 OUI 厂商"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "扫描频率"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "分钟"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "并发进程数"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "扫描器最大运行时间"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "MAC 保留时间"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "天"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "IP 保留时间"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "已启用"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "反向 DNS"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "最近一次扫描"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "平均持续时间"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "最长持续时间"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "过去一小时内已扫描"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "期间"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "上次扫描"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "最慢的设备"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "尚无扫描运行时间记录。"
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "行数"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "大小"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "表"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "没有可用的表统计信息。"
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "受监控的 MAC 地址"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "已发现"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "上次匹配"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "OUI 数据库条目"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "供应商"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "没有可用的厂商数据。"
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "显示更多"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "收起"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "在对话框中打开"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "刷新"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "从页面移除"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "拖动以重新排序卡片"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -211,16 +529,6 @@ msgstr "Cacti 中没有接口图形"
 msgid "Since Restart"
 msgstr "重新启动后"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "离线"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "在线"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "未设置别名"
@@ -236,11 +544,6 @@ msgstr "丢弃"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "无图形"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "未知"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -334,12 +637,6 @@ msgstr "状态：运行中，进程数：%d，进度：%s，上次运行耗时�
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "状态：空闲，上次运行耗时：%2.1f 秒，进程数：%d 个进程，设备数：%d，下次运行时间：%s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "禁用"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -356,17 +653,6 @@ msgstr "没有检测到"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "仪表板"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "网站"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "设备"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -431,12 +717,6 @@ msgstr "清除"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "导出"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "站点"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -874,11 +1154,6 @@ msgstr "从本地文件导入设备类型"
 msgid "Export Device Types to Share with Others"
 msgstr "导出设备类型以与其他人共享"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "供应商"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -889,10 +1164,6 @@ msgstr "所有"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Type"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "已启用"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1153,10 +1424,6 @@ msgstr "无 MacTrack 设备"
 #: setup.php
 msgid "None"
 msgstr "无"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "错误"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1426,10 +1693,6 @@ msgstr "MacTrack 数据库结果"
 msgid "Mactrack Process Status"
 msgstr "MacTrack 进程状态"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "刷新"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "当前进程状态"
@@ -1489,10 +1752,6 @@ msgstr "进程"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "每个设备的最大扫描时间："
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "分钟"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1593,10 +1852,6 @@ msgstr "索引"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "行数（估计值）"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "表"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1972,190 +2227,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - 仪表盘"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "库存"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "设备状态"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "地址与端口总计"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "采集设置"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "扫描运行时间"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "表大小"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "MacWatch 活动"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "供应商"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "已启用的设备"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "已禁用的设备"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "设备类型"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "已跟踪的接口"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "活动 MAC"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "IP 地址"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "总端口数"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "活动端口"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Trunk 端口"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "唯一 OUI 厂商"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "扫描频率"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "并发进程数"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "扫描器最大运行时间"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "MAC 保留时间"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "天"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "IP 保留时间"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "反向 DNS"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "最近一次扫描"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "平均持续时间"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "最长持续时间"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "过去一小时内已扫描"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "期间"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "上次扫描"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "最慢的设备"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "尚无扫描运行时间记录。"
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "行数"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "大小"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "没有可用的表统计信息。"
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "受监控的 MAC 地址"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "已发现"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "上次匹配"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "OUI 数据库条目"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "没有可用的厂商数据。"
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "显示更多"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "收起"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "在对话框中打开"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "从页面移除"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "拖动以重新排序卡片"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
