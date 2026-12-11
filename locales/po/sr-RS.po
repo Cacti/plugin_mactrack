@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-26 18:57+0000\n"
 "Last-Translator: Thomas Vincent <thomasvincent@gmail.com>\n"
 "Language-Team: Serbian <developers@cacti.net>\n"
@@ -23,6 +23,46 @@ msgstr "MacTrack није успео да иницијализује своју 
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "MacTrack није успео да иницијализује своју подразумевану локацију. Прегледајте Cacti дневник пре наставка."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -100,6 +140,284 @@ msgstr "Партиционисање табела портова, IP и 802.1x �
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "Поновна изградња агрегираних портова није завршена"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "Инвентар"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "Статус уређаја"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "Укупно адреса и портова"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "Подешавања прикупљања"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "Времена трајања скенирања"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "Величине табела"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "MacWatch активност"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "Произвођачи"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "Локација"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "Сви статуси"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Локација"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "Изабрани статуси"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "Изабрани статуси"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "Локације"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "Уређаји"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "Омогућени уређаји"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "Онемогућени уређаји"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "Типови уређаја"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "Праћени интерфејси"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "Доступан"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "Недоступан"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "Непознато"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "Грешка"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "Онемогућено"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "Активне MAC адресе"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "IP адресе"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "Укупно портова"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "Активни портови"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Trunk портови"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "Јединствени OUI произвођачи"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "Учесталост скенирања"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "минута"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "Истовремени процеси"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "Максимално трајање скенера"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "Задржавање MAC адреса"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "дана"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "Задржавање IP адреса"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "Омогућено"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "Обрнути DNS"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "Најновије скенирање"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "Просечно трајање"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "Најдуже трајање"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "Скенирано у последњем сату"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "Трајање"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "Последње скенирање"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "Најспорији уређаји"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "Још увек нема забележених трајања скенирања."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "Редови"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "Величина"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "Табела"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "Нема доступних статистика табела."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "Надгледане MAC адресе"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "Откривено"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "Последње подударање"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "Уноси у OUI бази података"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "Произвођач"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "Нема доступних података о произвођачима."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "Прикажи више"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "Прикажи мање"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "Отвори у дијалогу"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "Освежи"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "Уклони са странице"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "Превуците за промену редоследа картице"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -208,16 +526,6 @@ msgstr "Нема графикона интерфејса у Cacti"
 msgid "Since Restart"
 msgstr "Од поновног покретања"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "Недоступан"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "Доступан"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "Без алијаса"
@@ -233,11 +541,6 @@ msgstr "Одбацивања"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "Без графикона"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "Непознато"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -331,12 +634,6 @@ msgstr "Статус: Покренуто, Процеси: %d, Напредак: 
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "Статус: Мирује, Последње време извршавања: %2.1f секунди, Процеси: %d процеса, Уређаји: %d, Време следећег покретања: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "Онемогућено"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -353,17 +650,6 @@ msgstr "Није откривено"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "Контролна табла"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "Локације"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "Уређаји"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -428,12 +714,6 @@ msgstr "Очисти"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "Извези"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "Локација"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -871,11 +1151,6 @@ msgstr "Увези типове уређаја из CSV датотеке"
 msgid "Export Device Types to Share with Others"
 msgstr "Извези типове уређаја за дељење са другима"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "Произвођач"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -886,10 +1161,6 @@ msgstr "Све"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Тип"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "Омогућено"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1150,10 +1421,6 @@ msgstr "Нема Mactrack уређаја"
 #: setup.php
 msgid "None"
 msgstr "Ниједан"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "Грешка"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1423,10 +1690,6 @@ msgstr "Резултати Mactrack базе података"
 msgid "Mactrack Process Status"
 msgstr "Статус Mactrack процеса"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "Освежи"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "Тренутни статус процеса"
@@ -1486,10 +1749,6 @@ msgstr "процеса"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "Максимално време скенирања по уређају:"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "минута"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1590,10 +1849,6 @@ msgstr "Индекс"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "Редови (процена)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "Табела"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1969,190 +2224,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - Контролна табла"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "Инвентар"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "Статус уређаја"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "Укупно адреса и портова"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "Подешавања прикупљања"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "Времена трајања скенирања"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "Величине табела"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "MacWatch активност"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "Произвођачи"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "Омогућени уређаји"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "Онемогућени уређаји"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "Типови уређаја"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "Праћени интерфејси"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "Активне MAC адресе"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "IP адресе"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "Укупно портова"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "Активни портови"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Trunk портови"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "Јединствени OUI произвођачи"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "Учесталост скенирања"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "Истовремени процеси"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "Максимално трајање скенера"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "Задржавање MAC адреса"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "дана"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "Задржавање IP адреса"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "Обрнути DNS"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "Најновије скенирање"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "Просечно трајање"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "Најдуже трајање"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "Скенирано у последњем сату"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "Трајање"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "Последње скенирање"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "Најспорији уређаји"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "Још увек нема забележених трајања скенирања."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "Редови"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "Величина"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "Нема доступних статистика табела."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "Надгледане MAC адресе"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "Откривено"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "Последње подударање"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "Уноси у OUI бази података"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "Нема доступних података о произвођачима."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "Прикажи више"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "Прикажи мање"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "Отвори у дијалогу"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "Уклони са странице"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "Превуците за промену редоследа картице"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
