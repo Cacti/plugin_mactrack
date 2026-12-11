@@ -42,7 +42,7 @@
 }
 
 .mtInterfaces {
-	color: #993300 !important;
+	color: #e0795a !important;
 }
 
 .mtNetwork {
@@ -58,7 +58,7 @@
 }
 
 .mtPorts {
-	color: #993300 !important;
+	color: #e0795a !important;
 }
 
 .mtIps {
@@ -213,7 +213,7 @@
 }
 
 .mactrackPill:focus-visible {
-	outline: 2px solid var(--pill, #cccccc);
+	outline: 2px solid var(--dp-accent, #6fe05f);
 	outline-offset: 1px;
 }
 
