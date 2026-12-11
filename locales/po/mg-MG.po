@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-08 08:19-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: 2026-11-24 19:00+0000\n"
 "Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
 "Language-Team: Malagasy\n"
@@ -24,6 +24,46 @@ msgstr "Tsy nahavita nanomboka ny toerana mahazatra azy ny MacTrack taorian'ny f
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site. Review the Cacti log before continuing."
 msgstr "Tsy nahavita nanomboka ny toerana mahazatra azy ny MacTrack. Jereo ny firaketan'i Cacti alohan'ny hanohizana."
+
+#: includes/intropage.php
+msgid "MacTrack sites, devices, device types and tracked interfaces."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacTrack scanning frequency, processes, runtime and retention settings."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Most recent MacTrack scan, scan durations and the slowest devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "Row counts and sizes of the largest MacTrack tables."
+msgstr ""
+
+#: includes/intropage.php
+msgid "MacWatch watched, discovered and last matched MAC addresses."
+msgstr ""
+
+#: includes/intropage.php
+msgid "OUI database entries and the vendors with the most MacTrack devices."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
+msgstr ""
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -101,6 +141,284 @@ msgstr "Tsy mbola vita ny fizarazarana ny tabilaon'ny seranana, IP ary 802.1x"
 #: lib/mactrack_activity.php
 msgid "The aggregated ports rebuild has not finished"
 msgstr "Mbola tsy vita ny fananganana indray ireo seranana natambatra"
+
+#: lib/mactrack_dashboard.php
+msgid "Inventory"
+msgstr "Fanisana"
+
+#: lib/mactrack_dashboard.php
+msgid "Device status"
+msgstr "Satan'ny fitaovana"
+
+#: lib/mactrack_dashboard.php
+msgid "Address and port totals"
+msgstr "Fitambaran'ny adiresy sy seranana"
+
+#: lib/mactrack_dashboard.php
+msgid "Collection settings"
+msgstr "Fandrindrana ny fanangonana"
+
+#: lib/mactrack_dashboard.php
+msgid "Scan runtimes"
+msgstr "Faharetan'ny fitiliana"
+
+#: lib/mactrack_dashboard.php
+msgid "Table sizes"
+msgstr "Haben'ny tabilao"
+
+#: lib/mactrack_dashboard.php
+msgid "MacWatch activity"
+msgstr "Hetsika MacWatch"
+
+#: lib/mactrack_dashboard.php
+msgid "Vendors"
+msgstr "Ireo mpamatsy"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_arp.php mactrack_view_devices.php mactrack_view_dot1x.php
+#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
+msgid "Site"
+msgstr "Toerana"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "All Statuses"
+msgid "All Sites"
+msgstr "Sata rehetra"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Site"
+msgid "No Site"
+msgstr "Toerana"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "Selected"
+msgstr "Sata voafidy"
+
+#: lib/mactrack_dashboard.php
+#, fuzzy
+#| msgid "Statuses Selected"
+msgid "# Selected"
+msgstr "Sata voafidy"
+
+#: lib/mactrack_dashboard.php
+#, php-format
+msgid "+%s more"
+msgstr ""
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Sites"
+msgstr "Toerana"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_sites.php
+#: mactrack_utilities.php mactrack_view_devices.php mactrack_view_sites.php
+#: setup.php
+msgid "Devices"
+msgstr "Fitaovana"
+
+#: lib/mactrack_dashboard.php
+msgid "Enabled devices"
+msgstr "Fitaovana mavitrika"
+
+#: lib/mactrack_dashboard.php
+msgid "Disabled devices"
+msgstr "Fitaovana tsy mavitrika"
+
+#: lib/mactrack_dashboard.php
+msgid "Device types"
+msgstr "Karazana fitaovana"
+
+#: lib/mactrack_dashboard.php
+msgid "Interfaces tracked"
+msgstr "Fifandraisana arahina maso"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Up"
+msgstr "Mandeha"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_devices.php
+#: mactrack_view_devices.php mactrack_view_interfaces.php
+msgid "Down"
+msgstr "Tsy mandeha"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_view_devices.php
+#: setup.php
+msgid "Unknown"
+msgstr "Tsy fantatra"
+
+#: lib/mactrack_dashboard.php mactrack_devices.php mactrack_view_devices.php
+msgid "Error"
+msgstr "Hadisoana"
+
+#: lib/mactrack_dashboard.php lib/mactrack_functions.php
+#: mactrack_device_types.php mactrack_devices.php mactrack_utilities.php
+#: mactrack_view_devices.php setup.php
+msgid "Disabled"
+msgstr "Tsy mavitrika"
+
+#: lib/mactrack_dashboard.php
+msgid "Active MACs"
+msgstr "MAC mavitrika"
+
+#: lib/mactrack_dashboard.php
+msgid "IP addresses"
+msgstr "Adiresy IP"
+
+#: lib/mactrack_dashboard.php
+msgid "Total ports"
+msgstr "Fitambaran'ny seranana"
+
+#: lib/mactrack_dashboard.php
+msgid "Active ports"
+msgstr "Seranana mavitrika"
+
+#: lib/mactrack_dashboard.php
+msgid "Trunk ports"
+msgstr "Seranana trunk"
+
+#: lib/mactrack_dashboard.php
+msgid "Unique OUI vendors"
+msgstr "Mpamatsy OUI miavaka"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanning frequency"
+msgstr "Matetiky ny fitiliana"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "minutes"
+msgstr "minitra"
+
+#: lib/mactrack_dashboard.php
+msgid "Concurrent processes"
+msgstr "Fomba fiasa miaraka"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanner max runtime"
+msgstr "Faharetana farany indrindra amin'ny mpitily"
+
+#: lib/mactrack_dashboard.php
+msgid "MAC retention"
+msgstr "fitazonana MAC"
+
+#: lib/mactrack_dashboard.php
+msgid "days"
+msgstr "andro"
+
+#: lib/mactrack_dashboard.php
+msgid "IP retention"
+msgstr "Fitahirizana IP"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_utilities.php
+msgid "Enabled"
+msgstr "Mavitrika"
+
+#: lib/mactrack_dashboard.php
+msgid "Reverse DNS"
+msgstr "DNS mivadika"
+
+#: lib/mactrack_dashboard.php
+msgid "Most recent scan"
+msgstr "Fikarohana farany indrindra"
+
+#: lib/mactrack_dashboard.php
+msgid "Average duration"
+msgstr "Faharetana antonony"
+
+#: lib/mactrack_dashboard.php
+msgid "Longest duration"
+msgstr "Faharetana lava indrindra"
+
+#: lib/mactrack_dashboard.php
+msgid "Scanned in last hour"
+msgstr "Voatily tao anatin'ny adiny iray farany"
+
+#: lib/mactrack_dashboard.php
+msgid "Duration"
+msgstr "Faharetana"
+
+#: lib/mactrack_dashboard.php
+msgid "Last scan"
+msgstr "Fitiliana farany"
+
+#: lib/mactrack_dashboard.php
+msgid "Slowest devices"
+msgstr "Fitaovana miadana indrindra"
+
+#: lib/mactrack_dashboard.php
+msgid "No scan runtimes recorded yet."
+msgstr "Tsy mbola misy fotoana fiasan'ny fitiliana voarakitra."
+
+#: lib/mactrack_dashboard.php
+msgid "Rows"
+msgstr "Andalana"
+
+#: lib/mactrack_dashboard.php
+msgid "Size"
+msgstr "Habe"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Table"
+msgstr "Tabilao"
+
+#: lib/mactrack_dashboard.php
+msgid "No table statistics available."
+msgstr "Tsy misy antontan'isan'ny tabilao azo ampiasaina."
+
+#: lib/mactrack_dashboard.php
+msgid "Watched MACs"
+msgstr "Adiresy MAC arahi-maso"
+
+#: lib/mactrack_dashboard.php
+msgid "Discovered"
+msgstr "Hita"
+
+#: lib/mactrack_dashboard.php
+msgid "Last match"
+msgstr "Fifanojoana farany"
+
+#: lib/mactrack_dashboard.php
+msgid "OUI database entries"
+msgstr "Fidirana ao amin'ny angon-drakitra OUI"
+
+#: lib/mactrack_dashboard.php mactrack_device_types.php mactrack_sites.php
+#: mactrack_view_sites.php setup.php
+msgid "Vendor"
+msgstr "Mpamatsy"
+
+#: lib/mactrack_dashboard.php
+msgid "No vendor data available."
+msgstr "Tsy misy angona momba ny mpamokatra azo ampiasaina."
+
+#: lib/mactrack_dashboard.php
+msgid "Show more"
+msgstr "Asehoy bebe kokoa"
+
+#: lib/mactrack_dashboard.php
+msgid "Show less"
+msgstr "Asehoy kely kokoa"
+
+#: lib/mactrack_dashboard.php
+msgid "Open in a dialog"
+msgstr "Sokafy ao anaty boaty fifampiresahana"
+
+#: lib/mactrack_dashboard.php mactrack_utilities.php
+msgid "Refresh"
+msgstr "Havaozy"
+
+#: lib/mactrack_dashboard.php
+msgid "Remove from page"
+msgstr "Esory ao amin'ny pejy"
+
+#: lib/mactrack_dashboard.php
+msgid "Drag to reorder card"
+msgstr "Tariho hanovana ny filaharan'ny karatra"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -209,16 +527,6 @@ msgstr "Tsy misy Kisary fampifandraisana ao amin'ny Cacti"
 msgid "Since Restart"
 msgstr "Hatramin'ny nanombohana indray"
 
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Down"
-msgstr "Tsy mandeha"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_interfaces.php
-msgid "Up"
-msgstr "Mandeha"
-
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Unaliased"
 msgstr "Tsy misy solonanarana"
@@ -234,11 +542,6 @@ msgstr "Tsy noraisina"
 #: lib/mactrack_functions.php mactrack_view_interfaces.php
 msgid "Graphless"
 msgstr "Tsy misy Kisary"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_view_dashboard.php mactrack_view_devices.php setup.php
-msgid "Unknown"
-msgstr "Tsy fantatra"
 
 #: lib/mactrack_functions.php mactrack_view_macs.php
 msgid "Authorized"
@@ -332,12 +635,6 @@ msgstr "Sata: Mandeha, Dingana: %d, Fivoarana: %s, Fotoana fiasana farany: %2.1f
 msgid "Status: Idle, LastRuntime: %2.1f seconds, Processes: %d processes, Devices: %d, Next Run Time: %s"
 msgstr "Sata: Tsy miasa, Fotoana fiasana farany: %2.1f segondra, Dingana: dingana %d, Fitaovana: %d, Fotoana fiasana manaraka: %s"
 
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_utilities.php mactrack_view_dashboard.php mactrack_view_devices.php
-#: setup.php
-msgid "Disabled"
-msgstr "Tsy mavitrika"
-
 #: lib/mactrack_functions.php
 #, php-format
 msgid "Scanning Rate: Every %s"
@@ -354,17 +651,6 @@ msgstr "Tsy hita"
 #: lib/mactrack_functions.php
 msgid "Dashboard"
 msgstr "Takelaka fanaraha-maso"
-
-#: lib/mactrack_functions.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Sites"
-msgstr "Toerana"
-
-#: lib/mactrack_functions.php mactrack_device_types.php mactrack_devices.php
-#: mactrack_sites.php mactrack_utilities.php mactrack_view_dashboard.php
-#: mactrack_view_devices.php mactrack_view_sites.php setup.php
-msgid "Devices"
-msgstr "Fitaovana"
 
 #: lib/mactrack_functions.php mactrack_view_interfaces.php setup.php
 msgid "Interfaces"
@@ -429,12 +715,6 @@ msgstr "Fafao"
 #: mactrack_view_macs.php
 msgid "Export"
 msgstr "Aondrana"
-
-#: lib/mactrack_functions.php mactrack_devices.php mactrack_view_arp.php
-#: mactrack_view_devices.php mactrack_view_dot1x.php
-#: mactrack_view_interfaces.php mactrack_view_ips.php mactrack_view_macs.php
-msgid "Site"
-msgstr "Toerana"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -872,11 +1152,6 @@ msgstr "Manafatra Karazana Fitaovana avy amin'ny Rakitra CSV"
 msgid "Export Device Types to Share with Others"
 msgstr "Aondrana ny karazana Fitaovana hozaraina amin'ny hafa"
 
-#: mactrack_device_types.php mactrack_sites.php mactrack_view_dashboard.php
-#: mactrack_view_sites.php setup.php
-msgid "Vendor"
-msgstr "Mpamatsy"
-
 #: mactrack_device_types.php mactrack_devices.php mactrack_view_arp.php
 #: mactrack_view_devices.php mactrack_view_dot1x.php
 #: mactrack_view_interfaces.php mactrack_view_macs.php setup.php
@@ -887,10 +1162,6 @@ msgstr "Rehetra"
 #: mactrack_view_interfaces.php
 msgid "Type"
 msgstr "Karazana"
-
-#: mactrack_device_types.php mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Enabled"
-msgstr "Mavitrika"
 
 #: mactrack_devices.php
 msgid "Enable"
@@ -1151,10 +1422,6 @@ msgstr "Tsy misy Fitaovana Mactrack"
 #: setup.php
 msgid "None"
 msgstr "Tsy misy"
-
-#: mactrack_devices.php mactrack_view_dashboard.php mactrack_view_devices.php
-msgid "Error"
-msgstr "Hadisoana"
 
 #: mactrack_devices.php mactrack_view_devices.php
 msgid "No Cacti Link"
@@ -1424,10 +1691,6 @@ msgstr "Vokatry ny tahirin-kevitra Mactrack"
 msgid "Mactrack Process Status"
 msgstr "Sata fikarakarana Mactrack"
 
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Refresh"
-msgstr "Havaozy"
-
 #: mactrack_utilities.php
 msgid "Current Process Status"
 msgstr "Sata ankehitriny an'ny dingana"
@@ -1487,10 +1750,6 @@ msgstr "fizotra"
 #: mactrack_utilities.php
 msgid "Maximum Per Device Scan Time:"
 msgstr "Fotoana fitarafana farany ambony isaky ny Fitaovana:"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "minutes"
-msgstr "minitra"
 
 #: mactrack_utilities.php
 msgid "DNS Configuration Information"
@@ -1591,10 +1850,6 @@ msgstr "Tondro"
 #: mactrack_utilities.php
 msgid "Rows (estimate)"
 msgstr "Andalana (tombana)"
-
-#: mactrack_utilities.php mactrack_view_dashboard.php
-msgid "Table"
-msgstr "Tabilao"
 
 #: mactrack_utilities.php
 msgid "Unknown: the database runs on another host"
@@ -1970,190 +2225,6 @@ msgstr "MAC"
 #: mactrack_view_dashboard.php
 msgid "MacTrack - Dashboard"
 msgstr "MacTrack - Solaitra fanaraha-maso"
-
-#: mactrack_view_dashboard.php
-msgid "Inventory"
-msgstr "Fanisana"
-
-#: mactrack_view_dashboard.php
-msgid "Device status"
-msgstr "Satan'ny fitaovana"
-
-#: mactrack_view_dashboard.php
-msgid "Address and port totals"
-msgstr "Fitambaran'ny adiresy sy seranana"
-
-#: mactrack_view_dashboard.php
-msgid "Collection settings"
-msgstr "Fandrindrana ny fanangonana"
-
-#: mactrack_view_dashboard.php
-msgid "Scan runtimes"
-msgstr "Faharetan'ny fitiliana"
-
-#: mactrack_view_dashboard.php
-msgid "Table sizes"
-msgstr "Haben'ny tabilao"
-
-#: mactrack_view_dashboard.php
-msgid "MacWatch activity"
-msgstr "Hetsika MacWatch"
-
-#: mactrack_view_dashboard.php
-msgid "Vendors"
-msgstr "Ireo mpamatsy"
-
-#: mactrack_view_dashboard.php
-msgid "Enabled devices"
-msgstr "Fitaovana mavitrika"
-
-#: mactrack_view_dashboard.php
-msgid "Disabled devices"
-msgstr "Fitaovana tsy mavitrika"
-
-#: mactrack_view_dashboard.php
-msgid "Device types"
-msgstr "Karazana fitaovana"
-
-#: mactrack_view_dashboard.php
-msgid "Interfaces tracked"
-msgstr "Fifandraisana arahina maso"
-
-#: mactrack_view_dashboard.php
-msgid "Active MACs"
-msgstr "MAC mavitrika"
-
-#: mactrack_view_dashboard.php
-msgid "IP addresses"
-msgstr "Adiresy IP"
-
-#: mactrack_view_dashboard.php
-msgid "Total ports"
-msgstr "Fitambaran'ny seranana"
-
-#: mactrack_view_dashboard.php
-msgid "Active ports"
-msgstr "Seranana mavitrika"
-
-#: mactrack_view_dashboard.php
-msgid "Trunk ports"
-msgstr "Seranana trunk"
-
-#: mactrack_view_dashboard.php
-msgid "Unique OUI vendors"
-msgstr "Mpamatsy OUI miavaka"
-
-#: mactrack_view_dashboard.php
-msgid "Scanning frequency"
-msgstr "Matetiky ny fitiliana"
-
-#: mactrack_view_dashboard.php
-msgid "Concurrent processes"
-msgstr "Fomba fiasa miaraka"
-
-#: mactrack_view_dashboard.php
-msgid "Scanner max runtime"
-msgstr "Faharetana farany indrindra amin'ny mpitily"
-
-#: mactrack_view_dashboard.php
-msgid "MAC retention"
-msgstr "fitazonana MAC"
-
-#: mactrack_view_dashboard.php
-msgid "days"
-msgstr "andro"
-
-#: mactrack_view_dashboard.php
-msgid "IP retention"
-msgstr "Fitahirizana IP"
-
-#: mactrack_view_dashboard.php
-msgid "Reverse DNS"
-msgstr "DNS mivadika"
-
-#: mactrack_view_dashboard.php
-msgid "Most recent scan"
-msgstr "Fikarohana farany indrindra"
-
-#: mactrack_view_dashboard.php
-msgid "Average duration"
-msgstr "Faharetana antonony"
-
-#: mactrack_view_dashboard.php
-msgid "Longest duration"
-msgstr "Faharetana lava indrindra"
-
-#: mactrack_view_dashboard.php
-msgid "Scanned in last hour"
-msgstr "Voatily tao anatin'ny adiny iray farany"
-
-#: mactrack_view_dashboard.php
-msgid "Duration"
-msgstr "Faharetana"
-
-#: mactrack_view_dashboard.php
-msgid "Last scan"
-msgstr "Fitiliana farany"
-
-#: mactrack_view_dashboard.php
-msgid "Slowest devices"
-msgstr "Fitaovana miadana indrindra"
-
-#: mactrack_view_dashboard.php
-msgid "No scan runtimes recorded yet."
-msgstr "Tsy mbola misy fotoana fiasan'ny fitiliana voarakitra."
-
-#: mactrack_view_dashboard.php
-msgid "Rows"
-msgstr "Andalana"
-
-#: mactrack_view_dashboard.php
-msgid "Size"
-msgstr "Habe"
-
-#: mactrack_view_dashboard.php
-msgid "No table statistics available."
-msgstr "Tsy misy antontan'isan'ny tabilao azo ampiasaina."
-
-#: mactrack_view_dashboard.php
-msgid "Watched MACs"
-msgstr "Adiresy MAC arahi-maso"
-
-#: mactrack_view_dashboard.php
-msgid "Discovered"
-msgstr "Hita"
-
-#: mactrack_view_dashboard.php
-msgid "Last match"
-msgstr "Fifanojoana farany"
-
-#: mactrack_view_dashboard.php
-msgid "OUI database entries"
-msgstr "Fidirana ao amin'ny angon-drakitra OUI"
-
-#: mactrack_view_dashboard.php
-msgid "No vendor data available."
-msgstr "Tsy misy angona momba ny mpamokatra azo ampiasaina."
-
-#: mactrack_view_dashboard.php
-msgid "Show more"
-msgstr "Asehoy bebe kokoa"
-
-#: mactrack_view_dashboard.php
-msgid "Show less"
-msgstr "Asehoy kely kokoa"
-
-#: mactrack_view_dashboard.php
-msgid "Open in a dialog"
-msgstr "Sokafy ao anaty boaty fifampiresahana"
-
-#: mactrack_view_dashboard.php
-msgid "Remove from page"
-msgstr "Esory ao amin'ny pejy"
-
-#: mactrack_view_dashboard.php
-msgid "Drag to reorder card"
-msgstr "Tariho hanovana ny filaharan'ny karatra"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
