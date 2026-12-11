@@ -204,7 +204,7 @@ describe('sync', function () {
 
 		$panels = mactrack_intropage_panels();
 
-		expect(mactrack_intropage_hash($panels))->toBe(sha1(json_encode($panels) . plugin_mactrack_version()['version']));
+		expect(mactrack_intropage_hash($panels))->toBe(hash('sha256', json_encode($panels) . plugin_mactrack_version()['version']));
 	});
 });
 

@@ -24,10 +24,11 @@ if (!function_exists('set_user_setting')) {
 	 *
 	 * @param string $name  Setting name.
 	 * @param mixed  $value Value to store.
+	 * @param int    $user  User id; accepted so calls match core's signature.
 	 *
 	 * @return void
 	 */
-	function set_user_setting($name, $value) {
+	function set_user_setting($name, $value, $user = -1) {
 		$GLOBALS['__test_user_settings'][$name] = $value;
 	}
 }

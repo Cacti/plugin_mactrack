@@ -105,7 +105,7 @@ function mactrack_intropage_site_var_type(): string {
  * @return string
  */
 function mactrack_intropage_hash(array $panels): string {
-	return sha1((string) json_encode($panels) . mactrack_intropage_version());
+	return hash('sha256', (string) json_encode($panels) . mactrack_intropage_version());
 }
 
 /**
