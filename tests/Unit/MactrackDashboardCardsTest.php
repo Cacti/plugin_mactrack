@@ -146,7 +146,7 @@ describe('site filter request and markup', function () {
 		expect($GLOBALS['__test_user_settings'])->toBe([]);
 	});
 
-	it('renders a multi-select with No Site and every Cacti site, marking the selection', function () {
+	it('renders All Sites first, then No Site and every Cacti site, marking the selection', function () {
 		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'FROM sites', [
 			['id' => '3', 'name' => 'Branch <A>'],
 			['id' => '7', 'name' => 'HQ'],
@@ -154,11 +154,39 @@ describe('site filter request and markup', function () {
 
 		$html = mactrack_dashboard_site_filter([0, 7]);
 
-		expect($html)->toContain('<select id="site" class="mactrackSiteFilter" multiple');
-		expect($html)->toContain('data-none-text="All Sites"');
-		expect($html)->toContain('<option value="0" selected>No Site</option>');
-		expect($html)->toContain('<option value="3">Branch &lt;A&gt;</option>');
-		expect($html)->toContain('<option value="7" selected>HQ</option>');
+		expect($html)->toContain('<select id="site" class="mactrackSiteFilter ' . mactrack_dashboard_site_widget_class() . '" multiple');
+		expect($html)->toContain('data-select-all-value="-1" data-select-all-text="All Sites"');
+		expect($html)->toContain('<option value="-1">All Sites</option><option value="0" selected>No Site</option><option value="3">Branch &lt;A&gt;</option><option value="7" selected>HQ</option></select>');
+	});
+
+	it('selects only All Sites when no site is selected', function () {
+		$html = mactrack_dashboard_site_filter([]);
+
+		expect($html)->toContain('<option value="-1" selected>All Sites</option><option value="0">No Site</option></select>');
+	});
+
+	it('uses Cacti core select2 when the core ships it, otherwise jquery.multiselect', function () {
+		$saved = $GLOBALS['config']['base_path'];
+		$root  = sys_get_temp_dir() . '/mactrack_select2_' . getmypid();
+
+		mkdir($root . '/include/js', 0777, true);
+
+		$GLOBALS['config']['base_path'] = $root;
+		$without                        = mactrack_dashboard_site_widget_class();
+
+		touch($root . '/include/js/select2.js');
+
+		$with = mactrack_dashboard_site_widget_class();
+
+		$GLOBALS['config']['base_path'] = $saved;
+
+		unlink($root . '/include/js/select2.js');
+		rmdir($root . '/include/js');
+		rmdir($root . '/include');
+		rmdir($root);
+
+		expect($without)->toBe('multiselect');
+		expect($with)->toBe('select2-multi-count');
 	});
 
 	it('lists no sites when the query fails', function () {

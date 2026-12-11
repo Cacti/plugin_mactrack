@@ -163,21 +163,40 @@ function mactrack_dashboard_requested_sites(): array {
 }
 
 /**
- * Renders the dashboard's multi-select Cacti Site filter. No selection means
- * All Sites; js/mactrack_dashboard.js enhances it with jquery.multiselect.
+ * The widget class for the Site filter: Cacti core's select2 "N selected"
+ * multi-select (select2-multi-count, initialized by core layout.js) when the
+ * core ships select2, otherwise jquery.multiselect.
  *
- * @param int[] $selected Normalized site ids currently selected.
+ * @return string select2-multi-count or multiselect.
+ *
+ * @global array $config Cacti global configuration array; used for base_path.
+ */
+function mactrack_dashboard_site_widget_class(): string {
+	global $config;
+
+	return file_exists($config['base_path'] . '/include/js/select2.js') ? 'select2-multi-count' : 'multiselect';
+}
+
+/**
+ * Renders the dashboard's multi-select Cacti Site filter: All Sites (-1)
+ * first, then No Site (0) and every Cacti site. All Sites is selected when no
+ * site is; js/mactrack_dashboard.js keeps it exclusive of the other options.
+ *
+ * @param int[] $selected Normalized site ids currently selected; [] means All Sites.
  *
  * @return string The label and select markup.
  */
 function mactrack_dashboard_site_filter(array $selected): string {
 	$html = '<label class="ccToolbarLabel" for="site">' . __esc('Site', 'mactrack') . '</label>'
-		. '<select id="site" class="mactrackSiteFilter" multiple'
-		. ' data-none-text="' . __esc('All Sites', 'mactrack') . '"'
-		. ' data-selected-text="' . __esc('# Selected', 'mactrack') . '"'
-		. ' data-check-all-text="' . __esc('Check All', 'mactrack') . '"'
-		. ' data-uncheck-all-text="' . __esc('Uncheck All', 'mactrack') . '">';
+		. '<select id="site" class="mactrackSiteFilter ' . mactrack_dashboard_site_widget_class() . '" multiple'
+		. ' data-select-all-value="-1"'
+		. ' data-select-all-text="' . __esc('All Sites', 'mactrack') . '"'
+		. ' data-select-zero-value="0"'
+		. ' data-select-zero-text="' . __esc('No Site', 'mactrack') . '"'
+		. ' data-select-count-text="' . __esc('Selected', 'mactrack') . '"'
+		. ' data-selected-text="' . __esc('# Selected', 'mactrack') . '">';
 
+	$html .= '<option value="-1"' . (cacti_sizeof($selected) ? '' : ' selected') . '>' . __esc('All Sites', 'mactrack') . '</option>';
 	$html .= '<option value="0"' . (in_array(0, $selected, true) ? ' selected' : '') . '>' . __esc('No Site', 'mactrack') . '</option>';
 
 	foreach (mactrack_dashboard_sites() as $site) {

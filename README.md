@@ -144,7 +144,12 @@ The MacTrack Dashboard has a multi-select Site filter for Cacti sites (not
 MacTrack sites).  A MacTrack device belongs to the Cacti site of the Cacti
 device it is linked to (`mac_track_devices.host_id`); devices that are not
 linked to a Cacti device, or whose Cacti device has no site, fall under
-No Site.  The filter is remembered per user.  Collection settings, Scan
+No Site.  The filter lists All Sites first, then No Site and every Cacti
+site.  All Sites cannot be combined with other options: choosing it clears the
+sites, choosing a site clears it, and clearing every site selects All Sites
+again.  On Cacti versions that ship select2, the filter is Cacti's own
+"N Selected" multi-select; on older versions it uses jquery.multiselect.  The
+filter is remembered per user.  Collection settings, Scan
 runtimes, Table sizes and MacWatch activity are global and ignore it.
 
 Site-aware panels declare a `site` request variable (`type` `numeric_list`

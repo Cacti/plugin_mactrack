@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti 5.2\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-11 12:08-0500\n"
+"POT-Creation-Date: 2026-12-11 12:23-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Cacti Developers <developers@cacti.net>>\n"
 "Language-Team: Cacti Developers <developers@cacti.net>\n"
@@ -185,19 +185,15 @@ msgid "All Sites"
 msgstr ""
 
 #: lib/mactrack_dashboard.php
-msgid "# Selected"
-msgstr ""
-
-#: lib/mactrack_dashboard.php
-msgid "Check All"
-msgstr ""
-
-#: lib/mactrack_dashboard.php
-msgid "Uncheck All"
-msgstr ""
-
-#: lib/mactrack_dashboard.php
 msgid "No Site"
+msgstr ""
+
+#: lib/mactrack_dashboard.php
+msgid "Selected"
+msgstr ""
+
+#: lib/mactrack_dashboard.php
+msgid "# Selected"
 msgstr ""
 
 #: lib/mactrack_dashboard.php
