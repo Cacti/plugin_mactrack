@@ -128,7 +128,7 @@ it('stores standard ARP rows whose MAC or IP walk missed the entry', function ()
 
 	get_netscreen_arp_table('site', $this->device);
 
-	$rows = array_filter($GLOBALS['__test_db_calls'], fn ($call) => strpos($call['sql'], 'REPLACE INTO mac_track_ips') !== false);
+	$rows = array_filter($GLOBALS['__test_db_calls'], fn ($call) => strpos($call['sql'], 'INSERT INTO mac_track_ips') !== false);
 
 	expect(array_map(fn ($call) => [$call['params'][5], $call['params'][6]], array_values($rows)))->toBe([
 		['000000000001', ''],

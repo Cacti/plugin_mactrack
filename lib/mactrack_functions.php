@@ -653,9 +653,9 @@ function get_standard_arp_table($site, &$device): void {
 					$scan_date);
 			}
 
-			db_execute_prepared('REPLACE INTO mac_track_ips
+			db_execute_prepared('INSERT INTO mac_track_ips
 				(site_id, device_id, hostname, device_name, port_number, mac_address, ip_address, scan_date)
-				VALUES ' . implode(', ', $rows),
+				VALUES ' . implode(', ', $rows) . ' ' . mactrack_ips_on_duplicate(),
 				$params);
 		}
 	}
@@ -3185,6 +3185,109 @@ function db_check_for_ip($mac_address, $site_id = null) {
 }
 
 /**
+ * Returns the ON DUPLICATE KEY UPDATE clause for the scanners' ARP writes
+ * to mac_track_ips. A device rescan reuses the scan date, so a row can
+ * already exist; it takes the new device and port as REPLACE did, but
+ * keeps the host name the resolver stored, which the scanners do not know.
+ *
+ * @return string
+ */
+function mactrack_ips_on_duplicate(): string {
+	return 'ON DUPLICATE KEY UPDATE device_id = VALUES(device_id), hostname = VALUES(hostname),
+		device_name = VALUES(device_name), port_number = VALUES(port_number)';
+}
+
+/**
+ * Copies the host names resolved for a scan's switch ports onto the ARP
+ * rows of the same scan, which the IP Addresses view shows. The resolver
+ * only names the port rows, so without this the ARP rows of the router
+ * that reported them never get a name. A row that already has one keeps it.
+ *
+ * @param string $scan_date The scan the rows belong to.
+ * @param int    $site_id   The scanned site, or 0 for all sites.
+ *
+ * @return void
+ */
+function mactrack_ips_copy_hostnames(string $scan_date, int $site_id = 0): void {
+	$sql_where  = '';
+	$sql_params = [$scan_date];
+
+	if ($site_id > 0) {
+		$sql_where    = 'AND mti.site_id = ?';
+		$sql_params[] = $site_id;
+	}
+
+	db_execute_prepared("UPDATE mac_track_ips AS mti
+		INNER JOIN mac_track_temp_ports AS mttp
+		ON mttp.scan_date = mti.scan_date
+		AND mttp.site_id = mti.site_id
+		AND mttp.mac_address = mti.mac_address
+		AND mttp.ip_address = mti.ip_address
+		SET mti.dns_hostname = mttp.dns_hostname
+		WHERE mti.scan_date = ?
+		AND (mti.dns_hostname = '' OR mti.dns_hostname IS NULL)
+		AND mttp.dns_hostname != ''
+		$sql_where",
+		$sql_params);
+}
+
+/**
+ * Returns the addresses of a scan's ARP rows that still have no host name.
+ *
+ * @param string $scan_date The scan the rows belong to.
+ * @param int    $site_id   The scanned site, or 0 for all sites.
+ *
+ * @return array<string> The distinct IP addresses.
+ */
+function mactrack_ips_unresolved(string $scan_date, int $site_id = 0): array {
+	$sql_where  = '';
+	$sql_params = [$scan_date];
+
+	if ($site_id > 0) {
+		$sql_where    = 'AND site_id = ?';
+		$sql_params[] = $site_id;
+	}
+
+	$rows = db_fetch_assoc_prepared("SELECT DISTINCT ip_address
+		FROM mac_track_ips
+		WHERE scan_date = ?
+		AND ip_address != ''
+		AND (dns_hostname = '' OR dns_hostname IS NULL)
+		$sql_where",
+		$sql_params);
+
+	return cacti_sizeof($rows) ? array_column($rows, 'ip_address') : [];
+}
+
+/**
+ * Stores the host name of an address on the scan's ARP rows that have none.
+ *
+ * @param string $scan_date    The scan the rows belong to.
+ * @param string $ip_address   The resolved address.
+ * @param string $dns_hostname Its host name, or the address when it did not resolve.
+ * @param int    $site_id      The scanned site, or 0 for all sites.
+ *
+ * @return void
+ */
+function mactrack_ips_store_hostname(string $scan_date, string $ip_address, string $dns_hostname, int $site_id = 0): void {
+	$sql_where  = '';
+	$sql_params = [$dns_hostname, $scan_date, $ip_address];
+
+	if ($site_id > 0) {
+		$sql_where    = 'AND site_id = ?';
+		$sql_params[] = $site_id;
+	}
+
+	db_execute_prepared("UPDATE mac_track_ips
+		SET dns_hostname = ?
+		WHERE scan_date = ?
+		AND ip_address = ?
+		AND (dns_hostname = '' OR dns_hostname IS NULL)
+		$sql_where",
+		$sql_params);
+}
+
+/**
  * Runs a DELETE in batches until a batch comes back short, so a large
  * backlog (tens of millions of rows the first time retention works) never
  * becomes one transaction that holds locks, undo and replica lag for hours.
@@ -4192,10 +4295,10 @@ function get_netscreen_arp_table($site, &$device): void {
 	// output details to database
 	if (cacti_sizeof($atEntries)) {
 		foreach ($atEntries as $atEntry) {
-			db_execute_prepared('REPLACE INTO mac_track_ips
+			db_execute_prepared('INSERT INTO mac_track_ips
 				(site_id,device_id,hostname,device_name,port_number,
 				mac_address,ip_address,scan_date)
-				VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+				VALUES (?, ?, ?, ?, ?, ?, ?, ?) ' . mactrack_ips_on_duplicate(),
 				[
 					$device['site_id'],
 					$device['device_id'],

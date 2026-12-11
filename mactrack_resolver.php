@@ -209,6 +209,10 @@ while (1) {
 
 	if (cacti_sizeof($unresolved_ips) == 0) {
 		if (mactrack_resolver_idle_stop($poller_running, cacti_sizeof($unresolved_ips))) {
+			$deadline = mactrack_resolver_arp_deadline($start, (int) $max_script_runtime, (int) $max_run_duration, (int) read_config_option('poller_interval'));
+
+			mactrack_resolver_resolve_ips($resolver, $use_resolver, (int) $site_id, $deadline);
+
 			mactrack_debug('Terminating DNS resolving, nothing to do');
 
 			break;
@@ -334,4 +338,72 @@ function display_help(): void {
  */
 function mactrack_resolver_idle_stop(bool $poller_running, int $unresolved): bool {
 	return !$poller_running && $unresolved === 0;
+}
+
+/**
+ * When the ARP lookups must stop. The poller waits for the resolver only
+ * until its own run limit, which the resolver shares but reaches later
+ * because it starts after the poller, so one poller interval is kept in
+ * hand and the scanner limit still applies when it is shorter.
+ *
+ * @param int $start              Unix time the resolver started.
+ * @param int $max_script_runtime The scanner limit, in seconds.
+ * @param int $max_run_duration   The poller's run limit, in seconds.
+ * @param int $poller_interval    The Cacti poller interval, in seconds.
+ *
+ * @return int Unix time after which no further lookup starts.
+ */
+function mactrack_resolver_arp_deadline(int $start, int $max_script_runtime, int $max_run_duration, int $poller_interval): int {
+	return $start + max(0, min($max_script_runtime, $max_run_duration - $poller_interval));
+}
+
+/**
+ * Names the scan's ARP rows, which the IP Addresses view shows. Runs once
+ * the scanners are done and every port is resolved: the port names are
+ * copied first, so only addresses no switch port carried, such as routed
+ * hosts and the router's own interfaces, are looked up.
+ *
+ * @param mixed         $resolver        The Net_DNS2 resolver, or false.
+ * @param bool          $use_resolver    Whether to query the configured name servers.
+ * @param int           $site_id         The scanned site, or 0 for all sites.
+ * @param int           $deadline        Unix time after which no further lookup starts.
+ * @param callable|null $system_resolver The fallback lookup, gethostbyaddr by default.
+ *
+ * @return int The number of addresses looked up.
+ */
+function mactrack_resolver_resolve_ips($resolver, bool $use_resolver, int $site_id, int $deadline, $system_resolver = null): int {
+	$scan_date = (string) read_config_option('mt_scan_date', true);
+
+	if ($scan_date === '') {
+		return 0;
+	}
+
+	mactrack_ips_copy_hostnames($scan_date, $site_id);
+
+	$ip_addresses = mactrack_ips_unresolved($scan_date, $site_id);
+	$looked_up    = 0;
+
+	if (cacti_sizeof($ip_addresses)) {
+		mactrack_debug(cacti_sizeof($ip_addresses) . ' ARP IP\'s require resolving');
+	}
+
+	foreach ($ip_addresses as $ip_address) {
+		if (time() > $deadline) {
+			mactrack_debug('Time limit reached, ' . (cacti_sizeof($ip_addresses) - $looked_up) . ' ARP IP\'s left unresolved');
+
+			break;
+		}
+
+		$dns_hostname = mactrack_resolve_hostname($resolver, $use_resolver, $ip_address, $system_resolver);
+
+		if ($dns_hostname === $ip_address) {
+			mactrack_debug('Unable to resolve IP Address: ' . $ip_address);
+		}
+
+		mactrack_ips_store_hostname($scan_date, $ip_address, $dns_hostname, $site_id);
+
+		$looked_up++;
+	}
+
+	return $looked_up;
 }

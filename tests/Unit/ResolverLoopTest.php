@@ -64,3 +64,71 @@ it('writes only the host name, by primary key', function () {
 	expect($this->flat)->not->toContain('vendor_mac = VALUES(vendor_mac)');
 	expect($this->flat)->not->toContain('INSERT INTO mac_track_temp_ports');
 });
+
+it('names the ARP rows before it stops, within the poller\'s window', function () {
+	expect($this->flat)->toContain('if (mactrack_resolver_idle_stop($poller_running, cacti_sizeof($unresolved_ips))) { $deadline = mactrack_resolver_arp_deadline($start, (int) $max_script_runtime, (int) $max_run_duration, (int) read_config_option(\'poller_interval\')); mactrack_resolver_resolve_ips($resolver, $use_resolver, (int) $site_id, $deadline);');
+});
+
+it('stops the ARP lookups an interval before the poller stops waiting', function (int $script, int $run, int $interval, int $deadline) {
+	mactrack_test_load_function('mactrack_resolver.php', 'mactrack_resolver_arp_deadline');
+
+	expect(mactrack_resolver_arp_deadline(1000, $script, $run, $interval))->toBe($deadline);
+})->with([
+	'15 minute scans on a 5 minute poller' => [1200, 720, 300, 1420],
+	'scanner limit is shorter'             => [300, 3270, 300, 1300],
+	'no room left'                         => [1200, 200, 300, 1000],
+]);
+
+describe('mactrack_resolver_resolve_ips', function () {
+	beforeEach(function () {
+		mactrack_test_load(dirname(__DIR__, 2) . '/lib/mactrack_functions.php');
+		require_once dirname(__DIR__, 2) . '/lib/mactrack_dns_resolution.php';
+		mactrack_test_load_function('mactrack_resolver.php', 'mactrack_resolver_resolve_ips');
+
+		$GLOBALS['__test_db_calls']       = [];
+		$GLOBALS['__test_next_returns']   = [];
+		$GLOBALS['__test_config_options'] = ['mt_scan_date' => '2026-12-11 06:00:00'];
+
+		$this->lookup = fn (string $ip) => $ip === '10.0.0.1' ? 'core-vlan10.example.net' : false;
+	});
+
+	it('copies the port names, then looks up only the addresses still unnamed', function () {
+		mactrack_test_queue_return('db_fetch_assoc_prepared', [['ip_address' => '10.0.0.1'], ['ip_address' => '10.0.0.2']]);
+
+		expect(mactrack_resolver_resolve_ips(false, false, 3, time() + 60, $this->lookup))->toBe(2);
+
+		$calls = mt_resolver_db_calls();
+
+		expect($calls)->toHaveCount(4);
+		expect($calls[0]['sql'])->toContain('INNER JOIN mac_track_temp_ports');
+		expect($calls[0]['params'])->toBe(['2026-12-11 06:00:00', 3]);
+		expect($calls[1]['fn'])->toBe('db_fetch_assoc_prepared');
+		expect(array_column(array_slice($calls, 2), 'params'))->toBe([
+			['core-vlan10.example.net', '2026-12-11 06:00:00', '10.0.0.1', 3],
+			['10.0.0.2', '2026-12-11 06:00:00', '10.0.0.2', 3],
+		]);
+	});
+
+	it('starts no lookup past the deadline', function () {
+		mactrack_test_queue_return('db_fetch_assoc_prepared', [['ip_address' => '10.0.0.1']]);
+
+		expect(mactrack_resolver_resolve_ips(false, false, 0, time() - 1, $this->lookup))->toBe(0);
+		expect(array_column(mt_resolver_db_calls(), 'fn'))->toBe(['db_execute_prepared', 'db_fetch_assoc_prepared']);
+	});
+
+	it('does nothing before any scan has run', function () {
+		$GLOBALS['__test_config_options'] = ['mt_scan_date' => ''];
+
+		expect(mactrack_resolver_resolve_ips(false, false, 0, time() + 60, $this->lookup))->toBe(0);
+		expect(mt_resolver_db_calls())->toBe([]);
+	});
+});
+
+/**
+ * The recorded database calls, without the log lines mactrack_debug() adds.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function mt_resolver_db_calls(): array {
+	return array_values(array_filter($GLOBALS['__test_db_calls'], fn (array $call) => str_starts_with($call['fn'], 'db_')));
+}

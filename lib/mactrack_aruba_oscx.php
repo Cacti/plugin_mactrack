@@ -524,9 +524,9 @@ function get_aruba_oscx_arp_table($site, &$device): void {
 		}
 
 		if (cacti_sizeof($sql)) {
-			db_execute_prepared('REPLACE INTO mac_track_ips
+			db_execute_prepared('INSERT INTO mac_track_ips
 				(site_id, device_id, hostname, device_name, port_number, mac_address,ip_address,scan_date)
-				VALUES ' . implode(', ', $sql), $params);
+				VALUES ' . implode(', ', $sql) . ' ' . mactrack_ips_on_duplicate(), $params);
 		}
 	}
 

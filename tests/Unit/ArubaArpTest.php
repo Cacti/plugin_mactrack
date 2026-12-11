@@ -56,7 +56,7 @@ it('joins ARP entries to ports in the stored MAC form, IPv4 only', function () {
 
 	get_aruba_oscx_arp_table([], $device);
 
-	$writes = array_values(array_filter($GLOBALS['__test_db_calls'], fn ($c) => strpos($c['sql'], 'REPLACE INTO mac_track_ips') !== false));
+	$writes = array_values(array_filter($GLOBALS['__test_db_calls'], fn ($c) => strpos($c['sql'], 'INSERT INTO mac_track_ips') !== false));
 
 	expect($writes)->toHaveCount(1);
 	expect($writes[0]['params'])->toBe([1, 1, '192.0.2.1', 'sw1', '28', '4CAEA3645ACB', '192.168.199.95', '2026-11-12 00:00:00']);

@@ -760,10 +760,10 @@ function get_cisco_dhcpsnooping_table($site, &$device): void {
 	if (cacti_sizeof($cdsBindingEntries)) {
 		foreach ($cdsBindingEntries as $cdsBindingEntry) {
 			if ($cdsBindingEntry['cdsBindingsIpAddress'] != '') { // It's acceptable to have IPs without a MAC (meaning that MAC is not present but DHCP entry is still present) here but not the other way around.
-				db_execute_prepared('REPLACE INTO mac_track_ips
+				db_execute_prepared('INSERT INTO mac_track_ips
 					(site_id,device_id,hostname,device_name,port_number,
 					mac_address,ip_address,scan_date)
-					VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+					VALUES (?, ?, ?, ?, ?, ?, ?, ?) ' . mactrack_ips_on_duplicate(),
 					[
 						$device['site_id'],
 						$device['device_id'],
