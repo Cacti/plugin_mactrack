@@ -185,13 +185,13 @@ function mactrack_intropage_sync(bool $force = false): void {
 			if (isset($previous['enabled'])) {
 				$panel['enabled'] = (bool) $previous['enabled'];
 			}
-
-			if (isset($previous['level']) && (int) $previous['level'] !== (int) $panel['level']) {
-				mactrack_intropage_drop_shared_data($panel['panel_id']);
-			}
 		}
 
 		$result = intropage_register_panel($panel);
+
+		if ($result === true && is_array($previous) && (int) ($previous['level'] ?? 0) === 0 && (int) $panel['level'] !== 0) {
+			mactrack_intropage_migrate_system_rows($panel['panel_id']);
+		}
 
 		if ($result !== true) {
 			$ok = false;
@@ -214,36 +214,100 @@ function mactrack_intropage_sync(bool $force = false): void {
 }
 
 /**
- * Deletes the shared (user 0) result of a panel that was registered at
- * another level, and its dashboard placements. Intropage keeps that row when
- * a panel is re-registered as PANEL_USER, so it would keep serving the old
- * fleet-wide data without the realm check.
+ * Moves a former system panel to per-user results. Intropage keeps the shared
+ * user 0 result row when a panel is re-registered as PANEL_USER, so it would
+ * go on serving every viewer the old unchecked render, but users' dashboards
+ * place the panel by that row's id. Each user placing it gets a result row of
+ * their own (reused when it exists), due at once so the poller fills it
+ * through the realm-checked update; their placements move to it keeping their
+ * order and height; then the shared row and its cached renders go. A second
+ * run finds no shared row and does nothing.
  *
  * @param string $panel_id The panel id.
  *
  * @return void
  */
-function mactrack_intropage_drop_shared_data(string $panel_id): void {
-	$rows = db_fetch_assoc_prepared('SELECT id
+function mactrack_intropage_migrate_system_rows(string $panel_id): void {
+	if (!db_table_exists('plugin_intropage_panel_data') || !db_table_exists('plugin_intropage_panel_dashboard')) {
+		return;
+	}
+
+	$shared = db_fetch_assoc_prepared('SELECT *
 		FROM plugin_intropage_panel_data
 		WHERE panel_id = ?
 		AND user_id = 0',
 		[$panel_id]);
 
-	$ids = array_map('intval', array_column(is_array($rows) ? $rows : [], 'id'));
+	$shared = is_array($shared) ? $shared : [];
 
-	if (cacti_sizeof($ids)) {
-		db_execute_prepared('DELETE FROM plugin_intropage_panel_dashboard
-			WHERE panel_id IN (' . implode(', ', array_fill(0, cacti_sizeof($ids), '?')) . ')',
-			$ids);
+	if (!cacti_sizeof($shared)) {
+		return;
 	}
 
-	db_execute_prepared('DELETE FROM plugin_intropage_panel_data
+	$own = db_fetch_assoc_prepared('SELECT id, user_id
+		FROM plugin_intropage_panel_data
 		WHERE panel_id = ?
-		AND user_id = 0',
+		AND user_id > 0',
 		[$panel_id]);
-}
 
+	$own      = array_column(is_array($own) ? $own : [], 'id', 'user_id');
+	$optional = array_values(array_filter(['trend_interval', 'height'], function ($column) {
+		return db_column_exists('plugin_intropage_panel_data', $column);
+	}));
+	$cache    = db_table_exists('plugin_intropage_panel_render_cache');
+
+	foreach ($shared as $row) {
+		$users = db_fetch_assoc_prepared('SELECT DISTINCT user_id
+			FROM plugin_intropage_panel_dashboard
+			WHERE panel_id = ?
+			AND user_id > 0',
+			[$row['id']]);
+
+		foreach (is_array($users) ? $users : [] as $user) {
+			$user_id = (int) $user['user_id'];
+
+			if (!isset($own[$user_id])) {
+				$refresh = (int) ($row['refresh_interval'] ?? 300);
+				$columns = array_merge(['panel_id', 'user_id', 'data', 'priority', 'alarm', 'refresh_interval'], $optional);
+				$params  = [$panel_id, $user_id, '', (int) ($row['priority'] ?? 0), 'grey', $refresh];
+
+				foreach ($optional as $column) {
+					$params[] = $row[$column] ?? ($column === 'height' ? 'normal' : 0);
+				}
+
+				$params[] = $refresh + 1;
+
+				db_execute_prepared('INSERT INTO plugin_intropage_panel_data
+					(' . implode(', ', $columns) . ', last_update)
+					VALUES (' . implode(', ', array_fill(0, cacti_sizeof($columns), '?')) . ', DATE_SUB(NOW(), INTERVAL ? SECOND))',
+					$params);
+
+				$own[$user_id] = (int) db_fetch_insert_id();
+			}
+
+			// IGNORE: the user may already place their own row on that dashboard.
+			db_execute_prepared('UPDATE IGNORE plugin_intropage_panel_dashboard
+				SET panel_id = ?
+				WHERE panel_id = ?
+				AND user_id = ?',
+				[$own[$user_id], $row['id'], $user_id]);
+		}
+
+		db_execute_prepared('DELETE FROM plugin_intropage_panel_dashboard
+			WHERE panel_id = ?',
+			[$row['id']]);
+
+		if ($cache) {
+			db_execute_prepared('DELETE FROM plugin_intropage_panel_render_cache
+				WHERE panel_data_id = ?',
+				[$row['id']]);
+		}
+
+		db_execute_prepared('DELETE FROM plugin_intropage_panel_data
+			WHERE id = ?',
+			[$row['id']]);
+	}
+}
 /**
  * Whether a user holds the Mactrack Viewer realm (the realm that protects
  * mactrack_view_dashboard.php), directly or through a user group. Works

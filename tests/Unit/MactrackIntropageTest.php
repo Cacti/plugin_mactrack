@@ -199,40 +199,65 @@ describe('sync', function () {
 		expect($GLOBALS['__test_config_options']['mactrack_intropage_sync'])->toBe(mactrack_intropage_hash(mactrack_intropage_panels()));
 	});
 
-	it('drops the shared user 0 result and its placements when a panel changes level', function () {
-		$GLOBALS['__test_intropage']['existing'] = array_map(function ($row) {
-			return $row + ['level' => 0, 'enabled' => 1];
-		}, mactrack_intropage_test_existing());
+	it('moves placements of a former system panel onto per-user rows and drops the shared row', function ($cache) {
+		$GLOBALS['__test_intropage']['existing'] = [['panel_id' => 'mactrack_fleet_inventory', 'level' => 0, 'enabled' => 1]];
 
-		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'FROM plugin_intropage_panel_data', [['id' => '41'], ['id' => '42']]);
+		mactrack_test_queue_return_for('db_table_exists', 'plugin_intropage_panel_render_cache', $cache);
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'SELECT * FROM plugin_intropage_panel_data', [
+			['id' => '41', 'panel_id' => 'mactrack_fleet_inventory', 'user_id' => '0', 'priority' => '3', 'refresh_interval' => '300', 'trend_interval' => '0', 'height' => 'double'],
+		]);
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'SELECT id, user_id', [['id' => '77', 'user_id' => '6']]);
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'SELECT DISTINCT user_id', [['user_id' => '5'], ['user_id' => '6']]);
+		mactrack_test_queue_return('db_column_exists', true);
+		mactrack_test_queue_return('db_column_exists', true);
+		mactrack_test_queue_return('db_fetch_insert_id', 90);
 
 		mactrack_intropage_sync();
 
-		$deletes = array_values(array_filter($GLOBALS['__test_db_calls'], function ($call) {
-			return strpos($call['sql'], 'DELETE') === 0;
+		$writes = array_values(array_filter($GLOBALS['__test_db_calls'], function ($call) {
+			return $call['fn'] === 'db_execute_prepared';
 		}));
+		$sql = array_map(function ($call) {
+			return preg_replace('/\s+/', ' ', $call['sql']);
+		}, $writes);
 
-		expect($deletes)->toHaveCount(2 * cacti_sizeof(mactrack_intropage_panels()));
-		expect(preg_replace('/\s+/', ' ', $deletes[0]['sql']))->toBe('DELETE FROM plugin_intropage_panel_dashboard WHERE panel_id IN (?, ?)');
-		expect($deletes[0]['params'])->toBe([41, 42]);
-		expect(preg_replace('/\s+/', ' ', $deletes[1]['sql']))->toBe('DELETE FROM plugin_intropage_panel_data WHERE panel_id = ? AND user_id = 0');
-		expect($deletes[1]['params'])->toBe(['mactrack_fleet_inventory']);
+		expect($sql[0])->toBe('INSERT INTO plugin_intropage_panel_data (panel_id, user_id, data, priority, alarm, refresh_interval, trend_interval, height, last_update) VALUES (?, ?, ?, ?, ?, ?, ?, ?, DATE_SUB(NOW(), INTERVAL ? SECOND))');
+		expect($writes[0]['params'])->toBe(['mactrack_fleet_inventory', 5, '', 3, 'grey', 300, '0', 'double', 301]);
+
+		// Only the placement's data row changes; its priority and height stay.
+		expect($sql[1])->toBe('UPDATE IGNORE plugin_intropage_panel_dashboard SET panel_id = ? WHERE panel_id = ? AND user_id = ?');
+		expect($writes[1]['params'])->toBe([90, '41', 5]);
+		expect($writes[2]['params'])->toBe(['77', '41', 6]);
+		expect($sql[3])->toBe('DELETE FROM plugin_intropage_panel_dashboard WHERE panel_id = ?');
+
+		if ($cache) {
+			expect($sql[4])->toBe('DELETE FROM plugin_intropage_panel_render_cache WHERE panel_data_id = ?');
+			expect($writes[4]['params'])->toBe(['41']);
+		}
+
+		expect(end($sql))->toBe('DELETE FROM plugin_intropage_panel_data WHERE id = ?');
+		expect(end($writes)['params'])->toBe(['41']);
+		expect($writes)->toHaveCount($cache ? 6 : 5);
+	})->with(['with the render cache' => [true], 'without the render cache' => [false]]);
+
+	it('changes nothing once the shared row is gone, for panels already per-user, or without the Intropage tables', function ($existing, $tables) {
+		$GLOBALS['__test_intropage']['existing'] = [$existing];
+
+		mactrack_test_queue_return_for('db_table_exists', 'plugin_intropage_panel_dashboard', $tables);
+
+		mactrack_intropage_sync();
+
+		$writes = array_filter($GLOBALS['__test_db_calls'], function ($call) {
+			return $call['fn'] === 'db_execute_prepared';
+		});
+
+		expect($writes)->toBe([]);
 		expect($GLOBALS['__test_intropage']['registered'])->toHaveCount(cacti_sizeof(mactrack_intropage_panels()));
-	});
-
-	it('keeps the data of panels already at their level and drops only the shared row when none is placed', function () {
-		$GLOBALS['__test_intropage']['existing'] = [['panel_id' => 'mactrack_fleet_inventory', 'level' => 1, 'enabled' => 1], ['panel_id' => 'mactrack_fleet_vendors', 'level' => 0, 'enabled' => 1]];
-
-		mactrack_intropage_sync();
-
-		$deletes = array_values(array_filter($GLOBALS['__test_db_calls'], function ($call) {
-			return strpos($call['sql'], 'DELETE') === 0;
-		}));
-
-		expect($deletes)->toHaveCount(1);
-		expect($deletes[0]['params'])->toBe(['mactrack_fleet_vendors']);
-	});
-
+	})->with([
+		'second run'       => [['panel_id' => 'mactrack_fleet_inventory', 'level' => 0, 'enabled' => 1], true],
+		'already per-user' => [['panel_id' => 'mactrack_fleet_inventory', 'level' => 1, 'enabled' => 1], true],
+		'older Intropage'  => [['panel_id' => 'mactrack_fleet_inventory', 'level' => 0, 'enabled' => 1], false],
+	]);
 	it('keeps a panel an administrator disabled in Intropage disabled', function () {
 		$GLOBALS['__test_intropage']['existing'] = [['panel_id' => 'mactrack_fleet_macwatch', 'level' => 1, 'enabled' => '0']];
 

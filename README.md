@@ -128,8 +128,10 @@ panel's user, directly or through a user group: a user without it sees a
 short grey notice instead of the data.  MacTrack has no per-user device
 permissions, so a permitted user sees fleet-wide data, as on the MacTrack
 Dashboard.  Earlier versions registered the panels as shared system panels;
-on upgrade the shared result and its dashboard placements are removed, so
-users re-add the MacTrack panels to their dashboards once.  A panel an
+on upgrade every user who placed one gets a result row of their own, their
+dashboard placements move to it keeping their order and height, and the
+shared result (and its cached renders) is removed, so the next poller run
+fills each user's panel through the realm check.  A panel an
 administrator disabled in Intropage stays disabled when MacTrack re-syncs.
 Device status raises a red alarm when an enabled device is down or in
 error, yellow when one is unknown and green when all are up; the other panels
