@@ -47,4 +47,21 @@ abstract class TestCase extends PHPUnit\Framework\TestCase {
 	protected static function loadPluginSource($file) {
 		mactrack_test_load(dirname(__DIR__) . '/' . $file);
 	}
+
+	/**
+	 * Connect to the optional MySQL/MariaDB test database named by
+	 * MACTRACK_TEST_DSN, MACTRACK_TEST_DB_USER and MACTRACK_TEST_DB_PASSWORD,
+	 * or skip the test when none is configured.
+	 *
+	 * @return PDO
+	 */
+	protected function connectTestDatabase(): PDO {
+		$dsn = getenv('MACTRACK_TEST_DSN');
+
+		if (!$dsn) {
+			$this->markTestSkipped('Set MACTRACK_TEST_DSN to run database integration tests.');
+		}
+
+		return new PDO($dsn, getenv('MACTRACK_TEST_DB_USER'), getenv('MACTRACK_TEST_DB_PASSWORD'), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+	}
 }

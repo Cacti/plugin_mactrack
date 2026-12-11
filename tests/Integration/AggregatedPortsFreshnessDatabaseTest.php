@@ -36,13 +36,7 @@ final class AggregatedPortsFreshnessDatabaseTest extends TestCase {
 	 */
 	protected function setUp(): void {
 		parent::setUp();
-		$dsn = getenv('MACTRACK_TEST_DSN');
-
-		if (!$dsn) {
-			$this->markTestSkipped('Set MACTRACK_TEST_DSN to run database integration tests.');
-		}
-
-		$this->db = new PDO($dsn, getenv('MACTRACK_TEST_DB_USER'), getenv('MACTRACK_TEST_DB_PASSWORD'), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+		$this->db = $this->connectTestDatabase();
 		$this->db->exec("CREATE TEMPORARY TABLE mac_track_aggregated_ports (
 			site_id INT NOT NULL, device_id INT NOT NULL,
 			hostname VARCHAR(40) NOT NULL DEFAULT '', device_name VARCHAR(100) NOT NULL DEFAULT '',

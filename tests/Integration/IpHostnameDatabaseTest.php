@@ -30,29 +30,28 @@
  * are connection-local temporary tables; installed data is never changed.
  */
 final class IpHostnameDatabaseTest extends TestCase {
-	private PDO $db;
-	private const PREVIOUS = '2026-12-10 06:00:00';
-	private const CURRENT  = '2026-12-11 06:00:00';
+	private const SCAN = '2026-12-11 06:00:00';
+	private const LAST = '2026-12-10 06:00:00';
 
-	/**
-	 * @return void
-	 */
-	public static function setUpBeforeClass(): void {
-		self::loadPluginSource('lib/mactrack_functions.php');
-	}
+	private PDO $db;
 
 	/**
 	 * @return void
 	 */
 	protected function setUp(): void {
 		parent::setUp();
-		$dsn = getenv('MACTRACK_TEST_DSN');
+		self::loadPluginSource('lib/mactrack_functions.php');
 
-		if (!$dsn) {
-			$this->markTestSkipped('Set MACTRACK_TEST_DSN to run database integration tests.');
-		}
+		$this->db = $this->connectTestDatabase();
+		$this->createFixtureTables();
+	}
 
-		$this->db = new PDO($dsn, getenv('MACTRACK_TEST_DB_USER'), getenv('MACTRACK_TEST_DB_PASSWORD'), [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+	/**
+	 * Create the ARP and port tables, with only the columns the helpers use.
+	 *
+	 * @return void
+	 */
+	private function createFixtureTables(): void {
 		$this->db->exec("CREATE TEMPORARY TABLE mac_track_ips (
 			site_id INT NOT NULL, mac_address VARCHAR(20) NOT NULL DEFAULT '',
 			ip_address VARCHAR(20) NOT NULL DEFAULT '', dns_hostname VARCHAR(200) DEFAULT NULL,
@@ -76,7 +75,7 @@ final class IpHostnameDatabaseTest extends TestCase {
 	 *
 	 * @return void
 	 */
-	private function arp(int $site, string $mac, string $ip, ?string $name = null, string $date = self::CURRENT): void {
+	private function arp(int $site, string $mac, string $ip, ?string $name = null, string $date = self::SCAN): void {
 		$this->db->prepare('INSERT INTO mac_track_ips VALUES (?, ?, ?, ?, ?)')->execute([$site, $mac, $ip, $name, $date]);
 	}
 
@@ -136,7 +135,7 @@ final class IpHostnameDatabaseTest extends TestCase {
 	 */
 	public function testCopiesPortNamesOnlyOntoUnnamedArpRowsOfTheSameScanSiteMacAndIp(): void {
 		$this->arp(1, 'AA', '10.0.0.1');
-		$this->arp(1, 'AA', '10.0.0.1', null, self::PREVIOUS);
+		$this->arp(1, 'AA', '10.0.0.1', null, self::LAST);
 		$this->arp(1, 'BB', '10.0.0.2', 'kept.example.net');
 		$this->arp(1, 'CC', '10.0.0.3', '');
 		$this->arp(1, 'DD', '10.0.0.9');
@@ -149,15 +148,15 @@ final class IpHostnameDatabaseTest extends TestCase {
 		$this->port(1, 10, 'CC', '10.0.0.3', '');
 		$this->port(1, 10, 'DD', '10.0.0.4', 'dd.example.net');
 
-		$this->execute(fn () => mactrack_ips_copy_hostnames(self::CURRENT));
+		$this->execute(fn () => mactrack_ips_copy_hostnames(self::SCAN));
 
 		$this->assertSame([
-			'1/AA/10.0.0.1/' . self::PREVIOUS => null,
-			'1/AA/10.0.0.1/' . self::CURRENT  => 'pc1.example.net',
-			'1/BB/10.0.0.2/' . self::CURRENT  => 'kept.example.net',
-			'1/CC/10.0.0.3/' . self::CURRENT  => '',
-			'1/DD/10.0.0.9/' . self::CURRENT  => null,
-			'2/AA/10.0.0.1/' . self::CURRENT  => null,
+			'1/AA/10.0.0.1/' . self::LAST => null,
+			'1/AA/10.0.0.1/' . self::SCAN => 'pc1.example.net',
+			'1/BB/10.0.0.2/' . self::SCAN => 'kept.example.net',
+			'1/CC/10.0.0.3/' . self::SCAN => '',
+			'1/DD/10.0.0.9/' . self::SCAN => null,
+			'2/AA/10.0.0.1/' . self::SCAN => null,
 		], $this->names());
 	}
 
@@ -170,11 +169,11 @@ final class IpHostnameDatabaseTest extends TestCase {
 			$this->port($site, $site, 'AA', '10.0.0.1', "pc-$site.example.net");
 		}
 
-		$this->execute(fn () => mactrack_ips_copy_hostnames(self::CURRENT, 2));
+		$this->execute(fn () => mactrack_ips_copy_hostnames(self::SCAN, 2));
 
 		$this->assertSame([
-			'1/AA/10.0.0.1/' . self::CURRENT => null,
-			'2/AA/10.0.0.1/' . self::CURRENT => 'pc-2.example.net',
+			'1/AA/10.0.0.1/' . self::SCAN => null,
+			'2/AA/10.0.0.1/' . self::SCAN => 'pc-2.example.net',
 		], $this->names());
 	}
 
@@ -188,25 +187,25 @@ final class IpHostnameDatabaseTest extends TestCase {
 		$this->arp(1, 'CC', '10.0.0.2', '');
 		$this->arp(1, 'DD', '10.0.0.3', 'named.example.net');
 		$this->arp(1, 'EE', '');
-		$this->arp(1, 'AA', '10.0.0.1', null, self::PREVIOUS);
+		$this->arp(1, 'AA', '10.0.0.1', null, self::LAST);
 		$this->arp(2, 'AA', '10.0.0.1');
 
-		$unresolved = $this->execute(fn () => mactrack_ips_unresolved(self::CURRENT, 1));
+		$unresolved = $this->execute(fn () => mactrack_ips_unresolved(self::SCAN, 1));
 		sort($unresolved);
 		$this->assertSame(['10.0.0.1', '10.0.0.2'], $unresolved);
 
-		$this->execute(fn () => mactrack_ips_store_hostname(self::CURRENT, '10.0.0.1', 'gw.example.net', 1));
-		$this->execute(fn () => mactrack_ips_store_hostname(self::CURRENT, '10.0.0.3', 'other.example.net', 1));
+		$this->execute(fn () => mactrack_ips_store_hostname(self::SCAN, '10.0.0.1', 'gw.example.net', 1));
+		$this->execute(fn () => mactrack_ips_store_hostname(self::SCAN, '10.0.0.3', 'other.example.net', 1));
 
 		$this->assertSame([
-			'1/AA/10.0.0.1/' . self::PREVIOUS => null,
-			'1/AA/10.0.0.1/' . self::CURRENT  => 'gw.example.net',
-			'1/BB/10.0.0.1/' . self::CURRENT  => 'gw.example.net',
-			'1/CC/10.0.0.2/' . self::CURRENT  => '',
-			'1/DD/10.0.0.3/' . self::CURRENT  => 'named.example.net',
-			'1/EE//' . self::CURRENT          => null,
-			'2/AA/10.0.0.1/' . self::CURRENT  => null,
+			'1/AA/10.0.0.1/' . self::LAST => null,
+			'1/AA/10.0.0.1/' . self::SCAN => 'gw.example.net',
+			'1/BB/10.0.0.1/' . self::SCAN => 'gw.example.net',
+			'1/CC/10.0.0.2/' . self::SCAN => '',
+			'1/DD/10.0.0.3/' . self::SCAN => 'named.example.net',
+			'1/EE//' . self::SCAN         => null,
+			'2/AA/10.0.0.1/' . self::SCAN => null,
 		], $this->names());
-		$this->assertSame(['10.0.0.2'], $this->execute(fn () => mactrack_ips_unresolved(self::CURRENT, 1)));
+		$this->assertSame(['10.0.0.2'], $this->execute(fn () => mactrack_ips_unresolved(self::SCAN, 1)));
 	}
 }
