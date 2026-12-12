@@ -7,9 +7,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-11 12:23-0500\n"
-"PO-Revision-Date: 2026-11-26 05:52+0000\n"
-"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
+"POT-Creation-Date: 2026-12-11 16:57-0500\n"
+"PO-Revision-Date: 2026-12-12 01:55+0000\n"
+"Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Japanese <https://translate.cacti.net/projects/cacti/mactrack/ja/>\n"
 "Language: ja-JP\n"
 "MIME-Version: 1.0\n"
@@ -60,6 +60,10 @@ msgstr ""
 
 #: includes/intropage.php
 msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "You do not have permission to view the MacTrack Dashboard."
 msgstr ""
 
 #: includes/intropage.php
@@ -182,10 +186,8 @@ msgid "Site"
 msgstr "サイト"
 
 #: lib/mactrack_dashboard.php
-#, fuzzy
-#| msgid "All Statuses"
 msgid "All Sites"
-msgstr "すべてのステータス"
+msgstr "すべてのサイト"
 
 #: lib/mactrack_dashboard.php
 #, fuzzy
@@ -194,10 +196,8 @@ msgid "No Site"
 msgstr "サイト"
 
 #: lib/mactrack_dashboard.php
-#, fuzzy
-#| msgid "Statuses Selected"
 msgid "Selected"
-msgstr "選択されたステータス"
+msgstr "選択中"
 
 #: lib/mactrack_dashboard.php
 #, fuzzy

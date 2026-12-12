@@ -7,15 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-11 12:23-0500\n"
-"PO-Revision-Date: 2026-11-24 19:00+0000\n"
-"Last-Translator: Thomas Vincent <balder.infuser.6n@icloud.com>\n"
-"Language-Team: Zulu\n"
+"POT-Creation-Date: 2026-12-11 16:57-0500\n"
+"PO-Revision-Date: 2026-12-12 01:56+0000\n"
+"Last-Translator: Anonymous <anonymous@cacti.net>\n"
+"Language-Team: Zulu <https://translate.cacti.net/projects/cacti/mactrack/zu/>\n"
 "Language: zu-ZA\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"Plural-Forms: nplurals=2; plural=n > 1;\n"
+"X-Generator: Weblate 5.11.4\n"
 
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site after repeated attempts. Review the Cacti log before continuing."
@@ -59,6 +60,10 @@ msgstr ""
 
 #: includes/intropage.php
 msgid "This MacTrack panel is no longer available."
+msgstr ""
+
+#: includes/intropage.php
+msgid "You do not have permission to view the MacTrack Dashboard."
 msgstr ""
 
 #: includes/intropage.php
@@ -181,10 +186,8 @@ msgid "Site"
 msgstr "Isayithi"
 
 #: lib/mactrack_dashboard.php
-#, fuzzy
-#| msgid "All Statuses"
 msgid "All Sites"
-msgstr "Zonke Izimo"
+msgstr "Wonke Amasayithi"
 
 #: lib/mactrack_dashboard.php
 #, fuzzy
@@ -193,10 +196,8 @@ msgid "No Site"
 msgstr "Isayithi"
 
 #: lib/mactrack_dashboard.php
-#, fuzzy
-#| msgid "Statuses Selected"
 msgid "Selected"
-msgstr "Izimo Ezikhethiwe"
+msgstr "Kukhethiwe"
 
 #: lib/mactrack_dashboard.php
 #, fuzzy
