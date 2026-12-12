@@ -4,7 +4,7 @@
 
 When generating code for this repository:
 
-1. **Version Compatibility**: This is a Cacti plugin (`mactrack`, "Device Tracking", version 5.1) targeting Cacti 1.2.29+; `tests/Security/PhpCompatibilityTest.php` guards production sources against PHP 8.3+-only syntax as a regression check.
+1. **Version Compatibility**: This is a Cacti plugin (`mactrack`, "Device Tracking", version 5.2.1) targeting Cacti 1.2.29+; `tests/Security/PhpCompatibilityTest.php` guards production sources against PHP 8.3+-only syntax as a regression check.
 2. **Context Files**: Prioritize patterns and standards defined in this file (`AGENTS.md`)
 3. **Codebase Patterns**: When context files don't provide specific guidance, scan the codebase for established patterns
 4. **Architectural Consistency**: Maintain plugin-based architecture extending Cacti core
@@ -164,11 +164,11 @@ $data = unserialize($raw, array('allowed_classes' => false));
 
 ## Version Control
 
-Document all changes in `CHANGELOG.md`; use descriptive commit messages referencing issue/PR numbers when applicable. `INFO` carries the plugin version (5.2) and the Cacti floor (`compat = 1.2.29`); keep the README and these instructions in step with them.
+Document all changes in `CHANGELOG.md`; use descriptive commit messages referencing issue/PR numbers when applicable. `INFO` carries the plugin version (5.2.1) and the Cacti floor (`compat = 1.2.29`); keep the README and these instructions in step with them.
 
 ### CHANGELOG.md format
 
-The pending release has one section headed `--- 5.2 ---`, followed by a blank line, one `* type: text` line per entry with no blank lines between entries, and a blank line before the next release heading. Only three entry types are allowed for the pending release, in this order:
+The pending release has one section headed `--- 5.2.1 ---`, followed by a blank line, one `* type: text` line per entry with no blank lines between entries, and a blank line before the next release heading. Only three entry types are allowed for the pending release, in this order:
 
 1. `security`: entries with a number first, ascending (`security#12:`), then entries without a number, alphabetical by their text.
 2. `issue`: numbered entries ascending (`issue#443:`), then unnumbered entries (`issue:`), alphabetical by their text.

@@ -4,14 +4,15 @@
 
 [Version 5.0 release notes and upgrade guidance](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/RELEASE_NOTES_5.0.md) · [Contributors and change history](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/COMMITS_5.0.md)
 
---- develop ---
+--- 5.2.1 ---
 
-* feature: Add an Emerald theme stylesheet (css/emerald.css) that matches the Emerald core theme's www.cacti.net palette
 * issue#496: Escape the device type description and sysDescr match in the Device Type filter options, the device type in the interface list, the sysDescr match, vendor filter values and edit header of the device types page, and the switch hostname in the ARP, MAC address and 802.1x lists
 * issue#497: Match device type scanning functions to the registered names without regard to letter case, as PHP does, and report a defined function that is not registered as not registered instead of missing
+* issue#499: Return to the first page when any filter changes on the MAC Addresses, IP Addresses, IP Ranges and 802.1x views, so a page selected for an earlier, larger result set no longer leaves the list empty
 * issue#505: Show DNS host names on the IP Addresses view: copy the names resolved for the switch ports onto the router's ARP rows of the same scan, and have the resolver look up the ARP addresses no switch port carried, such as routed hosts and the router's own interfaces, within the poller's time limit; a device rescan keeps the names instead of clearing them
 * issue#508: Show the MacTrack Intropage panels only to users who hold the Mactrack Viewer realm: register them as per-user panels, check the realm on every render, and remove the shared result the earlier system panels left behind
-* feature#504: Publish the MacTrack Dashboard cards as Intropage panels when Intropage is installed, and add a multi-select Cacti Site filter to the MacTrack Dashboard
+* feature#504: Share the MacTrack Dashboard cards with Intropage: register them as Intropage panels when Intropage is installed (per user, checked against the Mactrack Viewer realm, #508), and add a multi-select Cacti Site filter to the MacTrack Dashboard that the panels also honour on Intropage versions with Site filters
+* feature#507: Add an Emerald theme stylesheet (css/emerald.css) that matches the Emerald core theme's www.cacti.net palette
 
 --- 5.2 ---
 
@@ -23,7 +24,6 @@
 * security: Restrict device type scanning functions to the functions MacTrack's vendor libraries register, when a device type is saved or imported and before the scanner calls one
 * security: Use a prepared statement in the one-time conversion of legacy SNMP read strings during upgrade
 * issue#490: Keep the named locks on Cacti 1.2.x, whose poller maintenance removes registry entries another host still holds, and retire at once the registry entry of a lock holder on the same host whose process ended without releasing it instead of waiting for its timeout
-* issue#499: Return to the first page when any filter changes on the MAC Addresses, IP Addresses, IP Ranges and 802.1x views, so a page selected for an earlier, larger result set no longer leaves the list empty
 * issue: Bundle css/card-widgets.css, a byte-identical copy of the Cacti core Card API chart-widget stylesheet (Cacti/cacti#9322, Cacti/cacti#9323), and load it only on cores that do not ship include/css/card-widgets.css, so card bodies can use the shared .cc* chart widgets, including the CSS-only progress ring, on older cores
 * issue: On Cacti 1.3.0 and later, once its upgrade has converted the processes table, the scan lock, the partition lock, the aggregated port table rebuild and key repair, and the Default site setup coordinate through Cacti's process registry instead of GET_LOCK(), so each stays exclusive on a database cluster where named locks are granted per node, and each holder renews and releases only the registry row its own insert created, stopping a long copy if that row expired; other Cacti versions keep the named locks (Cacti/plugin_syslog#502)
 * issue: Show the InBound % and OutBound % column headers with one percent sign instead of %%: use %% instead of %%% in the translatable text, mark it as plain text for xgettext
