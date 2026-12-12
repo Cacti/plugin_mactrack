@@ -46,6 +46,16 @@ function mactrack_intropage_test_existing(): array {
 	}, mactrack_intropage_panels());
 }
 
+/**
+ * Queue the lookups that make the next realm check pass for a user.
+ *
+ * @return void
+ */
+function mactrack_intropage_test_grant_realm(): void {
+	mactrack_test_queue_return_for('db_fetch_cell_prepared', 'FROM plugin_realms', '12');
+	mactrack_test_queue_return('is_realm_allowed', true);
+}
+
 beforeAll(function () {
 	require_once __DIR__ . '/../../includes/intropage.php';
 });
@@ -333,26 +343,29 @@ describe('unregister', function () {
 
 describe('update', function () {
 	it('renders the card body fleet-wide with the card severity as the alarm', function () {
+		mactrack_intropage_test_grant_realm();
 		mactrack_test_queue_return_for('db_fetch_row_prepared', 'AS devices', ['enabled' => 4, 'up' => 3, 'down' => 1]);
 
-		mactrack_intropage_update(['id' => 9, 'panel_id' => 'mactrack_fleet_device_status', 'vars' => ['site' => [201]]], 0);
+		mactrack_intropage_update(['id' => 9, 'panel_id' => 'mactrack_fleet_device_status', 'vars' => ['site' => [201]]], 7);
 
 		$saved = $GLOBALS['__test_intropage']['saved'][0];
 
-		expect($saved['user_id'])->toBe(0);
+		expect($saved['user_id'])->toBe(7);
 		expect($saved['panel']['id'])->toBe(9);
 		expect($saved['panel']['alarm'])->toBe('red');
 		expect($saved['panel']['data'])->toStartWith(mactrack_intropage_css_link() . '<div class="mtdashBars">');
 		expect(substr_count($saved['panel']['data'], '<link'))->toBe(1);
 		expect($saved['panel']['data'])->not->toContain('ccCard');
-		expect($GLOBALS['__test_db_calls'][0]['params'])->toBe([201, 201]);
+		expect($GLOBALS['__test_db_calls'][1]['params'])->toBe([201, 201]);
 	});
 
 	it('scopes a site-aware panel by the site variable as a numeric_list array or a string comma list', function ($site, $params) {
-		mactrack_intropage_update(['id' => 6, 'panel_id' => 'mactrack_fleet_address_totals', 'vars' => ['site' => $site]], 0);
+		mactrack_intropage_test_grant_realm();
 
-		expect($GLOBALS['__test_db_calls'][0]['params'])->toBe($params);
-		expect($GLOBALS['__test_db_calls'][0]['sql'])->toContain('d.host_id NOT IN (');
+		mactrack_intropage_update(['id' => 6, 'panel_id' => 'mactrack_fleet_address_totals', 'vars' => ['site' => $site]], 7);
+
+		expect($GLOBALS['__test_db_calls'][1]['params'])->toBe($params);
+		expect($GLOBALS['__test_db_calls'][1]['sql'])->toContain('d.host_id NOT IN (');
 	})->with([
 		'numeric_list array' => [[0, 203, 204], [203, 204, 203, 204]],
 		'string comma list'  => ['205,0', [205, 205]],
@@ -390,6 +403,20 @@ describe('update', function () {
 		'realm not found'  => ['', true],
 	]);
 
+	it('refuses user 0 with the permission notice and reads no fleet data', function () {
+		mactrack_test_queue_return_for('db_fetch_cell_prepared', 'FROM plugin_realms', '12');
+
+		mactrack_intropage_update(['id' => 2, 'panel_id' => 'mactrack_fleet_device_status', 'vars' => ['site' => '-1']], 0);
+
+		$saved = $GLOBALS['__test_intropage']['saved'][0];
+
+		expect($saved['user_id'])->toBe(0);
+		expect($saved['panel']['alarm'])->toBe('grey');
+		expect($saved['panel']['data'])->toBe('<p>You do not have permission to view the MacTrack Dashboard.</p>');
+		expect(implode(' ', array_column($GLOBALS['__test_db_calls'], 'sql')))->not->toContain('mac_track_devices');
+		expect($GLOBALS['__test_realm_calls'])->toBe([]);
+	});
+
 	it('renders a notice for a panel id it does not know', function ($panel_id) {
 		mactrack_intropage_update(['id' => 4, 'panel_id' => $panel_id], 0);
 
@@ -400,12 +427,13 @@ describe('update', function () {
 	})->with([['mactrack_fleet_retired'], ['other_fleet_inventory']]);
 
 	it('falls back to a short notice when the card is too large for the panel', function () {
+		mactrack_intropage_test_grant_realm();
 		mactrack_test_queue_return_for('db_fetch_row_prepared', 'AS devices', []);
 		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'dt.vendor AS vendor', [
 			['vendor' => str_repeat('v', MACTRACK_INTROPAGE_MAX_BYTES), 'devices' => 1],
 		]);
 
-		mactrack_intropage_update(['id' => 5, 'panel_id' => 'mactrack_fleet_vendors', 'vars' => ['site' => '202']], 0);
+		mactrack_intropage_update(['id' => 5, 'panel_id' => 'mactrack_fleet_vendors', 'vars' => ['site' => '202']], 7);
 
 		$saved = $GLOBALS['__test_intropage']['saved'][0];
 
@@ -439,9 +467,10 @@ describe('row budget', function () {
 			$tables[] = ['name' => 'mac_track_t' . $i, 'rows' => $i, 'bytes' => 1024 * $i];
 		}
 
+		mactrack_intropage_test_grant_realm();
 		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'information_schema.TABLES', $tables);
 
-		mactrack_intropage_update(['id' => 8, 'panel_id' => 'mactrack_fleet_table_sizes', 'height' => 'normal'], 0);
+		mactrack_intropage_update(['id' => 8, 'panel_id' => 'mactrack_fleet_table_sizes', 'height' => 'normal'], 7);
 
 		$data = $GLOBALS['__test_intropage']['saved'][0]['panel']['data'];
 

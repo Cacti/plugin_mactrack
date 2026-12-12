@@ -389,7 +389,7 @@ function mactrack_intropage_lines(array $panel, int $user_id): int {
  * MacTrack has no per-user device permissions, so the data is fleet-wide.
  *
  * @param array<string, mixed> $panel   The Intropage panel row merged with its definition.
- * @param int                  $user_id The Intropage user id (0 from the poller).
+ * @param int                  $user_id The Intropage user id; user 0 holds no realm and gets the notice.
  *
  * @return void
  */
@@ -407,7 +407,7 @@ function mactrack_intropage_update(array $panel, int $user_id): void {
 		return;
 	}
 
-	if ($user_id > 0 && !mactrack_intropage_realm_allowed($user_id)) {
+	if (!mactrack_intropage_realm_allowed($user_id)) {
 		$panel['data']  = '<p>' . __esc('You do not have permission to view the MacTrack Dashboard.', 'mactrack') . '</p>';
 		$panel['alarm'] = 'grey';
 
