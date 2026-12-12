@@ -121,13 +121,22 @@ keeps working unchanged when Intropage is absent or disabled.
 | `mactrack_fleet_macwatch` | MacWatch activity | quarter | no |
 | `mactrack_fleet_vendors` | Vendors | quarter | yes |
 
-Every panel is a system panel (`PANEL_SYSTEM`): it shows fleet-wide data,
-refreshes every 5 minutes, and Intropage's panel permissions decide who sees
-it.  Intropage does not check the MacTrack Viewer realm for these panels, so
-granting a MacTrack panel in Intropage shows its data (for example the
-slowest device names in Scan runtimes and the MacTrack table names and sizes
-in Table sizes) to users without access to the MacTrack Dashboard.  Grant the
-panels only to users who may see that data.  Device status raises a red alarm when an enabled device is down or in
+Every panel is a per-user panel (`PANEL_USER`) and refreshes every 5 minutes.
+Intropage's panel permissions decide who can add it, and each render also
+checks the Mactrack Viewer realm (the realm of the MacTrack Dashboard) for the
+panel's user, directly or through a user group: a user without it sees a
+short grey notice instead of the data.  MacTrack has no per-user device
+permissions, so a permitted user sees fleet-wide data, as on the MacTrack
+Dashboard.  Earlier versions registered the panels as shared system panels;
+on upgrade every user who placed one gets a result row of their own, their
+dashboard placements move to it keeping their order and height, and the
+shared result (and its cached renders) is removed, so the next poller run
+fills each user's panel through the realm check.  If the move cannot finish
+(for example a write fails, or Intropage has no placement table), MacTrack
+does not record the sync as done and retries the move on the next poller
+run.  A panel an
+administrator disabled in Intropage stays disabled when MacTrack re-syncs.
+Device status raises a red alarm when an enabled device is down or in
 error, yellow when one is unknown and green when all are up; the other panels
 are informational (grey).
 

@@ -697,14 +697,17 @@ if (!function_exists('cacti_escapeshellcmd')) {
 
 if (!function_exists('is_realm_allowed')) {
 	/**
-	 * Test stub standing in for Cacti core's is_realm_allowed(). Grants every realm.
+	 * Test stub standing in for Cacti core's is_realm_allowed(). Records the call and
+	 * returns the next queued value, granting the realm by default.
 	 *
-	 * @param int  $realm      Realm id.
-	 * @param bool $check_user Whether core would check the user's own realms; accepted so calls match core's signature.
-	 * @return bool Always true.
+	 * @param int      $realm      Realm id.
+	 * @param bool|int $check_user Whether core would check the user's own realms, or the user id; accepted so calls match core's signature.
+	 * @return bool|mixed Next queued return for is_realm_allowed, else true.
 	 */
 	function is_realm_allowed($realm, $check_user = false) {
-		return true;
+		$GLOBALS['__test_realm_calls'][] = array($realm, $check_user);
+
+		return mactrack_test_next_return('is_realm_allowed', true);
 	}
 }
 

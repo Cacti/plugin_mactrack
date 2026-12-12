@@ -70,7 +70,7 @@ function mactrack_intropage_panels(): array {
 			'name'         => mactrack_intropage_fit($def['title'], 30),
 			'description'  => mactrack_intropage_fit($descriptions[$key] ?? '', 200),
 			'class'        => 'mactrack',
-			'level'        => defined('PANEL_SYSTEM') ? PANEL_SYSTEM : 0,
+			'level'        => defined('PANEL_USER') ? PANEL_USER : 1,
 			'width'        => 'quarter-panel',
 			'height'       => 'normal',
 			'refresh'      => 300,
@@ -174,10 +174,28 @@ function mactrack_intropage_sync(bool $force = false): void {
 		return;
 	}
 
-	$ok = true;
+	$ok       = true;
+	$existing = array_column($registered, null, 'panel_id');
 
 	foreach ($panels as $panel) {
+		$previous = $existing[$panel['panel_id']] ?? null;
+
+		if (is_array($previous)) {
+			// Keep a panel an administrator disabled in Intropage disabled.
+			if (isset($previous['enabled'])) {
+				$panel['enabled'] = (bool) $previous['enabled'];
+			}
+		}
+
 		$result = intropage_register_panel($panel);
+
+		// Every sync until it succeeds: a partial move of a former system panel
+		// is retried even though its registration already carries the new level.
+		if ($result === true && (int) $panel['level'] !== 0 && !mactrack_intropage_migrate_system_rows($panel['panel_id'])) {
+			$ok = false;
+
+			cacti_log('WARNING: Unable to move the shared Intropage result of ' . $panel['panel_id'] . ' to per-user rows; retrying on the next sync', false, 'MACTRACK');
+		}
 
 		if ($result !== true) {
 			$ok = false;
@@ -197,6 +215,143 @@ function mactrack_intropage_sync(bool $force = false): void {
 	if ($ok) {
 		set_config_option('mactrack_intropage_sync', $hash);
 	}
+}
+
+/**
+ * Moves a former system panel to per-user results. Intropage keeps the shared
+ * user 0 result row when a panel is re-registered as PANEL_USER, and users'
+ * dashboards place the panel by that row's id. Each user placing it gets a
+ * result row of their own (reused when it exists), due at once so the poller
+ * fills it through the realm-checked update; their placements move to it
+ * keeping their order and height; then the shared row and its cached renders
+ * go. A run that finds no shared row has nothing to do and succeeds.
+ *
+ * @param string $panel_id The panel id.
+ *
+ * @return bool False when the move could not finish (no placement table, or
+ *              a write failed), so the caller retries on the next sync.
+ */
+function mactrack_intropage_migrate_system_rows(string $panel_id): bool {
+	if (!db_table_exists('plugin_intropage_panel_data')) {
+		return true;
+	}
+
+	if (!db_table_exists('plugin_intropage_panel_dashboard')) {
+		return false;
+	}
+
+	$shared = db_fetch_assoc_prepared('SELECT *
+		FROM plugin_intropage_panel_data
+		WHERE panel_id = ?
+		AND user_id = 0',
+		[$panel_id]);
+
+	$shared = is_array($shared) ? $shared : [];
+
+	if (!cacti_sizeof($shared)) {
+		return true;
+	}
+
+	$own = db_fetch_assoc_prepared('SELECT id, user_id
+		FROM plugin_intropage_panel_data
+		WHERE panel_id = ?
+		AND user_id > 0',
+		[$panel_id]);
+
+	$own      = array_column(is_array($own) ? $own : [], 'id', 'user_id');
+	$optional = array_values(array_filter(['trend_interval', 'height'], function ($column) {
+		return db_column_exists('plugin_intropage_panel_data', $column);
+	}));
+	$cache    = db_table_exists('plugin_intropage_panel_render_cache');
+
+	foreach ($shared as $row) {
+		$users = db_fetch_assoc_prepared('SELECT DISTINCT user_id
+			FROM plugin_intropage_panel_dashboard
+			WHERE panel_id = ?
+			AND user_id > 0',
+			[$row['id']]);
+
+		foreach (is_array($users) ? $users : [] as $user) {
+			$user_id = (int) $user['user_id'];
+
+			if (!isset($own[$user_id])) {
+				$refresh = (int) ($row['refresh_interval'] ?? 300);
+				$columns = array_merge(['panel_id', 'user_id', 'data', 'priority', 'alarm', 'refresh_interval'], $optional);
+				$params  = [$panel_id, $user_id, '', (int) ($row['priority'] ?? 0), 'grey', $refresh];
+
+				foreach ($optional as $column) {
+					$params[] = $row[$column] ?? ($column === 'height' ? 'normal' : 0);
+				}
+
+				$params[] = $refresh + 1;
+
+				$inserted = db_execute_prepared('INSERT INTO plugin_intropage_panel_data
+					(' . implode(', ', $columns) . ', last_update)
+					VALUES (' . implode(', ', array_fill(0, cacti_sizeof($columns), '?')) . ', DATE_SUB(NOW(), INTERVAL ? SECOND))',
+					$params);
+
+				$id = $inserted ? (int) db_fetch_insert_id() : 0;
+
+				if ($id <= 0) {
+					return false;
+				}
+
+				$own[$user_id] = $id;
+			}
+
+			// IGNORE: the user may already place their own row on that dashboard.
+			if (!db_execute_prepared('UPDATE IGNORE plugin_intropage_panel_dashboard
+				SET panel_id = ?
+				WHERE panel_id = ?
+				AND user_id = ?',
+				[$own[$user_id], $row['id'], $user_id])) {
+				return false;
+			}
+		}
+
+		if (!db_execute_prepared('DELETE FROM plugin_intropage_panel_dashboard
+			WHERE panel_id = ?',
+			[$row['id']])) {
+			return false;
+		}
+
+		if ($cache && !db_execute_prepared('DELETE FROM plugin_intropage_panel_render_cache
+			WHERE panel_data_id = ?',
+			[$row['id']])) {
+			return false;
+		}
+
+		if (!db_execute_prepared('DELETE FROM plugin_intropage_panel_data
+			WHERE id = ?',
+			[$row['id']])) {
+			return false;
+		}
+	}
+
+	return true;
+}
+/**
+ * Whether a user holds the Mactrack Viewer realm (the realm that protects
+ * mactrack_view_dashboard.php), directly or through a user group. Works
+ * without a session, so the poller can check any user.
+ *
+ * @param int $user_id The user to check.
+ *
+ * @return bool
+ */
+function mactrack_intropage_realm_allowed(int $user_id): bool {
+	$realm = (int) db_fetch_cell_prepared('SELECT id
+		FROM plugin_realms
+		WHERE plugin = ?
+		AND FIND_IN_SET(?, file) > 0',
+		['mactrack', 'mactrack_view_dashboard.php']);
+
+	if ($realm <= 0 || $user_id <= 0) {
+		return false;
+	}
+
+	// Plugin realms are stored in the auth tables offset by 100.
+	return (bool) is_realm_allowed($realm + 100, $user_id);
 }
 
 /**
@@ -251,11 +406,12 @@ function mactrack_intropage_lines(array $panel, int $user_id): int {
 
 /**
  * Intropage update callback shared by every MacTrack panel: renders the
- * matching dashboard card body (fleet-wide, as these are PANEL_SYSTEM panels)
- * and stores it with save_panel_result().
+ * matching dashboard card body for a user who holds the Mactrack Viewer
+ * realm (a short notice otherwise) and stores it with save_panel_result().
+ * MacTrack has no per-user device permissions, so the data is fleet-wide.
  *
  * @param array<string, mixed> $panel   The Intropage panel row merged with its definition.
- * @param int                  $user_id The Intropage user id (0 from the poller).
+ * @param int                  $user_id The Intropage user id; user 0 holds no realm and gets the notice.
  *
  * @return void
  */
@@ -266,6 +422,15 @@ function mactrack_intropage_update(array $panel, int $user_id): void {
 
 	if (strpos((string) ($panel['panel_id'] ?? ''), $prefix) !== 0 || !isset($meta[$key])) {
 		$panel['data']  = '<p>' . __esc('This MacTrack panel is no longer available.', 'mactrack') . '</p>';
+		$panel['alarm'] = 'grey';
+
+		save_panel_result($panel, $user_id);
+
+		return;
+	}
+
+	if (!mactrack_intropage_realm_allowed($user_id)) {
+		$panel['data']  = '<p>' . __esc('You do not have permission to view the MacTrack Dashboard.', 'mactrack') . '</p>';
 		$panel['alarm'] = 'grey';
 
 		save_panel_result($panel, $user_id);

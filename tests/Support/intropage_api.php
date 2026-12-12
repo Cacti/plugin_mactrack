@@ -45,6 +45,7 @@ function intropage_registration_request_var_types(): array {
  */
 function intropage_register_panel(array $panel) {
 	$GLOBALS['__test_intropage']['registered'][] = $panel['panel_id'];
+	$GLOBALS['__test_intropage']['panels'][]     = $panel;
 
 	return $GLOBALS['__test_intropage']['errors'][$panel['panel_id']] ?? true;
 }
