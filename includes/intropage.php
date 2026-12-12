@@ -189,8 +189,12 @@ function mactrack_intropage_sync(bool $force = false): void {
 
 		$result = intropage_register_panel($panel);
 
-		if ($result === true && is_array($previous) && (int) ($previous['level'] ?? 0) === 0 && (int) $panel['level'] !== 0) {
-			mactrack_intropage_migrate_system_rows($panel['panel_id']);
+		// Every sync until it succeeds: a partial move of a former system panel
+		// is retried even though its registration already carries the new level.
+		if ($result === true && (int) $panel['level'] !== 0 && !mactrack_intropage_migrate_system_rows($panel['panel_id'])) {
+			$ok = false;
+
+			cacti_log('WARNING: Unable to move the shared Intropage result of ' . $panel['panel_id'] . ' to per-user rows; retrying on the next sync', false, 'MACTRACK');
 		}
 
 		if ($result !== true) {
@@ -215,21 +219,25 @@ function mactrack_intropage_sync(bool $force = false): void {
 
 /**
  * Moves a former system panel to per-user results. Intropage keeps the shared
- * user 0 result row when a panel is re-registered as PANEL_USER, so it would
- * go on serving every viewer the old unchecked render, but users' dashboards
- * place the panel by that row's id. Each user placing it gets a result row of
- * their own (reused when it exists), due at once so the poller fills it
- * through the realm-checked update; their placements move to it keeping their
- * order and height; then the shared row and its cached renders go. A second
- * run finds no shared row and does nothing.
+ * user 0 result row when a panel is re-registered as PANEL_USER, and users'
+ * dashboards place the panel by that row's id. Each user placing it gets a
+ * result row of their own (reused when it exists), due at once so the poller
+ * fills it through the realm-checked update; their placements move to it
+ * keeping their order and height; then the shared row and its cached renders
+ * go. A run that finds no shared row has nothing to do and succeeds.
  *
  * @param string $panel_id The panel id.
  *
- * @return void
+ * @return bool False when the move could not finish (no placement table, or
+ *              a write failed), so the caller retries on the next sync.
  */
-function mactrack_intropage_migrate_system_rows(string $panel_id): void {
-	if (!db_table_exists('plugin_intropage_panel_data') || !db_table_exists('plugin_intropage_panel_dashboard')) {
-		return;
+function mactrack_intropage_migrate_system_rows(string $panel_id): bool {
+	if (!db_table_exists('plugin_intropage_panel_data')) {
+		return true;
+	}
+
+	if (!db_table_exists('plugin_intropage_panel_dashboard')) {
+		return false;
 	}
 
 	$shared = db_fetch_assoc_prepared('SELECT *
@@ -241,7 +249,7 @@ function mactrack_intropage_migrate_system_rows(string $panel_id): void {
 	$shared = is_array($shared) ? $shared : [];
 
 	if (!cacti_sizeof($shared)) {
-		return;
+		return true;
 	}
 
 	$own = db_fetch_assoc_prepared('SELECT id, user_id
@@ -277,36 +285,50 @@ function mactrack_intropage_migrate_system_rows(string $panel_id): void {
 
 				$params[] = $refresh + 1;
 
-				db_execute_prepared('INSERT INTO plugin_intropage_panel_data
+				$inserted = db_execute_prepared('INSERT INTO plugin_intropage_panel_data
 					(' . implode(', ', $columns) . ', last_update)
 					VALUES (' . implode(', ', array_fill(0, cacti_sizeof($columns), '?')) . ', DATE_SUB(NOW(), INTERVAL ? SECOND))',
 					$params);
 
-				$own[$user_id] = (int) db_fetch_insert_id();
+				$id = $inserted ? (int) db_fetch_insert_id() : 0;
+
+				if ($id <= 0) {
+					return false;
+				}
+
+				$own[$user_id] = $id;
 			}
 
 			// IGNORE: the user may already place their own row on that dashboard.
-			db_execute_prepared('UPDATE IGNORE plugin_intropage_panel_dashboard
+			if (!db_execute_prepared('UPDATE IGNORE plugin_intropage_panel_dashboard
 				SET panel_id = ?
 				WHERE panel_id = ?
 				AND user_id = ?',
-				[$own[$user_id], $row['id'], $user_id]);
+				[$own[$user_id], $row['id'], $user_id])) {
+				return false;
+			}
 		}
 
-		db_execute_prepared('DELETE FROM plugin_intropage_panel_dashboard
+		if (!db_execute_prepared('DELETE FROM plugin_intropage_panel_dashboard
 			WHERE panel_id = ?',
-			[$row['id']]);
-
-		if ($cache) {
-			db_execute_prepared('DELETE FROM plugin_intropage_panel_render_cache
-				WHERE panel_data_id = ?',
-				[$row['id']]);
+			[$row['id']])) {
+			return false;
 		}
 
-		db_execute_prepared('DELETE FROM plugin_intropage_panel_data
+		if ($cache && !db_execute_prepared('DELETE FROM plugin_intropage_panel_render_cache
+			WHERE panel_data_id = ?',
+			[$row['id']])) {
+			return false;
+		}
+
+		if (!db_execute_prepared('DELETE FROM plugin_intropage_panel_data
 			WHERE id = ?',
-			[$row['id']]);
+			[$row['id']])) {
+			return false;
+		}
 	}
+
+	return true;
 }
 /**
  * Whether a user holds the Mactrack Viewer realm (the realm that protects

@@ -131,7 +131,10 @@ Dashboard.  Earlier versions registered the panels as shared system panels;
 on upgrade every user who placed one gets a result row of their own, their
 dashboard placements move to it keeping their order and height, and the
 shared result (and its cached renders) is removed, so the next poller run
-fills each user's panel through the realm check.  A panel an
+fills each user's panel through the realm check.  If the move cannot finish
+(for example a write fails, or Intropage has no placement table), MacTrack
+does not record the sync as done and retries the move on the next poller
+run.  A panel an
 administrator disabled in Intropage stays disabled when MacTrack re-syncs.
 Device status raises a red alarm when an enabled device is down or in
 error, yellow when one is unknown and green when all are up; the other panels

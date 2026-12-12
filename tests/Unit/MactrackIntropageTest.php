@@ -222,7 +222,7 @@ describe('sync', function () {
 		mactrack_test_queue_return('db_column_exists', true);
 		mactrack_test_queue_return('db_fetch_insert_id', 90);
 
-		mactrack_intropage_sync();
+		expect(mactrack_intropage_migrate_system_rows('mactrack_fleet_inventory'))->toBeTrue();
 
 		$writes = array_values(array_filter($GLOBALS['__test_db_calls'], function ($call) {
 			return $call['fn'] === 'db_execute_prepared';
@@ -268,6 +268,75 @@ describe('sync', function () {
 		'already per-user' => [['panel_id' => 'mactrack_fleet_inventory', 'level' => 1, 'enabled' => 1], true],
 		'older Intropage'  => [['panel_id' => 'mactrack_fleet_inventory', 'level' => 0, 'enabled' => 1], false],
 	]);
+	it('leaves the fingerprint unsaved without the placement table and saves it once a later sync can move the rows', function () {
+		$GLOBALS['__test_intropage']['existing'] = [['panel_id' => 'mactrack_fleet_inventory', 'level' => 0, 'enabled' => 1]];
+
+		mactrack_test_queue_return_for('db_table_exists', 'plugin_intropage_panel_dashboard', false);
+
+		mactrack_intropage_sync();
+
+		expect($GLOBALS['__test_config_options'])->not->toHaveKey('mactrack_intropage_sync');
+		expect($GLOBALS['__test_cacti_log'][0])->toBe('WARNING: Unable to move the shared Intropage result of mactrack_fleet_inventory to per-user rows; retrying on the next sync');
+
+		$GLOBALS['__test_matched_returns'] = [];
+
+		mactrack_intropage_sync();
+
+		expect($GLOBALS['__test_config_options']['mactrack_intropage_sync'])->toBe(mactrack_intropage_hash(mactrack_intropage_panels()));
+	});
+
+	it('leaves the fingerprint unsaved when a write fails and retries the move once the panel is already per-user', function ($failing) {
+		$GLOBALS['__test_intropage']['existing'] = [['panel_id' => 'mactrack_fleet_vendors', 'level' => 0, 'enabled' => 1]];
+
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'SELECT * FROM plugin_intropage_panel_data', [['id' => '51', 'user_id' => '0', 'priority' => '2', 'refresh_interval' => '300']]);
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'SELECT DISTINCT user_id', [['user_id' => '8']]);
+		mactrack_test_queue_return_for('db_execute_prepared', $failing, false);
+		$GLOBALS['__test_insert_id'] = 95;
+
+		mactrack_intropage_sync();
+
+		// The shared result row (stubbed for every panel) could not be moved for any of them.
+		expect($GLOBALS['__test_config_options'])->not->toHaveKey('mactrack_intropage_sync');
+		expect(cacti_sizeof($GLOBALS['__test_cacti_log']))->toBe(cacti_sizeof(mactrack_intropage_panels()));
+
+		// The registration now carries the new level; the move still runs and finishes.
+		$GLOBALS['__test_intropage']['existing']                    = [['panel_id' => 'mactrack_fleet_vendors', 'level' => 1, 'enabled' => 1]];
+		$GLOBALS['__test_matched_returns']['db_execute_prepared']   = [];
+		$GLOBALS['__test_db_calls']                                 = [];
+
+		mactrack_intropage_sync();
+
+		$sql = implode(' ', array_column($GLOBALS['__test_db_calls'], 'sql'));
+
+		expect($sql)->toContain('DELETE FROM plugin_intropage_panel_data');
+		expect($GLOBALS['__test_config_options']['mactrack_intropage_sync'])->toBe(mactrack_intropage_hash(mactrack_intropage_panels()));
+
+		unset($GLOBALS['__test_insert_id']);
+	})->with([
+		'new row insert'    => ['INSERT INTO plugin_intropage_panel_data'],
+		'placement move'    => ['UPDATE IGNORE plugin_intropage_panel_dashboard'],
+		'placement cleanup' => ['DELETE FROM plugin_intropage_panel_dashboard'],
+		'render cache'      => ['DELETE FROM plugin_intropage_panel_render_cache'],
+		'shared row'        => ['DELETE FROM plugin_intropage_panel_data WHERE id'],
+	]);
+
+	it('treats a missing new row id as a failed move', function () {
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'SELECT * FROM plugin_intropage_panel_data', [['id' => '61', 'refresh_interval' => '300']]);
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'SELECT DISTINCT user_id', [['user_id' => '4']]);
+		mactrack_test_queue_return('db_fetch_insert_id', 0);
+		mactrack_test_queue_return('db_fetch_insert_id', 66);
+
+		expect(mactrack_intropage_migrate_system_rows('mactrack_fleet_macwatch'))->toBeFalse();
+		expect(mactrack_intropage_migrate_system_rows('mactrack_fleet_macwatch'))->toBeTrue();
+	});
+
+	it('has nothing to move without the panel data table', function () {
+		mactrack_test_queue_return_for('db_table_exists', 'plugin_intropage_panel_data', false);
+
+		expect(mactrack_intropage_migrate_system_rows('mactrack_fleet_macwatch'))->toBeTrue();
+		expect($GLOBALS['__test_db_calls'])->toBe([]);
+	});
+
 	it('keeps a panel an administrator disabled in Intropage disabled', function () {
 		$GLOBALS['__test_intropage']['existing'] = [['panel_id' => 'mactrack_fleet_macwatch', 'level' => 1, 'enabled' => '0']];
 
