@@ -4,6 +4,10 @@
 
 [Version 5.0 release notes and upgrade guidance](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/RELEASE_NOTES_5.0.md) · [Contributors and change history](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/COMMITS_5.0.md)
 
+--- 5.2.2 ---
+
+* feature#505: Label the ARP columns on the IP Addresses tab as ARP Device, ARP Device Hostname, ARP Interface and ARP Interface Name, with tooltips, and add Access Switch and Access Port columns (also in the CSV export) that show the switch and port the endpoint is connected to, taken from the port that learned the fewest MAC addresses in the same scan
+
 --- 5.2.1 ---
 
 * issue#496: Escape the device type description and sysDescr match in the Device Type filter options, the device type in the interface list, the sysDescr match, vendor filter values and edit header of the device types page, and the switch hostname in the ARP, MAC address and 802.1x lists
