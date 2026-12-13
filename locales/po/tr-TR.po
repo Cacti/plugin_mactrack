@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-11 16:57-0500\n"
+"POT-Creation-Date: 2026-12-13 09:51-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Turkish <https://translate.cacti.net/projects/cacti/mactrack/tr/>\n"
@@ -2150,13 +2150,21 @@ msgstr "MacTrack Üretici MAC'i Bulunamadı"
 msgid "Mactrack - ARP/IP View"
 msgstr "MacTrack - ARP/IP Görünümü"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Name"
-msgstr "Anahtar Adı"
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "Device"
+msgid "ARP Device"
+msgstr "Cihaz"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Hostname"
-msgstr "Ana Bilgisayar Adını Değiştir"
+#: mactrack_view_arp.php
+msgid "The device whose ARP table holds this address, usually a router or core switch."
+msgstr ""
+
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "Device Name"
+msgid "ARP Device Hostname"
+msgstr "Aygıt Adı"
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "ED IP Address"
@@ -2174,13 +2182,37 @@ msgstr "ED MAC Adresi"
 msgid "Vendor Name"
 msgstr "Satıcı adı"
 
-#: mactrack_view_arp.php mactrack_view_macs.php
-msgid "Port Number"
-msgstr "Port Numarası"
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "All Interfaces"
+msgid "ARP Interface"
+msgstr "Tüm Arayüzler"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Port Name"
-msgstr "Liman adı"
+#: mactrack_view_arp.php
+msgid "The ARP device interface the address was learned on, often a VLAN interface."
+msgstr ""
+
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "All Interfaces"
+msgid "ARP Interface Name"
+msgstr "Tüm Arayüzler"
+
+#: mactrack_view_arp.php
+msgid "Access Switch"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The switch the endpoint is connected to, as shown on the MAC Addresses tab."
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "Access Port"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The access switch port the endpoint is connected to."
+msgstr ""
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "Last Scan Date"
@@ -2286,6 +2318,18 @@ msgstr "Hub / Switch"
 #: mactrack_view_dot1x.php
 msgid "Mactrack - 802.1x View"
 msgstr "MacTrack - 802.1x Görünümü"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Name"
+msgstr "Anahtar Adı"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Hostname"
+msgstr "Ana Bilgisayar Adını Değiştir"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Port Name"
+msgstr "Liman adı"
 
 #: mactrack_view_dot1x.php
 msgid "Domain"
@@ -2591,6 +2635,10 @@ msgstr "En az bir Satır seçmelisiniz."
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
 msgstr "Aşağıdaki tabloları Toplanan tablodan silmek için 'Devam Et'i tıklayın."
+
+#: mactrack_view_macs.php
+msgid "Port Number"
+msgstr "Port Numarası"
 
 #: mactrack_view_macs.php
 msgid "VLAN ID"
