@@ -3294,10 +3294,13 @@ function mactrack_ips_store_hostname(string $scan_date, string $ip_address, stri
  * into. The port rows are matched on site, MAC and scan date; the IP is left
  * out because a port row carries only one of a MAC's addresses.
  *
- * When the MAC was seen on several devices, a device other than the router
- * is preferred, since the router usually learns the MAC through a downlink
- * to the access switch. The router's own port is used when it is the only
- * match, as for an endpoint connected to the core directly.
+ * When the MAC was seen on several ports, for example on a core to
+ * distribution link, a distribution to edge link and the edge port, the
+ * port that learned the fewest MACs in the scan is taken as the endpoint's
+ * port: an access port carries one or a few, a transit link carries every
+ * MAC behind it. On a tie a device other than the router is preferred, then
+ * the device and port names, so the router's own port is used when it is the
+ * only match, as for an endpoint connected to the core directly.
  *
  * @param array<int, array<string, mixed>> $ip_rows Rows of mac_track_ips.
  *
@@ -3310,43 +3313,50 @@ function mactrack_ips_access_ports(array $ip_rows): array {
 
 	foreach ($ip_rows as $row) {
 		if ($row['mac_address'] != '') {
-			$keys[$row['site_id'] . '|' . $row['mac_address'] . '|' . $row['scan_date']] = $row;
+			$keys[$row['site_id'] . '|' . $row['mac_address'] . '|' . $row['scan_date']] = [(int) $row['site_id'], $row['mac_address'], $row['scan_date']];
 		}
 	}
 
-	$ports = [];
+	$ports       = [];
+	$port_keys   = [];
+	$port_counts = [];
 
 	foreach (array_chunk($keys, 500) as $chunk) {
-		$macs  = array_values(array_unique(array_column($chunk, 'mac_address')));
-		$dates = array_values(array_unique(array_column($chunk, 'scan_date')));
-		$sites = array_values(array_unique(array_map('intval', array_column($chunk, 'site_id'))));
-
 		$rows = db_fetch_assoc_prepared('SELECT site_id, device_id, device_name, hostname,
 			mac_address, port_number, port_name, scan_date
 			FROM mac_track_ports
-			WHERE mac_address IN (' . implode(',', array_fill(0, count($macs), '?')) . ')
-			AND scan_date IN (' . implode(',', array_fill(0, count($dates), '?')) . ')
-			AND site_id IN (' . implode(',', array_fill(0, count($sites), '?')) . ')
-			ORDER BY device_name, port_number',
-			array_merge($macs, $dates, $sites));
+			WHERE (site_id, mac_address, scan_date) IN (' . implode(',', array_fill(0, count($chunk), '(?, ?, ?)')) . ')',
+			array_merge(...array_values($chunk)));
 
 		foreach ($rows ?: [] as $port) {
 			$ports[$port['site_id'] . '|' . $port['mac_address'] . '|' . $port['scan_date']][] = $port;
+
+			$port_keys[mactrack_ips_port_key($port)] = [(int) $port['site_id'], (int) $port['device_id'], $port['port_number'], $port['scan_date']];
+		}
+	}
+
+	foreach (array_chunk($port_keys, 500) as $chunk) {
+		$rows = db_fetch_assoc_prepared('SELECT site_id, device_id, port_number, scan_date, COUNT(*) AS macs
+			FROM mac_track_ports
+			WHERE (site_id, device_id, port_number, scan_date) IN (' . implode(',', array_fill(0, count($chunk), '(?, ?, ?, ?)')) . ')
+			GROUP BY site_id, device_id, port_number, scan_date',
+			array_merge(...array_values($chunk)));
+
+		foreach ($rows ?: [] as $count) {
+			$port_counts[mactrack_ips_port_key($count)] = (int) $count['macs'];
 		}
 	}
 
 	foreach ($ip_rows as $index => $row) {
-		$found = null;
+		$candidates = $ports[$row['site_id'] . '|' . $row['mac_address'] . '|' . $row['scan_date']] ?? [];
 
-		foreach ($ports[$row['site_id'] . '|' . $row['mac_address'] . '|' . $row['scan_date']] ?? [] as $port) {
-			if ($port['device_id'] != $row['device_id']) {
-				$found = $port;
+		usort($candidates, static fn ($a, $b) => [
+			$port_counts[mactrack_ips_port_key($a)] ?? PHP_INT_MAX, $a['device_id'] == $row['device_id'], $a['device_name'], $a['port_number'],
+		] <=> [
+			$port_counts[mactrack_ips_port_key($b)] ?? PHP_INT_MAX, $b['device_id'] == $row['device_id'], $b['device_name'], $b['port_number'],
+		]);
 
-				break;
-			}
-
-			$found ??= $port;
-		}
+		$found = $candidates[0] ?? null;
 
 		$ip_rows[$index]['access_device_name'] = $found['device_name'] ?? '';
 		$ip_rows[$index]['access_hostname']    = $found['hostname'] ?? '';
@@ -3355,6 +3365,17 @@ function mactrack_ips_access_ports(array $ip_rows): array {
 	}
 
 	return $ip_rows;
+}
+
+/**
+ * Returns the key of the switch port a mac_track_ports row belongs to.
+ *
+ * @param array<string, mixed> $port A row with site_id, device_id, port_number and scan_date.
+ *
+ * @return string
+ */
+function mactrack_ips_port_key(array $port): string {
+	return $port['site_id'] . '|' . $port['device_id'] . '|' . $port['port_number'] . '|' . $port['scan_date'];
 }
 
 /**

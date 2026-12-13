@@ -75,13 +75,37 @@ function mt_ap_port(int $device, string $mac, string $port, string $name = '', i
 	];
 }
 
-it('shows the access switch rather than the ARP device, and the ARP device only when it is the sole match', function () {
-	mactrack_test_queue_return('db_fetch_assoc_prepared', [
-		mt_ap_port(1, 'AA', 'Gi1/0/48', 'uplink'),
+/**
+ * Builds a per-port MAC count row.
+ *
+ * @param  int    $device Device identifier.
+ * @param  string $port   Port number.
+ * @param  int    $macs   MACs learned on the port in the scan.
+ * @return array<string, mixed>
+ */
+function mt_ap_count(int $device, string $port, int $macs): array {
+	return ['site_id' => 1, 'device_id' => $device, 'port_number' => $port, 'scan_date' => MT_AP_SCAN, 'macs' => $macs];
+}
+
+it('takes the port with the fewest MACs as the access port, preferring a device other than the ARP device on a tie', function () {
+	// AA: core (1) -> distribution (3) -> edge (7); the distribution switch sorts first by name
+	mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'mac_address, scan_date) IN', [
+		mt_ap_port(1, 'AA', 'Te1/1', 'to-dist'),
+		mt_ap_port(3, 'AA', 'Gi0/1', 'to-edge'),
 		mt_ap_port(7, 'AA', 'Gi1/0/5', 'desk-12'),
 		mt_ap_port(1, 'BB', 'Gi1/0/2'),
-		mt_ap_port(7, 'CC', 'Gi1/0/9', '', 2),
-		mt_ap_port(7, 'DD', 'Gi1/0/9', '', 1, '2026-12-12 06:00:00'),
+		mt_ap_port(1, 'CC', 'Gi1/0/3'),
+		mt_ap_port(9, 'CC', 'Gi1/0/3'),
+		mt_ap_port(7, 'DD', 'Gi1/0/9', '', 2),
+		mt_ap_port(7, 'EE', 'Gi1/0/9', '', 1, '2026-12-12 06:00:00'),
+	]);
+	mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'COUNT(*) AS macs', [
+		mt_ap_count(1, 'Te1/1', 40),
+		mt_ap_count(3, 'Gi0/1', 12),
+		mt_ap_count(7, 'Gi1/0/5', 1),
+		mt_ap_count(1, 'Gi1/0/2', 1),
+		mt_ap_count(1, 'Gi1/0/3', 1),
+		mt_ap_count(9, 'Gi1/0/3', 1),
 	]);
 
 	$rows = mactrack_ips_access_ports([
@@ -89,19 +113,21 @@ it('shows the access switch rather than the ARP device, and the ARP device only 
 		mt_ap_arp('BB'),
 		mt_ap_arp('CC'),
 		mt_ap_arp('DD'),
+		mt_ap_arp('EE'),
 		mt_ap_arp(''),
 	]);
 
 	expect(array_map(fn ($r) => [$r['access_device_name'], $r['access_hostname'], mactrack_ips_access_port_label($r)], $rows))->toBe([
 		['Switch 7', 'sw7.example.net', 'Gi1/0/5 (desk-12)'],
 		['Switch 1', 'sw1.example.net', 'Gi1/0/2'],
+		['Switch 9', 'sw9.example.net', 'Gi1/0/3'],
 		['', '', ''],
 		['', '', ''],
 		['', '', ''],
 	]);
 });
 
-it('looks the ports up in one bound query per 500 endpoints and not at all for an empty page', function () {
+it('binds exact site, MAC and scan date tuples in one query per 500 endpoints and none for an empty page', function () {
 	mactrack_ips_access_ports([]);
 	mactrack_ips_access_ports([mt_ap_arp('')]);
 
@@ -120,8 +146,8 @@ it('looks the ports up in one bound query per 500 endpoints and not at all for a
 	$calls = $GLOBALS['__test_db_calls'];
 
 	expect($calls)->toHaveCount(2)
-		->and($calls[0]['params'])->toHaveCount(502)
-		->and($calls[1]['params'])->toBe(['0000000001F4', MT_AP_SCAN, 1])
-		->and($calls[0]['sql'])->toContain('FROM mac_track_ports')
-		->and($calls[0]['sql'])->not->toContain('000000000000');
+		->and($calls[0]['params'])->toHaveCount(1500)
+		->and(array_slice($calls[0]['params'], 0, 3))->toBe([1, '000000000000', MT_AP_SCAN])
+		->and($calls[1]['params'])->toBe([1, '0000000001F4', MT_AP_SCAN])
+		->and(preg_replace('/\s+/', ' ', $calls[1]['sql']))->toContain('WHERE (site_id, mac_address, scan_date) IN ((?, ?, ?))');
 });
