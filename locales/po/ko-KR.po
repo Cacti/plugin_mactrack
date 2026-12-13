@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-11 16:57-0500\n"
+"POT-Creation-Date: 2026-12-13 09:51-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Korean <https://translate.cacti.net/projects/cacti/mactrack/ko/>\n"
@@ -2150,13 +2150,21 @@ msgstr "Mactrack 공급업체 MAC을 찾을 수 없음"
 msgid "Mactrack - ARP/IP View"
 msgstr "Mactrack - ARP/IP 보기"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Name"
-msgstr "스위치 이름"
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "Device"
+msgid "ARP Device"
+msgstr "장치"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Hostname"
-msgstr "호스트 이름 전환"
+#: mactrack_view_arp.php
+msgid "The device whose ARP table holds this address, usually a router or core switch."
+msgstr ""
+
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "Device Name"
+msgid "ARP Device Hostname"
+msgstr "장치 이름"
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "ED IP Address"
@@ -2174,13 +2182,37 @@ msgstr "ED MAC 주소"
 msgid "Vendor Name"
 msgstr "공급업체 이름"
 
-#: mactrack_view_arp.php mactrack_view_macs.php
-msgid "Port Number"
-msgstr "포트 번호"
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "All Interfaces"
+msgid "ARP Interface"
+msgstr "모든 인터페이스"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Port Name"
-msgstr "포트 이름"
+#: mactrack_view_arp.php
+msgid "The ARP device interface the address was learned on, often a VLAN interface."
+msgstr ""
+
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "All Interfaces"
+msgid "ARP Interface Name"
+msgstr "모든 인터페이스"
+
+#: mactrack_view_arp.php
+msgid "Access Switch"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The switch the endpoint is connected to, as shown on the MAC Addresses tab."
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "Access Port"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The access switch port the endpoint is connected to."
+msgstr ""
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "Last Scan Date"
@@ -2286,6 +2318,18 @@ msgstr "허브 / 스위치"
 #: mactrack_view_dot1x.php
 msgid "Mactrack - 802.1x View"
 msgstr "Mactrack - 802.1x 보기"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Name"
+msgstr "스위치 이름"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Hostname"
+msgstr "호스트 이름 전환"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Port Name"
+msgstr "포트 이름"
 
 #: mactrack_view_dot1x.php
 msgid "Domain"
@@ -2591,6 +2635,10 @@ msgstr "하나 이상의 행을 선택해야합니다."
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
 msgstr "집계 테이블에서 다음 행을 삭제하려면 '계속'을 클릭하십시오."
+
+#: mactrack_view_macs.php
+msgid "Port Number"
+msgstr "포트 번호"
 
 #: mactrack_view_macs.php
 msgid "VLAN ID"
