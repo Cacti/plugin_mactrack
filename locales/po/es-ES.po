@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti 1\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-11 16:57-0500\n"
+"POT-Creation-Date: 2026-12-13 09:51-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Spanish <https://translate.cacti.net/projects/cacti/mactrack/es/>\n"
@@ -2146,13 +2146,21 @@ msgstr "No se encontraron MAC de fabricantes de MacTrack"
 msgid "Mactrack - ARP/IP View"
 msgstr "MacTrack - Vista ARP/IP"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Name"
-msgstr "Nombre del Switch"
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "Device"
+msgid "ARP Device"
+msgstr "Dispositivo"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Hostname"
-msgstr "Nombre de equipo del Switch"
+#: mactrack_view_arp.php
+msgid "The device whose ARP table holds this address, usually a router or core switch."
+msgstr ""
+
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "Device Name"
+msgid "ARP Device Hostname"
+msgstr "Nombre de dispositivo"
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "ED IP Address"
@@ -2170,13 +2178,37 @@ msgstr "ED dirección MAC"
 msgid "Vendor Name"
 msgstr "Nombre del Fabricante"
 
-#: mactrack_view_arp.php mactrack_view_macs.php
-msgid "Port Number"
-msgstr "Número de Puerto"
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "All Interfaces"
+msgid "ARP Interface"
+msgstr "Todas las interfaces"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Port Name"
-msgstr "Nombre del Puerto"
+#: mactrack_view_arp.php
+msgid "The ARP device interface the address was learned on, often a VLAN interface."
+msgstr ""
+
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "All Interfaces"
+msgid "ARP Interface Name"
+msgstr "Todas las interfaces"
+
+#: mactrack_view_arp.php
+msgid "Access Switch"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The switch the endpoint is connected to, as shown on the MAC Addresses tab."
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "Access Port"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The access switch port the endpoint is connected to."
+msgstr ""
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "Last Scan Date"
@@ -2282,6 +2314,18 @@ msgstr "Concentrador/Conmutador"
 #: mactrack_view_dot1x.php
 msgid "Mactrack - 802.1x View"
 msgstr "MacTrack - Vista 802.1x"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Name"
+msgstr "Nombre del Switch"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Hostname"
+msgstr "Nombre de equipo del Switch"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Port Name"
+msgstr "Nombre del Puerto"
 
 #: mactrack_view_dot1x.php
 msgid "Domain"
@@ -2587,6 +2631,10 @@ msgstr "Debes seleccionar al menos una fila."
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
 msgstr "Haga click en 'Continuar' para eliminar las siguientes filas de la tabla de Agregados."
+
+#: mactrack_view_macs.php
+msgid "Port Number"
+msgstr "Número de Puerto"
 
 #: mactrack_view_macs.php
 msgid "VLAN ID"
