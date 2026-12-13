@@ -3288,6 +3288,91 @@ function mactrack_ips_store_hostname(string $scan_date, string $ip_address, stri
 }
 
 /**
+ * Adds the switch port each ARP row's endpoint was found on. An ARP row
+ * names the router that resolved the address, usually a core switch, while
+ * the MAC Addresses view shows the access switch the endpoint is plugged
+ * into. The port rows are matched on site, MAC and scan date; the IP is left
+ * out because a port row carries only one of a MAC's addresses.
+ *
+ * When the MAC was seen on several devices, a device other than the router
+ * is preferred, since the router usually learns the MAC through a downlink
+ * to the access switch. The router's own port is used when it is the only
+ * match, as for an endpoint connected to the core directly.
+ *
+ * @param array<int, array<string, mixed>> $ip_rows Rows of mac_track_ips.
+ *
+ * @return array<int, array<string, mixed>> The rows, each with access_device_name,
+ *                                          access_hostname, access_port_number and
+ *                                          access_port_name; empty when not found.
+ */
+function mactrack_ips_access_ports(array $ip_rows): array {
+	$keys = [];
+
+	foreach ($ip_rows as $row) {
+		if ($row['mac_address'] != '') {
+			$keys[$row['site_id'] . '|' . $row['mac_address'] . '|' . $row['scan_date']] = $row;
+		}
+	}
+
+	$ports = [];
+
+	foreach (array_chunk($keys, 500) as $chunk) {
+		$macs  = array_values(array_unique(array_column($chunk, 'mac_address')));
+		$dates = array_values(array_unique(array_column($chunk, 'scan_date')));
+		$sites = array_values(array_unique(array_map('intval', array_column($chunk, 'site_id'))));
+
+		$rows = db_fetch_assoc_prepared('SELECT site_id, device_id, device_name, hostname,
+			mac_address, port_number, port_name, scan_date
+			FROM mac_track_ports
+			WHERE mac_address IN (' . implode(',', array_fill(0, count($macs), '?')) . ')
+			AND scan_date IN (' . implode(',', array_fill(0, count($dates), '?')) . ')
+			AND site_id IN (' . implode(',', array_fill(0, count($sites), '?')) . ')
+			ORDER BY device_name, port_number',
+			array_merge($macs, $dates, $sites));
+
+		foreach ($rows ?: [] as $port) {
+			$ports[$port['site_id'] . '|' . $port['mac_address'] . '|' . $port['scan_date']][] = $port;
+		}
+	}
+
+	foreach ($ip_rows as $index => $row) {
+		$found = null;
+
+		foreach ($ports[$row['site_id'] . '|' . $row['mac_address'] . '|' . $row['scan_date']] ?? [] as $port) {
+			if ($port['device_id'] != $row['device_id']) {
+				$found = $port;
+
+				break;
+			}
+
+			$found ??= $port;
+		}
+
+		$ip_rows[$index]['access_device_name'] = $found['device_name'] ?? '';
+		$ip_rows[$index]['access_hostname']    = $found['hostname'] ?? '';
+		$ip_rows[$index]['access_port_number'] = $found['port_number'] ?? '';
+		$ip_rows[$index]['access_port_name']   = $found['port_name'] ?? '';
+	}
+
+	return $ip_rows;
+}
+
+/**
+ * Formats the access port of an ARP row as its number, followed by the
+ * port's name when it has one that differs.
+ *
+ * @param array<string, mixed> $row A row from mactrack_ips_access_ports().
+ *
+ * @return string
+ */
+function mactrack_ips_access_port_label(array $row): string {
+	$number = (string) $row['access_port_number'];
+	$name   = (string) $row['access_port_name'];
+
+	return ($name != '' && $name != $number) ? "$number ($name)" : $number;
+}
+
+/**
  * Runs a DELETE in batches until a batch comes back short, so a large
  * backlog (tens of millions of rows the first time retention works) never
  * becomes one transaction that holds locks, undo and replica lag for hours.

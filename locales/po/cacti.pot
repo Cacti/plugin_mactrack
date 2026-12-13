@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Cacti 5.2\n"
+"Project-Id-Version: Cacti 5.2.1\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-11 16:57-0500\n"
+"POT-Creation-Date: 2026-12-13 09:51-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Cacti Developers <developers@cacti.net>>\n"
 "Language-Team: Cacti Developers <developers@cacti.net>\n"
@@ -2145,12 +2145,16 @@ msgstr ""
 msgid "Mactrack - ARP/IP View"
 msgstr ""
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Name"
+#: mactrack_view_arp.php
+msgid "ARP Device"
 msgstr ""
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Hostname"
+#: mactrack_view_arp.php
+msgid "The device whose ARP table holds this address, usually a router or core switch."
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "ARP Device Hostname"
 msgstr ""
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
@@ -2169,12 +2173,32 @@ msgstr ""
 msgid "Vendor Name"
 msgstr ""
 
-#: mactrack_view_arp.php mactrack_view_macs.php
-msgid "Port Number"
+#: mactrack_view_arp.php
+msgid "ARP Interface"
 msgstr ""
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Port Name"
+#: mactrack_view_arp.php
+msgid "The ARP device interface the address was learned on, often a VLAN interface."
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "ARP Interface Name"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "Access Switch"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The switch the endpoint is connected to, as shown on the MAC Addresses tab."
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "Access Port"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The access switch port the endpoint is connected to."
 msgstr ""
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
@@ -2280,6 +2304,18 @@ msgstr ""
 
 #: mactrack_view_dot1x.php
 msgid "Mactrack - 802.1x View"
+msgstr ""
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Name"
+msgstr ""
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Hostname"
+msgstr ""
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Port Name"
 msgstr ""
 
 #: mactrack_view_dot1x.php
@@ -2583,6 +2619,10 @@ msgstr ""
 
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
+msgstr ""
+
+#: mactrack_view_macs.php
+msgid "Port Number"
 msgstr ""
 
 #: mactrack_view_macs.php
