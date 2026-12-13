@@ -49,6 +49,33 @@ jobs:
         export MACTRACK_TEST_DB_USER=root
         export MACTRACK_TEST_DB_PASSWORD=cactiroot
         "$CACTI_PEST_BIN" --configuration=plugins/mactrack/phpunit.xml --coverage-clover="$CACTI_COVERAGE_CLOVER"
+      # web and CLI entry points include Cacti's auth/global bootstrap at load
+      # time, so a unit process cannot load them; their logic lives in lib/
+      coverage_unmeasured: |
+        cli/upgrade_database.php
+        mactrack_actions.php
+        mactrack_ajax_admin.php
+        mactrack_device_types.php
+        mactrack_devices.php
+        mactrack_import_ouidb.php
+        mactrack_macauth.php
+        mactrack_macwatch.php
+        mactrack_resolver.php
+        mactrack_scanner.php
+        mactrack_sites.php
+        mactrack_snmp.php
+        mactrack_utilities.php
+        mactrack_vendormacs.php
+        mactrack_view_arp.php
+        mactrack_view_dashboard.php
+        mactrack_view_devices.php
+        mactrack_view_dot1x.php
+        mactrack_view_graphs.php
+        mactrack_view_interfaces.php
+        mactrack_view_ips.php
+        mactrack_view_macs.php
+        mactrack_view_sites.php
+        poller_mactrack.php
       plugin_checks: |
         php tests/bin/validate-manifest.php
         if [ -n "$BASE_REF" ]; then php tests/bin/check-i18n-pot.php "$BASE_REF"; fi

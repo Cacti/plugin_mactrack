@@ -136,12 +136,13 @@ function mactrack_view_export_ips(): void {
 
 	$sql_where = '';
 
-	$port_results = mactrack_view_get_ip_records($sql_where, 0, false);
+	$port_results = mactrack_ips_access_ports(mactrack_view_get_ip_records($sql_where, 0, false));
 
 	$xport_array = [];
 	array_push($xport_array, '"site_name","hostname","device_name",' .
 		'"mac_address","vendor_name",' .
-		'"ip_address","dns_hostname","port_number","ifName","scan_date"');
+		'"ip_address","dns_hostname","port_number","ifName","scan_date",' .
+		'"access_device_name","access_hostname","access_port_number","access_port_name"');
 
 	if (cacti_sizeof($port_results)) {
 		foreach ($port_results as $port_result) {
@@ -152,6 +153,8 @@ function mactrack_view_export_ips(): void {
 				mactrack_format_mac($port_result['mac_address']), $port_result['vendor_name'],
 				$port_result['ip_address'], $port_result['dns_hostname'], $port_result['port_number'],
 				$port_result['ifName'], $scan_date,
+				$port_result['access_device_name'], $port_result['access_hostname'],
+				$port_result['access_port_number'], $port_result['access_port_name'],
 			]);
 		}
 	}
@@ -370,7 +373,7 @@ function mactrack_view_ips(): void {
 
 	$rows = plugin_get_rows_per_page();
 
-	$port_results = mactrack_view_get_ip_records($sql_where, $rows, true);
+	$port_results = mactrack_ips_access_ports(mactrack_view_get_ip_records($sql_where, $rows, true));
 
 	// prevent table scans, either a device or site must be selected
 
@@ -406,11 +409,12 @@ function mactrack_view_ips(): void {
 			'sort'    => 'ASC'
 		],
 		'device_name' => [
-			'display' => __('Switch Name', 'mactrack'),
+			'display' => __('ARP Device', 'mactrack'),
+			'tip'     => __('The device whose ARP table holds this address, usually a router or core switch.', 'mactrack'),
 			'sort'    => 'ASC'
 		],
 		'hostname' => [
-			'display' => __('Switch Hostname', 'mactrack'),
+			'display' => __('ARP Device Hostname', 'mactrack'),
 			'sort'    => 'ASC'
 		],
 		'ip_address' => [
@@ -440,14 +444,25 @@ function mactrack_view_ips(): void {
 			'sort'    => 'ASC'
 		],
 		'port_number' => [
-			'display' => __('Port Number', 'mactrack'),
+			'display' => __('ARP Interface', 'mactrack'),
+			'tip'     => __('The ARP device interface the address was learned on, often a VLAN interface.', 'mactrack'),
 			'align'   => 'left',
 			'sort'    => 'DESC'
 		],
 		'ifName' => [
-			'display' => __('Port Name', 'mactrack'),
+			'display' => __('ARP Interface Name', 'mactrack'),
 			'align'   => 'left',
 			'sort'    => 'ASC'
+		],
+		'nosort_access_switch' => [
+			'display' => __('Access Switch', 'mactrack'),
+			'tip'     => __('The switch the endpoint is connected to, as shown on the MAC Addresses tab.', 'mactrack'),
+			'align'   => 'left'
+		],
+		'nosort_access_port' => [
+			'display' => __('Access Port', 'mactrack'),
+			'tip'     => __('The access switch port the endpoint is connected to.', 'mactrack'),
+			'align'   => 'left'
 		],
 		'scan_date' => [
 			'display' => __('Last Scan Date', 'mactrack'),
@@ -487,6 +502,8 @@ function mactrack_view_ips(): void {
 			form_selectable_cell(filter_value($port_result['vendor_name'], get_request_var('filter')), $i);
 			form_selectable_cell($port_result['port_number'], $i, '', 'left');
 			form_selectable_cell(!is_null($port_result['ifName']) ? $port_result['ifName'] : '', $i, '', 'left');
+			form_selectable_ecell($port_result['access_device_name'], $i, '', 'left');
+			form_selectable_ecell(mactrack_ips_access_port_label($port_result), $i, '', 'left');
 			form_selectable_cell($port_result['scan_date'], $i, '', 'left');
 
 			form_end_row();
@@ -495,9 +512,9 @@ function mactrack_view_ips(): void {
 		}
 	} else {
 		if (get_request_var('site_id') == -1 && get_request_var('device_id') == -1) {
-			print '<tr><td colspan="10"><em>' . __('You must first choose a Site, Device or other search criteria.', 'mactrack') . '</em></td></tr>';
+			print '<tr><td colspan="' . $columns . '"><em>' . __('You must first choose a Site, Device or other search criteria.', 'mactrack') . '</em></td></tr>';
 		} else {
-			print '<tr><td colspan="10"><em>' . __('No Mactrack IP Results Found', 'mactrack') . '</em></td></tr>';
+			print '<tr><td colspan="' . $columns . '"><em>' . __('No Mactrack IP Results Found', 'mactrack') . '</em></td></tr>';
 		}
 	}
 
