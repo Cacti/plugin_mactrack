@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-11 16:57-0500\n"
+"POT-Creation-Date: 2026-12-13 09:51-0500\n"
 "PO-Revision-Date: 2026-12-12 01:56+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Vietnamese <https://translate.cacti.net/projects/cacti/mactrack/vi/>\n"
@@ -2150,13 +2150,21 @@ msgstr "Không tìm thấy MAC nhà cung cấp MacTrack nào"
 msgid "Mactrack - ARP/IP View"
 msgstr "Mactrack - Chế độ xem ARP/IP"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Name"
-msgstr "Tên chuyển đổi"
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "Device"
+msgid "ARP Device"
+msgstr "Thiết bị"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Hostname"
-msgstr "Đổi tên máy chủ"
+#: mactrack_view_arp.php
+msgid "The device whose ARP table holds this address, usually a router or core switch."
+msgstr ""
+
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "Device Name"
+msgid "ARP Device Hostname"
+msgstr "Tên thiết bị"
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "ED IP Address"
@@ -2174,13 +2182,37 @@ msgstr "Địa chỉ MAC ED"
 msgid "Vendor Name"
 msgstr "Tên nhà cung cấp"
 
-#: mactrack_view_arp.php mactrack_view_macs.php
-msgid "Port Number"
-msgstr "Mã cổng"
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "All Interfaces"
+msgid "ARP Interface"
+msgstr "Tất cả các giao diện"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Port Name"
-msgstr "Tên cổng"
+#: mactrack_view_arp.php
+msgid "The ARP device interface the address was learned on, often a VLAN interface."
+msgstr ""
+
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "All Interfaces"
+msgid "ARP Interface Name"
+msgstr "Tất cả các giao diện"
+
+#: mactrack_view_arp.php
+msgid "Access Switch"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The switch the endpoint is connected to, as shown on the MAC Addresses tab."
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "Access Port"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The access switch port the endpoint is connected to."
+msgstr ""
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "Last Scan Date"
@@ -2286,6 +2318,18 @@ msgstr "Hub / Switch"
 #: mactrack_view_dot1x.php
 msgid "Mactrack - 802.1x View"
 msgstr "Mactrack - Chế độ xem 802.1x"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Name"
+msgstr "Tên chuyển đổi"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Hostname"
+msgstr "Đổi tên máy chủ"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Port Name"
+msgstr "Tên cổng"
 
 #: mactrack_view_dot1x.php
 msgid "Domain"
@@ -2591,6 +2635,10 @@ msgstr "Bạn phải chọn ít nhất một Hàng."
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
 msgstr "Nhấp vào 'Tiếp tục' để xóa các hàng sau khỏi bảng Tổng hợp."
+
+#: mactrack_view_macs.php
+msgid "Port Number"
+msgstr "Mã cổng"
 
 #: mactrack_view_macs.php
 msgid "VLAN ID"
