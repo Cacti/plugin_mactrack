@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-11 16:57-0500\n"
+"POT-Creation-Date: 2026-12-13 09:51-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Afrikaans <https://translate.cacti.net/projects/cacti/mactrack/af/>\n"
@@ -2150,13 +2150,21 @@ msgstr "Geen Mactrack-verskaffer-MAC's gevind nie"
 msgid "Mactrack - ARP/IP View"
 msgstr "Mactrack - ARP/IP-aansig"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Name"
-msgstr "Skakelaarnaam"
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "Device"
+msgid "ARP Device"
+msgstr "Toestel"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Switch Hostname"
-msgstr "Skakelaar-gasheernaam"
+#: mactrack_view_arp.php
+msgid "The device whose ARP table holds this address, usually a router or core switch."
+msgstr ""
+
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "Device Name"
+msgid "ARP Device Hostname"
+msgstr "Toestelnaam"
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "ED IP Address"
@@ -2174,13 +2182,37 @@ msgstr "ED MAC-adres"
 msgid "Vendor Name"
 msgstr "Verskaffernaam"
 
-#: mactrack_view_arp.php mactrack_view_macs.php
-msgid "Port Number"
-msgstr "Poortnommer"
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "All Interfaces"
+msgid "ARP Interface"
+msgstr "Alle koppelvlakke"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
-msgid "Port Name"
-msgstr "Poortnaam"
+#: mactrack_view_arp.php
+msgid "The ARP device interface the address was learned on, often a VLAN interface."
+msgstr ""
+
+#: mactrack_view_arp.php
+#, fuzzy
+#| msgid "All Interfaces"
+msgid "ARP Interface Name"
+msgstr "Alle koppelvlakke"
+
+#: mactrack_view_arp.php
+msgid "Access Switch"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The switch the endpoint is connected to, as shown on the MAC Addresses tab."
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "Access Port"
+msgstr ""
+
+#: mactrack_view_arp.php
+msgid "The access switch port the endpoint is connected to."
+msgstr ""
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "Last Scan Date"
@@ -2286,6 +2318,18 @@ msgstr "Spilpunt/Skakelaar"
 #: mactrack_view_dot1x.php
 msgid "Mactrack - 802.1x View"
 msgstr "Mactrack - 802.1x-aansig"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Name"
+msgstr "Skakelaarnaam"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Switch Hostname"
+msgstr "Skakelaar-gasheernaam"
+
+#: mactrack_view_dot1x.php mactrack_view_macs.php
+msgid "Port Name"
+msgstr "Poortnaam"
 
 #: mactrack_view_dot1x.php
 msgid "Domain"
@@ -2591,6 +2635,10 @@ msgstr "Jy moet ten minste een Ry kies."
 #: mactrack_view_macs.php
 msgid "Click 'Continue' to Delete the following rows from Aggregated table."
 msgstr "Klik 'Gaan voort' om die volgende rye uit die saamgevoegde tabel te skrap."
+
+#: mactrack_view_macs.php
+msgid "Port Number"
+msgstr "Poortnommer"
 
 #: mactrack_view_macs.php
 msgid "VLAN ID"
