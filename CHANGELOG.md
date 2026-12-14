@@ -4,6 +4,10 @@
 
 [Version 5.0 release notes and upgrade guidance](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/RELEASE_NOTES_5.0.md) · [Contributors and change history](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/COMMITS_5.0.md)
 
+--- develop ---
+
+* issue: Remove the unused function `mactrack_get_dns_from_ip()`; names are resolved in `mactrack_resolver.php`
+
 --- 5.2.2 ---
 
 * feature#505: Label the ARP columns on the IP Addresses tab as ARP Device, ARP Device Hostname, ARP Interface and ARP Interface Name, with tooltips, and add Access Switch and Access Port columns (also in the CSV export) that show the switch and port the endpoint is connected to, taken from the port that learned the fewest MAC addresses in the same scan
