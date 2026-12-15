@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Swedish <https://translate.cacti.net/projects/cacti/mactrack/sv/>\n"
@@ -195,11 +195,11 @@ msgstr "Alla platser"
 msgid "No Site"
 msgstr "Plats"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Valda"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "Senaste körtid"
 msgid "No Mactrack Devices"
 msgstr "Inga Mactrack-enheter"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "Ingen"
 
@@ -2230,11 +2230,6 @@ msgstr "Du måste först välja en plats, enhet eller andra sökkriterier."
 msgid "No Mactrack IP Results Found"
 msgstr "Inga IP-resultat hittades i Mactrack"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "Enhet"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "IP-adresser"
@@ -2346,6 +2341,10 @@ msgstr "Inga Mactrack 802.1X-sessioner hittades"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Skanningsresultat för 802.1X"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "Enhet"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
