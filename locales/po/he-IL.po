@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Hebrew (Israel) <https://translate.cacti.net/projects/cacti/mactrack/he_IL/>\n"
@@ -195,11 +195,11 @@ msgstr "כל האתרים"
 msgid "No Site"
 msgstr "אתר"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "נבחר"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "משך אחרון"
 msgid "No Mactrack Devices"
 msgstr "אין התקנים של MacTrack"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "ללא"
 
@@ -2230,11 +2230,6 @@ msgstr "תחילה עליך לבחור אתר, התקן או קריטריון ח
 msgid "No Mactrack IP Results Found"
 msgstr "לא נמצאו תוצאות IP של MacTrack"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "התקן"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "IP"
@@ -2346,6 +2341,10 @@ msgstr "לא נמצאו הפעלות 802.1x של MacTrack"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Dot1x סורק"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "התקן"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
