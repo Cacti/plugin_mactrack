@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:56+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Malagasy <https://translate.cacti.net/projects/cacti/mactrack/mg_MG/>\n"
@@ -195,11 +195,11 @@ msgstr "Toerana rehetra"
 msgid "No Site"
 msgstr "Toerana"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Voafidy"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "Faharetana farany"
 msgid "No Mactrack Devices"
 msgstr "Tsy misy Fitaovana Mactrack"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "Tsy misy"
 
@@ -2230,11 +2230,6 @@ msgstr "Tsy maintsy misafidy Toerana, Fitaovana na fepetra fikarohana hafa aloha
 msgid "No Mactrack IP Results Found"
 msgstr "Tsy misy vokatra IP Mactrack hita"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "Fitaovana"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "Adiresy IP"
@@ -2346,6 +2341,10 @@ msgstr "Tsy misy fotoam-pifandraisana Mactrack 802.1x hita"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Vokatry ny fitiliana Dot1x"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "Fitaovana"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
