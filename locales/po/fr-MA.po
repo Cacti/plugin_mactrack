@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:56+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: French <https://translate.cacti.net/projects/cacti/mactrack/fr_MA/>\n"
@@ -195,11 +195,11 @@ msgstr "Tous les sites"
 msgid "No Site"
 msgstr "Site"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Sélectionné"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "Dernière durée"
 msgid "No Mactrack Devices"
 msgstr "Aucun équipement Mactrack"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "Aucun"
 
@@ -2230,11 +2230,6 @@ msgstr "Vous devez d'abord choisir un site, un appareil ou d'autres critères de
 msgid "No Mactrack IP Results Found"
 msgstr "Aucun résultat IP Mactrack trouvé"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "Équipement"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "IP's"
@@ -2346,6 +2341,10 @@ msgstr "Aucune session 802.1x Mactrack trouvée"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Scanner Dot1x"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "Équipement"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
