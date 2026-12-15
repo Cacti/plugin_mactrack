@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Greek <https://translate.cacti.net/projects/cacti/mactrack/el/>\n"
@@ -195,11 +195,11 @@ msgstr "Όλα τα Αξιοθέατα"
 msgid "No Site"
 msgstr "Ιστοσελίδα"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Επιλεγμένο"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "Τελευταία Διάρκεια"
 msgid "No Mactrack Devices"
 msgstr "Δεν υπάρχουν συσκευές MacTrack"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "Κανένα"
 
@@ -2230,11 +2230,6 @@ msgstr "Πρέπει πρώτα να επιλέξετε ένα Site, Device ή �
 msgid "No Mactrack IP Results Found"
 msgstr "Δεν βρέθηκαν αποτελέσματα IP MacTrack"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "Συσκευή"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "IP"
@@ -2346,6 +2341,10 @@ msgstr "Δεν βρέθηκαν συνεδρίες MacTrack 802.1x"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Scanner Dot1x"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "Συσκευή"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
