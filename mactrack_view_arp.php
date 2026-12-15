@@ -591,7 +591,36 @@ function mactrack_ip_address_filter(): void {
 						</select>
 					</td>
 					<td>
-						<?php print __('Device', 'mactrack'); ?>
+						<?php print __('IP\'s', 'mactrack'); ?>
+					</td>
+					<td>
+						<select id='rows'>
+							<?php
+	if (cacti_sizeof($rows_selector) > 0) {
+		foreach ($rows_selector as $key => $value) {
+			print '<option value="' . $key . '"';
+
+			if (get_request_var('rows') == $key) {
+				print ' selected';
+			} print '>' . $value . '</option>';
+		}
+	}
+	?>
+						</select>
+					</td>
+					<td>
+						<span>
+							<button type='submit' id='go' class='ui-button ui-corner-all ui-widget ui-state-active'><?php print __esc('Go', 'mactrack'); ?></button>
+							<button type='button' id='clear' class='ui-button ui-corner-all ui-widget'><?php print __esc('Clear', 'mactrack'); ?></button>
+							<button type='button' id='export' class='ui-button ui-corner-all ui-widget'><?php print __esc('Export', 'mactrack'); ?></button>
+						</span>
+					</td>
+				</tr>
+			</table>
+			<table class='filterTable'>
+				<tr>
+					<td>
+						<?php print __('ARP Device', 'mactrack'); ?>
 					</td>
 					<td>
 						<select id='device_id'>
@@ -649,31 +678,6 @@ function mactrack_ip_address_filter(): void {
 	}
 	?>
 						</select>
-					</td>
-					<td>
-						<?php print __('IP\'s', 'mactrack'); ?>
-					</td>
-					<td>
-						<select id='rows'>
-							<?php
-	if (cacti_sizeof($rows_selector) > 0) {
-		foreach ($rows_selector as $key => $value) {
-			print '<option value="' . $key . '"';
-
-			if (get_request_var('rows') == $key) {
-				print ' selected';
-			} print '>' . $value . '</option>';
-		}
-	}
-	?>
-						</select>
-					</td>
-					<td>
-						<span>
-							<button type='submit' id='go' class='ui-button ui-corner-all ui-widget ui-state-active'><?php print __esc('Go', 'mactrack'); ?></button>
-							<button type='button' id='clear' class='ui-button ui-corner-all ui-widget'><?php print __esc('Clear', 'mactrack'); ?></button>
-							<button type='button' id='export' class='ui-button ui-corner-all ui-widget'><?php print __esc('Export', 'mactrack'); ?></button>
-						</span>
 					</td>
 				</tr>
 			</table>
