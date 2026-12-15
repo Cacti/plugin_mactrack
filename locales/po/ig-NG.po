@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:56+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Igbo <https://translate.cacti.net/projects/cacti/mactrack/ig_NG/>\n"
@@ -195,11 +195,11 @@ msgstr "Saịtị Niile"
 msgid "No Site"
 msgstr "Saịtị"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Ahọpụtara"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "Ogologo Oge Ikpeazụ"
 msgid "No Mactrack Devices"
 msgstr "Enweghị Ngwaọrụ Mactrack"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "Ọ Dịghị Nke Ọ Bụla"
 
@@ -2230,11 +2230,6 @@ msgstr "Ị ga-ebu ụzọ họrọ Saịtị, Ngwaọrụ ma ọ bụ ụkpụr
 msgid "No Mactrack IP Results Found"
 msgstr "Ahụghị Nsonaazụ IP Mactrack Ọ bụla"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "Ngwaọrụ"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "IP gasị"
@@ -2346,6 +2341,10 @@ msgstr "Ahụghị Oge 802.1x Mactrack Ọ bụla"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Nsonaazụ Nnyocha Dot1x"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "Ngwaọrụ"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
