@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Korean <https://translate.cacti.net/projects/cacti/mactrack/ko/>\n"
@@ -195,11 +195,11 @@ msgstr "모든 사이트"
 msgid "No Site"
 msgstr "사이트"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "선택된"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "마지막 기간"
 msgid "No Mactrack Devices"
 msgstr "Mactrack 장치 없음"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "없음"
 
@@ -2230,11 +2230,6 @@ msgstr "먼저 사이트, 장치 또는 기타 검색 기준을 선택해야합�
 msgid "No Mactrack IP Results Found"
 msgstr "Mactrack IP 결과를 찾을 수 없음"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "장치"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "IP"
@@ -2346,6 +2341,10 @@ msgstr "Mactrack 802.1x 세션을 찾을 수 없음"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Dot1x 스캐너"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "장치"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
