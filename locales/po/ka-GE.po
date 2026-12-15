@@ -4,19 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr ""
-"Project-Id-Version: Cacti\n"
-"Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
-"PO-Revision-Date: 2026-12-12 01:55+0000\n"
-"Last-Translator: Anonymous <anonymous@cacti.net>\n"
-"Language-Team: Georgian <https://translate.cacti.net/projects/cacti/mactrack/ka/>\n"
-"Language: ka-GE\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: Cacti\nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-13 18:06-0500\nPO-Revision-Date: 2026-12-15 08:18+0000\nLast-Translator: Ekaterine papava <papava.e@gtu.ge>\nLanguage-Team: Georgian <https://translate.cacti.net/projects/cacti/mactrack/ka/>\nLanguage: ka-GE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site after repeated attempts. Review the Cacti log before continuing."
@@ -169,7 +157,7 @@ msgstr "სკანირების გაშვების დროებ�
 
 #: lib/mactrack_dashboard.php
 msgid "Table sizes"
-msgstr "ცხრილების ზომები"
+msgstr "ცხრილის ზომები"
 
 #: lib/mactrack_dashboard.php
 msgid "MacWatch activity"
@@ -197,13 +185,11 @@ msgstr "საიტი"
 
 #: lib/mactrack_dashboard.php
 msgid "Selected"
-msgstr "მონიშნული"
+msgstr "მონიშნულია"
 
 #: lib/mactrack_dashboard.php
-#, fuzzy
-#| msgid "Statuses Selected"
 msgid "# Selected"
-msgstr "არჩეული სტატუსები"
+msgstr "მონიშნული #"
 
 #: lib/mactrack_dashboard.php
 #, php-format
@@ -407,7 +393,7 @@ msgstr "ნაკლების ჩვენება"
 
 #: lib/mactrack_dashboard.php
 msgid "Open in a dialog"
-msgstr "დიალოგურ ფანჯარაში გახსნა"
+msgstr "გახსნა დიალოგურ ფანჯარაში"
 
 #: lib/mactrack_dashboard.php mactrack_utilities.php
 msgid "Refresh"
@@ -419,7 +405,7 @@ msgstr "გვერდიდან წაშლა"
 
 #: lib/mactrack_dashboard.php
 msgid "Drag to reorder card"
-msgstr "გადაათრიეთ ბარათის თანმიმდევრობის შესაცვლელად"
+msgstr "გადაათრიეთ ბარათის მიმდევრობის შესაცვლელად"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -715,7 +701,7 @@ msgstr "გასუფთავება"
 #: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_ips.php
 #: mactrack_view_macs.php
 msgid "Export"
-msgstr "გატანa"
+msgstr "გატანა"
 
 #: lib/mactrack_functions.php mactrack_devices.php mactrack_view_devices.php
 #: mactrack_view_ips.php
@@ -1119,7 +1105,7 @@ msgstr "არა"
 
 #: mactrack_device_types.php mactrack_view_macs.php
 msgid "Yes"
-msgstr "დიახ"
+msgstr "კი"
 
 #: mactrack_device_types.php
 msgid "No Mactrack Device Types Found"
@@ -1513,7 +1499,7 @@ msgstr "პირველად დანახული"
 
 #: mactrack_macwatch.php
 msgid "Last Seen"
-msgstr "ბოლოს ნანახია"
+msgstr "ბოლოს ნანახი"
 
 #: mactrack_macwatch.php
 msgid "Watches"
@@ -1838,7 +1824,7 @@ msgstr "ბიჯი"
 
 #: mactrack_utilities.php
 msgid "Table Sizes"
-msgstr "ცხრილების ზომები"
+msgstr "ცხრილის ზომები"
 
 #: mactrack_utilities.php
 msgid "Free"
@@ -2249,7 +2235,7 @@ msgstr "ჩვენება"
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "Most Recent"
-msgstr "უახლესი"
+msgstr "ყველაზე ახალი"
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "MAC"
@@ -2261,7 +2247,7 @@ msgstr "MacTrack - მართვის დაფა"
 
 #: mactrack_view_dashboard.php
 msgid "Invalid request. Please try again."
-msgstr "არასწორი მოთხოვნა. გთხოვთ, სცადოთ ხელახლა."
+msgstr "არასწორი მოთხოვნა. კიდევ სცადეთ."
 
 #: mactrack_view_dashboard.php
 msgid "Unknown card."
@@ -2755,7 +2741,7 @@ msgstr "უტილიტების გამოყენებისას �
 
 #: setup.php
 msgid "Data Retention"
-msgstr "მონაცემების შენახვა"
+msgstr "მონაცემების შენარჩუნება"
 
 #: setup.php
 msgid "How long should port MAC details be retained in the database."
