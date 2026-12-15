@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Afrikaans <https://translate.cacti.net/projects/cacti/mactrack/af/>\n"
@@ -195,11 +195,11 @@ msgstr "Alle terreine"
 msgid "No Site"
 msgstr "Terrein"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Gekies"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "Laaste tydsduur"
 msgid "No Mactrack Devices"
 msgstr "Geen Mactrack-toestelle nie"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "Geen"
 
@@ -2230,11 +2230,6 @@ msgstr "Jy moet eers 'n Terrein, Toestel of ander soekkriteria kies."
 msgid "No Mactrack IP Results Found"
 msgstr "Geen Mactrack IP-resultate gevind nie"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "Toestel"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "IP's"
@@ -2346,6 +2341,10 @@ msgstr "Geen Mactrack 802.1x-sessies gevind nie"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Dot1x-skandeerresultate"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "Toestel"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
