@@ -3184,13 +3184,18 @@ function mactrack_ips_store_hostname(string $scan_date, string $ip_address, stri
  * the device and port names, so the router's own port is used when it is the
  * only match, as for an endpoint connected to the core directly.
  *
- * @param array<int, array<string, mixed>> $ip_rows Rows of mac_track_ips.
+ * When the view is filtered by access switch, only ports on those switches
+ * are considered, so the column names the switch the row was matched on.
+ *
+ * @param array<int, array<string, mixed>> $ip_rows    Rows of mac_track_ips.
+ * @param int[]                            $device_ids Access switches to limit the
+ *                                                     ports to; [] for any.
  *
  * @return array<int, array<string, mixed>> The rows, each with access_device_name,
  *                                          access_hostname, access_port_number and
  *                                          access_port_name; empty when not found.
  */
-function mactrack_ips_access_ports(array $ip_rows): array {
+function mactrack_ips_access_ports(array $ip_rows, array $device_ids = []): array {
 	$keys = [];
 
 	foreach ($ip_rows as $row) {
@@ -3211,6 +3216,10 @@ function mactrack_ips_access_ports(array $ip_rows): array {
 			array_merge(...array_values($chunk)));
 
 		foreach ($rows ?: [] as $port) {
+			if (cacti_sizeof($device_ids) && !in_array((int) $port['device_id'], $device_ids, true)) {
+				continue;
+			}
+
 			$ports[$port['site_id'] . '|' . $port['mac_address'] . '|' . $port['scan_date']][] = $port;
 
 			$port_keys[mactrack_ips_port_key($port)] = [(int) $port['site_id'], (int) $port['device_id'], $port['port_number'], $port['scan_date']];
@@ -3273,6 +3282,81 @@ function mactrack_ips_access_port_label(array $row): string {
 	$name   = (string) $row['access_port_name'];
 
 	return ($name != '' && $name != $number) ? "$number ($name)" : $number;
+}
+
+/**
+ * Parses the IP Addresses view's Access Switch filter, a comma list of
+ * MacTrack device ids, into unique positive ids. An empty list means any
+ * switch.
+ *
+ * @param mixed $value The raw filter value.
+ *
+ * @return int[] The device ids, ascending.
+ */
+function mactrack_ips_access_device_ids($value): array {
+	$ids = [];
+
+	foreach (explode(',', is_scalar($value) ? (string) $value : '') as $part) {
+		$part = trim($part);
+
+		if (ctype_digit($part) && (int) $part > 0) {
+			$ids[(int) $part] = (int) $part;
+		}
+	}
+
+	sort($ids);
+
+	return $ids;
+}
+
+/**
+ * The request-variable validation for the Access Switch filter: an empty
+ * value or a comma list of device ids, kept per page.
+ *
+ * @return array<string, mixed> A validate_store_request_vars() filter entry.
+ */
+function mactrack_ips_access_device_ids_filter(): array {
+	return [
+		'filter'  => FILTER_VALIDATE_REGEXP,
+		'pageset' => true,
+		'default' => '',
+		'options' => ['options' => ['regexp' => '/^([0-9]+(,[0-9]+)*)?$/']]
+	];
+}
+
+/**
+ * The SQL condition limiting mac_track_ips rows to endpoints whose MAC was
+ * found on a port of one of the given access switches in the same site and
+ * scan, the same port rows the MAC Addresses view lists.
+ *
+ * @param int[]  $device_ids Access switch device ids from mactrack_ips_access_device_ids().
+ * @param string $alias      The mac_track_ips table alias.
+ *
+ * @return string The condition, or '' when no switch is selected.
+ */
+function mactrack_ips_access_device_sql(array $device_ids, string $alias = 'mti'): string {
+	$device_ids = array_map('intval', $device_ids);
+
+	if (!cacti_sizeof($device_ids)) {
+		return '';
+	}
+
+	return "EXISTS (SELECT 1 FROM mac_track_ports AS mtap
+		WHERE mtap.mac_address = $alias.mac_address
+		AND mtap.site_id = $alias.site_id
+		AND mtap.scan_date = $alias.scan_date
+		AND mtap.device_id IN (" . implode(', ', $device_ids) . '))';
+}
+
+/**
+ * The widget class for a multi-select filter: Cacti core's select2 "N
+ * selected" control, which core initializes itself, on Cacti 1.2.32 and
+ * newer, otherwise jquery.multiselect, which the page initializes.
+ *
+ * @return string select2-multi-count or multiselect.
+ */
+function mactrack_multiselect_class(): string {
+	return defined('CACTI_VERSION') && cacti_version_compare(CACTI_VERSION, '1.2.32', '>=') ? 'select2-multi-count' : 'multiselect';
 }
 
 /**
