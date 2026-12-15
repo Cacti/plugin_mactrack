@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:56+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Swahili <https://translate.cacti.net/projects/cacti/mactrack/sw_KE/>\n"
@@ -195,11 +195,11 @@ msgstr "Maeneo Yote"
 msgid "No Site"
 msgstr "Eneo"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Vilivyochaguliwa"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "Muda wa Mwisho"
 msgid "No Mactrack Devices"
 msgstr "Hakuna Vifaa vya Mactrack"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "Hakuna"
 
@@ -2230,11 +2230,6 @@ msgstr "Lazima kwanza uchague Eneo, Kifaa au kigezo kingine cha utafutaji."
 msgid "No Mactrack IP Results Found"
 msgstr "Hakuna Matokeo ya IP ya Mactrack Yaliyopatikana"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "Kifaa"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "Anwani za IP"
@@ -2346,6 +2341,10 @@ msgstr "Hakuna Vipindi vya Mactrack 802.1x Vilivyopatikana"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Matokeo ya Uchanganuzi wa Dot1x"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "Kifaa"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
