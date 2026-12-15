@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:56+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Zulu <https://translate.cacti.net/projects/cacti/mactrack/zu/>\n"
@@ -195,11 +195,11 @@ msgstr "Wonke Amasayithi"
 msgid "No Site"
 msgstr "Isayithi"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Kukhethiwe"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "Ubude Besikhathi Sokugcina"
 msgid "No Mactrack Devices"
 msgstr "Awakho Amadivayisi E-Mactrack"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "Akukho"
 
@@ -2230,11 +2230,6 @@ msgstr "Kufanele uqale ukhethe Isayithi, Idivayisi noma enye indlela yokusesha."
 msgid "No Mactrack IP Results Found"
 msgstr "Ayikho Imiphumela Ye-IP Ye-Mactrack Etholakele"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "Idivayisi"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "Ama-IP"
@@ -2346,6 +2341,10 @@ msgstr "Awekho Amaseshini E-Mactrack 802.1x Atholakele"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Imiphumela Yokuskena kwe-Dot1x"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "Idivayisi"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
