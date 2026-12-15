@@ -3310,6 +3310,21 @@ function mactrack_ips_access_device_ids($value): array {
 }
 
 /**
+ * The request-variable validation for the Access Switch filter: an empty
+ * value or a comma list of device ids, kept per page.
+ *
+ * @return array<string, mixed> A validate_store_request_vars() filter entry.
+ */
+function mactrack_ips_access_device_ids_filter(): array {
+	return [
+		'filter'  => FILTER_VALIDATE_REGEXP,
+		'pageset' => true,
+		'default' => '',
+		'options' => ['options' => ['regexp' => '/^([0-9]+(,[0-9]+)*)?$/']]
+	];
+}
+
+/**
  * The SQL condition limiting mac_track_ips rows to endpoints whose MAC was
  * found on a port of one of the given access switches in the same site and
  * scan, the same port rows the MAC Addresses view lists.

@@ -73,12 +73,7 @@ function mactrack_view_arp_validate_request_vars(): void {
 			'pageset' => true,
 			'default' => '-1'
 			],
-		'access_device_ids' => [
-			'filter'  => FILTER_VALIDATE_REGEXP,
-			'pageset' => true,
-			'default' => '',
-			'options' => ['options' => ['regexp' => '/^([0-9]+(,[0-9]+)*)?$/']]
-			],
+		'access_device_ids'  => mactrack_ips_access_device_ids_filter(),
 		'mac_filter_type_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
 			'pageset' => true,

@@ -174,6 +174,25 @@ it('parses the Access Switch filter into unique positive device ids', function (
 		->and(mactrack_ips_access_device_ids(['1']))->toBe([]);
 });
 
+it('accepts only an empty value or a comma list of ids for the Access Switch filter', function () {
+	$filter = mactrack_ips_access_device_ids_filter();
+
+	foreach (['', '3', '3,7,12'] as $valid) {
+		expect(filter_var($valid, $filter['filter'], $filter['options']))->toBe($valid);
+	}
+
+	foreach (['3,', ',3', '3,,7', '3;7', '-1', 'x'] as $invalid) {
+		expect(filter_var($invalid, $filter['filter'], $filter['options']))->toBeFalse();
+	}
+
+	expect($filter['pageset'])->toBeTrue()->and($filter['default'])->toBe('');
+});
+
+it('uses core select2 for the Access Switch filter on Cacti 1.2.32 and newer', function () {
+	expect(CACTI_VERSION)->toBe('1.2.32')
+		->and(mactrack_multiselect_class())->toBe('select2-multi-count');
+});
+
 it('limits ARP rows to MACs seen on the selected switches in the same site and scan', function () {
 	$sql = preg_replace('/\s+/', ' ', mactrack_ips_access_device_sql([3, 7]));
 
