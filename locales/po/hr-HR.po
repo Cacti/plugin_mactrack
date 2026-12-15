@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Croatian <https://translate.cacti.net/projects/cacti/mactrack/hr/>\n"
@@ -194,11 +194,11 @@ msgstr "Sve lokacije"
 msgid "No Site"
 msgstr "Lokacija"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Odabrano"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1418,8 +1418,8 @@ msgstr "Posljednje trajanje"
 msgid "No Mactrack Devices"
 msgstr "Nema Mactrack uređaja"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "Nijedan"
 
@@ -2229,11 +2229,6 @@ msgstr "Najprije morate odabrati lokaciju, uređaj ili drugi kriterij pretraživ
 msgid "No Mactrack IP Results Found"
 msgstr "Nisu pronađeni Mactrack IP rezultati"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "Uređaj"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "IP adrese"
@@ -2345,6 +2340,10 @@ msgstr "Nisu pronađene Mactrack 802.1x sesije"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Dot1x rezultati skeniranja"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "Uređaj"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
