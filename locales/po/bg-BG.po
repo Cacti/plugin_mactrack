@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Bulgarian <https://translate.cacti.net/projects/cacti/mactrack/bg/>\n"
@@ -195,11 +195,11 @@ msgstr "Всички обекти"
 msgid "No Site"
 msgstr "Tочка на продажба"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Избран"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "Последна продължителност"
 msgid "No Mactrack Devices"
 msgstr "Няма устройства на MacTrack"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "Няма"
 
@@ -2230,11 +2230,6 @@ msgstr "Първо трябва да изберете сайт, устройст
 msgid "No Mactrack IP Results Found"
 msgstr "Не са намерени IP резултати на MacTrack"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "Устройство"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "ПР"
@@ -2346,6 +2341,10 @@ msgstr "Не са намерени MacTrack 802.1x сесии"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "Dot1x скенер"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "Устройство"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
