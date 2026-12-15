@@ -73,6 +73,12 @@ function mactrack_view_arp_validate_request_vars(): void {
 			'pageset' => true,
 			'default' => '-1'
 			],
+		'access_device_ids' => [
+			'filter'  => FILTER_VALIDATE_REGEXP,
+			'pageset' => true,
+			'default' => '',
+			'options' => ['options' => ['regexp' => '/^([0-9]+(,[0-9]+)*)?$/']]
+			],
 		'mac_filter_type_id' => [
 			'filter'  => FILTER_VALIDATE_INT,
 			'pageset' => true,
@@ -136,7 +142,7 @@ function mactrack_view_export_ips(): void {
 
 	$sql_where = '';
 
-	$port_results = mactrack_ips_access_ports(mactrack_view_get_ip_records($sql_where, 0, false));
+	$port_results = mactrack_ips_access_ports(mactrack_view_get_ip_records($sql_where, 0, false), mactrack_ips_access_device_ids(get_request_var('access_device_ids')));
 
 	$xport_array = [];
 	array_push($xport_array, '"site_name","hostname","device_name",' .
@@ -282,6 +288,12 @@ function mactrack_view_get_ip_records(&$sql_where, $rows, $apply_limits = true):
 			' mti.device_id = ' . get_filter_request_var('device_id');
 	}
 
+	$access_sql = mactrack_ips_access_device_sql(mactrack_ips_access_device_ids(get_request_var('access_device_ids')));
+
+	if ($access_sql != '') {
+		$sql_where .= ($sql_where != '' ? ' AND ' : 'WHERE ') . $access_sql;
+	}
+
 	// prevent table scans, either a device or site must be selected
 	if (get_request_var('site_id') == -1 && get_request_var('device_id') == -1) {
 		if ($sql_where == '') {
@@ -373,7 +385,7 @@ function mactrack_view_ips(): void {
 
 	$rows = plugin_get_rows_per_page();
 
-	$port_results = mactrack_ips_access_ports(mactrack_view_get_ip_records($sql_where, $rows, true));
+	$port_results = mactrack_ips_access_ports(mactrack_view_get_ip_records($sql_where, $rows, true), mactrack_ips_access_device_ids(get_request_var('access_device_ids')));
 
 	// prevent table scans, either a device or site must be selected
 
@@ -511,7 +523,7 @@ function mactrack_view_ips(): void {
 			$i++;
 		}
 	} else {
-		if (get_request_var('site_id') == -1 && get_request_var('device_id') == -1) {
+		if (get_request_var('site_id') == -1 && get_request_var('device_id') == -1 && get_request_var('access_device_ids') == '') {
 			print '<tr><td colspan="' . $columns . '"><em>' . __('You must first choose a Site, Device or other search criteria.', 'mactrack') . '</em></td></tr>';
 		} else {
 			print '<tr><td colspan="' . $columns . '"><em>' . __('No Mactrack IP Results Found', 'mactrack') . '</em></td></tr>';
@@ -605,6 +617,35 @@ function mactrack_ip_address_filter(): void {
 				print ' selected';
 			} print '>' . html_escape($filter_device['device_name'] . '(' . $filter_device['hostname'] . ')') . '</option>';
 		}
+	}
+	?>
+						</select>
+					</td>
+					<td>
+						<?php print __('Access Switch', 'mactrack'); ?>
+					</td>
+					<td>
+						<select id='access_device_ids' multiple class='<?php print mactrack_multiselect_class(); ?>' data-select-all-text='<?php print __esc('All', 'mactrack'); ?>' data-select-count-text='<?php print __esc('Selected', 'mactrack'); ?>' data-selected-text='<?php print __esc('# Selected', 'mactrack'); ?>'>
+							<?php
+	$access_selected = mactrack_ips_access_device_ids(get_request_var('access_device_ids'));
+	$access_params   = [];
+	$access_where    = '';
+
+	if (get_request_var('site_id') != -1) {
+		$access_where  = 'AND site_id = ?';
+		$access_params = [get_request_var('site_id')];
+	}
+
+	// router-only devices (scan type 3) report no switch ports
+	$access_devices = db_fetch_assoc_prepared("SELECT device_id, device_name, hostname
+		FROM mac_track_devices
+		WHERE scan_type != 3
+		$access_where
+		ORDER BY device_name",
+		$access_params);
+
+	foreach ($access_devices ?: [] as $access_device) {
+		print '<option value="' . (int) $access_device['device_id'] . '"' . (in_array((int) $access_device['device_id'], $access_selected, true) ? ' selected' : '') . '>' . html_escape($access_device['device_name'] . ' (' . $access_device['hostname'] . ')') . '</option>';
 	}
 	?>
 						</select>
@@ -710,6 +751,7 @@ function mactrack_ip_address_filter(): void {
 				strURL  = urlPath+'plugins/mactrack/mactrack_view_arp.php?report=arp&header=false';
 				strURL += '&site_id=' + $('#site_id').val();
 				strURL += '&device_id=' + $('#device_id').val();
+				strURL += '&access_device_ids=' + ($('#access_device_ids').val() || []).join(',');
 				strURL += '&rows=' + $('#rows').val();
 				strURL += '&mac_filter_type_id=' + $('#mac_filter_type_id').val();
 				strURL += '&mac_filter=' + $('#mac_filter').val();
@@ -731,8 +773,65 @@ function mactrack_ip_address_filter(): void {
 				document.location = strURL;
 			}
 
+			// Cacti 1.2.32+ initializes select2-multi-count itself; older
+			// cores get jquery.multiselect. Either way the filter is applied
+			// once the dropdown closes with a changed selection.
+			function initAccessSwitchFilter() {
+				var $access = $('#access_device_ids');
+				var applied = ($access.val() || []).join(',');
+
+				function applyIfChanged() {
+					if (($access.val() || []).join(',') !== applied) {
+						applyFilter();
+					}
+				}
+
+				if ($access.hasClass('select2-multi-count')) {
+					$access.on('select2:close', applyIfChanged);
+
+					// select2 never initialized: a native multi-select only fires 'change'
+					$access.on('change', function() {
+						if (!$access.hasClass('select2-hidden-accessible')) {
+							applyIfChanged();
+						}
+					});
+				} else if ($.fn.multiselect) {
+					$access.multiselect({
+						menuHeight: $(window).height() * .7,
+						menuWidth: 'auto',
+						buttonWidth: 'auto',
+						noneSelectedText: $access.data('select-all-text'),
+						selectedText: $access.data('selected-text'),
+						selectedList: 1,
+						checkAllText: '<?php print __esc('All', 'mactrack'); ?>',
+						uncheckAllText: '<?php print __esc('None', 'mactrack'); ?>',
+						close: applyIfChanged
+					});
+
+					if ($.fn.multiselectfilter) {
+						$access.multiselectfilter({
+							label: '',
+							placeholder: '<?php print __esc('Search', 'mactrack'); ?>'
+						});
+					}
+				} else {
+					$access.on('change', applyIfChanged);
+				}
+			}
+
 			$(function() {
-				$('#site_id, #device_id, #rows, #scan_date').on('change', function() {
+				initAccessSwitchFilter();
+
+				// switches of the previous site are no longer listed, so drop them
+				$('#site_id').on('change', function() {
+					if ($(this).val() != '-1') {
+						$('#access_device_ids').val([]);
+					}
+
+					applyFilter();
+				});
+
+				$('#device_id, #rows, #scan_date').on('change', function() {
 					applyFilter();
 				});
 
