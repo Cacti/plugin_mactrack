@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: 2026-12-12 01:55+0000\n"
 "Last-Translator: Anonymous <anonymous@cacti.net>\n"
 "Language-Team: Amharic <https://translate.cacti.net/projects/cacti/mactrack/am/>\n"
@@ -195,11 +195,11 @@ msgstr "ሁሉም ጣቢያዎች"
 msgid "No Site"
 msgstr "ጣቢያ"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "የተመረጡ"
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 #, fuzzy
 #| msgid "Statuses Selected"
 msgid "# Selected"
@@ -1419,8 +1419,8 @@ msgstr "የመጨረሻ ቆይታ"
 msgid "No Mactrack Devices"
 msgstr "ምንም የMactrack መሳሪያዎች የሉም"
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr "ምንም"
 
@@ -2230,11 +2230,6 @@ msgstr "በመጀመሪያ ጣቢያ፣ መሣሪያ ወይም ሌላ የፍለ�
 msgid "No Mactrack IP Results Found"
 msgstr "ምንም የMactrack IP ውጤቶች አልተገኙም"
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr "መሣሪያ"
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr "IPዎች"
@@ -2346,6 +2341,10 @@ msgstr "ምንም የMactrack 802.1x ክፍለ ጊዜዎች አልተገኙም"
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
 msgstr "የDot1x ቅኝት ውጤቶች"
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
+msgstr "መሣሪያ"
 
 #: mactrack_view_dot1x.php
 msgid "Sessions"
