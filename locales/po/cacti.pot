@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Cacti 5.2.2\n"
 "Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-13 18:06-0500\n"
+"POT-Creation-Date: 2026-12-15 12:29-0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: Cacti Developers <developers@cacti.net>>\n"
 "Language-Team: Cacti Developers <developers@cacti.net>\n"
@@ -192,11 +192,11 @@ msgstr ""
 msgid "No Site"
 msgstr ""
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr ""
 
-#: lib/mactrack_dashboard.php
+#: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "# Selected"
 msgstr ""
 
@@ -1414,8 +1414,8 @@ msgstr ""
 msgid "No Mactrack Devices"
 msgstr ""
 
-#: mactrack_devices.php mactrack_utilities.php mactrack_view_devices.php
-#: setup.php
+#: mactrack_devices.php mactrack_utilities.php mactrack_view_arp.php
+#: mactrack_view_devices.php setup.php
 msgid "None"
 msgstr ""
 
@@ -2217,11 +2217,6 @@ msgstr ""
 msgid "No Mactrack IP Results Found"
 msgstr ""
 
-#: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_interfaces.php
-#: mactrack_view_macs.php
-msgid "Device"
-msgstr ""
-
 #: mactrack_view_arp.php mactrack_view_ips.php
 msgid "IP's"
 msgstr ""
@@ -2332,6 +2327,10 @@ msgstr ""
 
 #: mactrack_view_dot1x.php
 msgid "Dot1x Scan Results"
+msgstr ""
+
+#: mactrack_view_dot1x.php mactrack_view_interfaces.php mactrack_view_macs.php
+msgid "Device"
 msgstr ""
 
 #: mactrack_view_dot1x.php
