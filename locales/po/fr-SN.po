@@ -3408,8 +3408,8 @@ msgid "SNMP Timeout"
 msgstr "Délai maximum pour le SNMP"
 
 #: setup.php
-msgid "The maximum number of milliseconds Cacti will wait for an SNMP response (does not work with php-snmp support)."
-msgstr "Le temps maximum (en ms) que Cacti attendra pour une réponse SNMP (ne fonctionne pas avec php-snmp)."
+msgid "Enter the SNMP timeout in milliseconds. This setting also applies to PHP-SNMP. Retries can increase the total wait."
+msgstr ""
 
 #: setup.php
 msgid "SNMP Retries"
@@ -3722,3 +3722,6 @@ msgstr "Veuillez entrer l'adresse MAC ou la chaîne de correspondance d'adresse 
 #: setup.php
 msgid "Please add a reason for this entry."
 msgstr "Veuillez ajouter une raison pour cette entrée."
+
+#~ msgid "The maximum number of milliseconds Cacti will wait for an SNMP response (does not work with php-snmp support)."
+#~ msgstr "Le temps maximum (en ms) que Cacti attendra pour une réponse SNMP (ne fonctionne pas avec php-snmp)."
