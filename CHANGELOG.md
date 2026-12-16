@@ -4,11 +4,10 @@
 
 [Version 5.0 release notes and upgrade guidance](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/RELEASE_NOTES_5.0.md) · [Contributors and change history](https://github.com/Cacti/plugin_mactrack/blob/develop/docs/COMMITS_5.0.md)
 
---- develop ---
+--- 5.3 ---
 
 * issue#519: Correct the SNMP Timeout help on the device form to explain that PHP-SNMP honors the setting and retries can increase the total wait
 * feature#505: Add a multi-select Access Switch filter to the IP Addresses tab, which lists the addresses whose MAC was found on a port of the chosen switches in the same scan (the Device filter, now labelled ARP Device, matches only the ARP device); the Access Switch column then names the chosen switch. Both filters sit on their own row below Search. Uses the select2 multi-select on Cacti 1.2.32 and newer and jquery.multiselect on older versions
-* issue: Remove the unused function `mactrack_get_dns_from_ip()`; names are resolved in `mactrack_resolver.php`
 
 --- 5.2.2 ---
 
