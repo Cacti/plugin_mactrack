@@ -2019,7 +2019,7 @@ function mactrack_config_form(): void {
 	'snmp_timeout' => [
 		'method'        => 'textbox',
 		'friendly_name' => __('SNMP Timeout', 'mactrack'),
-		'description'   => __('The maximum number of milliseconds Cacti will wait for an SNMP response (does not work with php-snmp support).', 'mactrack'),
+		'description'   => __('Enter the SNMP timeout in milliseconds. This setting also applies to PHP-SNMP. Retries can increase the total wait.', 'mactrack'),
 		'value'         => '|arg1:snmp_timeout|',
 		'max_length'    => '8',
 		'default'       => read_config_option('mt_snmp_timeout'),

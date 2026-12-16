@@ -80,6 +80,20 @@ it('leaves an already widened notify_schedule column alone', function () {
 	expect(array_filter($sql, fn ($s) => strpos($s, 'notify_schedule') !== false))->toBe([]);
 });
 
+it('keeps the device SNMP timeout in milliseconds with PHP-SNMP', function () {
+	global $fields_mactrack_device_edit;
+
+	$GLOBALS['__test_config_options']['mt_snmp_timeout'] = '1500';
+	mactrack_config_form();
+
+	$field = $fields_mactrack_device_edit['snmp_timeout'];
+
+	expect($field['default'])->toBe('1500')
+		->and($field['value'])->toBe('|arg1:snmp_timeout|')
+		->and($field['description'])->toContain('milliseconds', 'PHP-SNMP', 'Retries')
+		->not->toContain('does not work');
+});
+
 it('builds the MacWatch form with schedules in minutes', function () {
 	global $fields_mactrack_macw_edit;
 
