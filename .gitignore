@@ -19,8 +19,10 @@
 # | http://www.cacti.net/                                                   |
 # +-------------------------------------------------------------------------+
 
-locales/po/*.mo
-locales/LC_MESSAGES/*.mo
 .omc/
 .php-cs-fixer.cache
-locales/po/*.po
+
+# PHPUnit cache and the Clover coverage report that the plugin CI
+# workflow writes inside the plugin directory
+/.phpunit.cache/
+/coverage/
