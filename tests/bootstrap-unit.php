@@ -492,7 +492,7 @@ if (!function_exists('register_process')) {
 /*
  * lib/mactrack_task_lock.php reads the registry's engine once per process.
  * Recording it as not converted keeps every test on the named locks unless
- * it opts into the registry (tests/Unit/TaskLockTest.php).
+ * it opts into the registry (tests/unit/task_lock_test.php).
  */
 $GLOBALS['mactrack_task_registry_converted'] = false;
 
