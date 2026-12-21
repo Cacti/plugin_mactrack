@@ -577,12 +577,6 @@ function mactrack_view_export_macs(): void {
 
 	if (cacti_sizeof($port_results)) {
 		foreach ($port_results as $port_result) {
-			if (get_request_var('scan_date') == 1) {
-				$scan_date = $port_result['scan_date'];
-			} else {
-				$scan_date = $port_result['scan_date'];
-			}
-
 			$xport_array[] = mactrack_csv_row($port_result, $columns);
 		}
 	}
@@ -981,11 +975,7 @@ function mactrack_view_macs(): void {
 
 	if (cacti_sizeof($port_results)) {
 		foreach ($port_results as $port_result) {
-			if (get_request_var('scan_date') != 2) {
-				$scan_date = $port_result['scan_date'];
-			} else {
-				$scan_date = $port_result['scan_date'];
-			}
+			$scan_date = $port_result['scan_date'];
 
 			$key =  $port_result['mac_address'] . '-' . $port_result['ip_address'] . '-' .
 				$port_result['device_id'] . '-' . $port_result['port_number'] . '-' . strtotime($scan_date);
@@ -1173,19 +1163,11 @@ function mactrack_view_aggregated_macs(): void {
 		]
 	]);
 
-	if (get_request_var('rows') == 1) {
-		$display_text['scan_date'] = [
-			'display' => __('Last Scan Date', 'mactrack'),
-			'align'   => 'left',
-			'sort'    => 'DESC'
-		];
-	} else {
-		$display_text['scan_date'] = [
-			'display' => __('Last Scan Date', 'mactrack'),
-			'align'   => 'left',
-			'sort'    => 'DESC'
-		];
-	}
+	$display_text['scan_date'] = [
+		'display' => __('Last Scan Date', 'mactrack'),
+		'align'   => 'left',
+		'sort'    => 'DESC'
+	];
 
 	if (get_request_var('scan_date') == 3) {
 		$display_text['count_rec'] = [
