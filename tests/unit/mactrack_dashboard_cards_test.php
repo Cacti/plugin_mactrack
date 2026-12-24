@@ -14,6 +14,8 @@
  * test that depends on fresh counts uses a site list no other test uses.
  */
 
+require_once __DIR__ . '/../support/fresh_request.php';
+
 if (!defined('FILTER_VALIDATE_IS_NUMERIC_LIST')) {
 	define('FILTER_VALIDATE_IS_NUMERIC_LIST', 100001);
 }
@@ -76,12 +78,13 @@ function mactrack_dashboard_test_counts(array $overrides = []): array {
 /**
  * The SQL and parameters of the recorded calls to $fn.
  *
- * @param string $fn Stub name.
+ * @param string     $fn    Stub name.
+ * @param array|null $calls A fresh request's calls, or null for the current request.
  *
  * @return array<int, array{fn: string, sql: string, params: array}>
  */
-function mactrack_dashboard_test_calls(string $fn): array {
-	return array_values(array_filter($GLOBALS['__test_db_calls'], function ($call) use ($fn) {
+function mactrack_dashboard_test_calls(string $fn, ?array $calls = null): array {
+	return array_values(array_filter($calls ?? $GLOBALS['__test_db_calls'], function ($call) use ($fn) {
 		return $call['fn'] === $fn;
 	}));
 }
@@ -370,8 +373,13 @@ describe('card bodies', function () {
 	});
 
 	it('renders an empty vendor table for All Sites without a site condition', function () {
-		$html  = mactrack_dashboard_card_body('vendors');
-		$calls = mactrack_dashboard_test_calls('db_fetch_assoc_prepared');
+		// The vendors card also populates the request's All Sites inventory cache.
+		[$html, $queries] = mactrack_test_fresh_request(<<<'PHP'
+			require_once dirname($argv[3], 2) . '/lib/mactrack_dashboard.php';
+			$html = mactrack_dashboard_card_body('vendors');
+			echo json_encode([$html, $GLOBALS['__test_db_calls']]);
+			PHP);
+		$calls = mactrack_dashboard_test_calls('db_fetch_assoc_prepared', $queries);
 
 		expect($html)->toContain('No vendor data available.');
 		expect($calls[0]['sql'])->not->toContain('host_id');

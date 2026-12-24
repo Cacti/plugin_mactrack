@@ -7,9 +7,8 @@
 
 /*
  * Unit coverage for includes/intropage.php: the MacTrack Dashboard cards
- * published as Intropage panels. Intropage's API is stubbed only after the
- * "Intropage absent" case has run, since a declared function cannot be
- * removed again; the stubs record their calls in $GLOBALS['__test_intropage'].
+ * published as Intropage panels. The API stubs record their calls in
+ * $GLOBALS['__test_intropage'].
  */
 
 if (!function_exists('save_panel_result')) {
@@ -56,6 +55,8 @@ function mactrack_intropage_test_grant_realm(): void {
 	mactrack_test_queue_return('is_realm_allowed', true);
 }
 
+require_once __DIR__ . '/../support/fresh_request.php';
+
 beforeAll(function () {
 	require_once __DIR__ . '/../../includes/intropage.php';
 });
@@ -72,17 +73,27 @@ beforeEach(function () {
 
 describe('without Intropage', function () {
 	it('does nothing on sync when the registration API is absent', function () {
-		expect(function_exists('intropage_register_panel'))->toBeFalse();
+		if (function_exists('intropage_register_panel')) {
+			[$calls, $state] = mactrack_test_fresh_request(<<<'PHP'
+				mactrack_intropage_sync(true);
+				echo json_encode([$GLOBALS['__test_db_calls'], $GLOBALS['__test_config_options']]);
+				PHP);
+		} else {
+			mactrack_intropage_sync(true);
+			$calls = $GLOBALS['__test_db_calls'];
+			$state = $GLOBALS['__test_config_options'];
+		}
 
-		mactrack_intropage_sync(true);
-
-		expect($GLOBALS['__test_config_options'])->toBe([]);
-		expect($GLOBALS['__test_db_calls'])->toBe([]);
+		expect($calls)->toBe([])
+			->and($state)->toBe([]);
 	});
 
 	it('budgets five rows when Intropage cannot report the line count', function () {
-		expect(function_exists('get_panel_lines_count'))->toBeFalse();
-		expect(mactrack_intropage_lines(['height' => 'double'], 3))->toBe(5);
+		$value = function_exists('get_panel_lines_count')
+			? mactrack_test_fresh_request('echo json_encode(mactrack_intropage_lines([\'height\' => \'double\'], 3));')
+			: mactrack_intropage_lines(['height' => 'double'], 3);
+
+		expect($value)->toBe(5);
 	});
 });
 
@@ -136,8 +147,11 @@ describe('panel definitions', function () {
 	});
 
 	it('declares the site variable as string when Intropage is absent', function () {
-		expect(function_exists('intropage_registration_request_var_types'))->toBeFalse();
-		expect(mactrack_intropage_site_var_type())->toBe('string');
+		$value = function_exists('intropage_registration_request_var_types')
+			? mactrack_test_fresh_request('echo json_encode(mactrack_intropage_site_var_type());')
+			: mactrack_intropage_site_var_type();
+
+		expect($value)->toBe('string');
 	});
 
 	it('declares the site variable as numeric_list only when Intropage supports it', function () {

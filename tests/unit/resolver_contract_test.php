@@ -9,8 +9,17 @@ require_once dirname(__DIR__, 2) . '/lib/mactrack_dns_resolution.php';
 require_once dirname(__DIR__, 2) . '/Net/DNS2.php';
 
 test('the configured timeout reaches the resolver in seconds', function ($milliseconds, $seconds) {
-	$resolver = mactrack_create_dns_resolver(['192.0.2.53'], $milliseconds);
-	expect($resolver->timeout)->toBe($seconds);
+	// Match mactrack_resolver.php while Net_DNS2 autoloads its relative class paths.
+	$previous = get_include_path();
+	set_include_path(dirname(__DIR__, 2) . PATH_SEPARATOR . $previous);
+
+	try {
+		$resolver = mactrack_create_dns_resolver(['192.0.2.53'], $milliseconds);
+
+		expect($resolver->timeout)->toBe($seconds);
+	} finally {
+		set_include_path($previous);
+	}
 })->with([
 	['500', 0.5],
 	['1500', 1.5],
