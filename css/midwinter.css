@@ -217,6 +217,40 @@
 	border-color: var(--pill, #666666);
 }
 
+/*
+ * Cacti core turns every <button> into a jQuery UI button, and the themes
+ * restyle .ui-button and .ui-corner-all (gradients, square corners, padding,
+ * hover borders), several of them with !important. Re-assert the pill look
+ * on buttonized pills so they render the same in every theme.
+ */
+.mactrackPills .mactrackPill.ui-button {
+	min-height: 0;
+	margin: 0;
+	padding: 1px 7px !important;
+	border: 1px solid var(--pill, #b5b5b5) !important;
+	border-radius: 10px !important;
+	background: transparent !important;
+	color: inherit !important;
+	font: inherit;
+	font-size: 0.85em;
+	line-height: 1.5;
+	vertical-align: baseline;
+	box-shadow: none;
+	text-shadow: none;
+	transition: none;
+	transform: none;
+}
+
+.mactrackPills .mactrackPill.ui-button:hover,
+.mactrackPills .mactrackPill.ui-button.mactrackPillActive {
+	background: var(--pill, #666666) !important;
+	color: #ffffff !important;
+}
+
+.mactrackPills .mactrackPill.ui-button.mactrackPillActive {
+	border-color: var(--pill, #666666) !important;
+}
+
 .mactrackPill.int_up { --pill: #197a54; }
 .mactrackPill.int_up_wo_alias { --pill: #a85712; }
 .mactrackPill.int_errors { --pill: #93302a; }
