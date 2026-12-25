@@ -305,3 +305,27 @@ it('uses red class and label for unauthorized mac auth pill', function () {
 		->toContain('data-mac-authorized="0"')
 		->toContain('Unauthorized');
 });
+
+it('overrides the jQuery UI button styling in every pill stylesheet', function () {
+	$files = array_filter(
+		glob(dirname(__DIR__, 2) . '/css/*.css'),
+		fn ($file) => str_contains(file_get_contents($file), '.mactrackPill {')
+	);
+
+	expect($files)->not->toBeEmpty();
+
+	foreach ($files as $file) {
+		$css = file_get_contents($file);
+
+		expect(preg_match('/\.mactrackPills \.mactrackPill\.ui-button \{([^}]*)\}/', $css, $rule))
+			->toBe(1, basename($file) . ' is missing the buttonized pill override');
+
+		foreach (['padding', 'border', 'border-radius', 'background', 'color'] as $property) {
+			expect($rule[1])->toMatch('/\s' . $property . ':[^;]*!important;/');
+		}
+
+		expect($css)
+			->toContain('.mactrackPills .mactrackPill.ui-button:hover,')
+			->toContain('.mactrackPills .mactrackPill.ui-button.mactrackPillActive {');
+	}
+});
