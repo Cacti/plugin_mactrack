@@ -4,19 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr ""
-"Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: developers@cacti.net\n"
-"POT-Creation-Date: 2026-12-21 02:02+0000\n"
-"PO-Revision-Date: 2026-12-12 01:55+0000\n"
-"Last-Translator: Anonymous <anonymous@cacti.net>\n"
-"Language-Team: Swedish <https://translate.cacti.net/projects/cacti/mactrack/sv/>\n"
-"Language: sv-SE\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-21 02:02+0000\nPO-Revision-Date: 2026-12-26 12:11+0000\nLast-Translator: Daniel Nylander <daniel@danielnylander.se>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/mactrack/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site after repeated attempts. Review the Cacti log before continuing."
@@ -28,47 +16,47 @@ msgstr "MacTrack kunde inte initiera sin standardplats. Granska Cacti-loggen inn
 
 #: includes/intropage.php
 msgid "MacTrack sites, devices, device types and tracked interfaces."
-msgstr ""
+msgstr "MacTrack-sidor, enheter, enhetsformer och följda gränssnitt"
 
 #: includes/intropage.php
 msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
-msgstr ""
+msgstr "MacTrack enhets SNMP-status: up, down, okänt, fel och inaktiverad"
 
 #: includes/intropage.php
 msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
-msgstr ""
+msgstr "Aktiva MAC- och IP-adresser samt totalt antal aktiva och trunk-portar över MacTrack enheter"
 
 #: includes/intropage.php
 msgid "MacTrack scanning frequency, processes, runtime and retention settings."
-msgstr ""
+msgstr "MacTrack skanningsfrekvens, processer, körningstid och behållningstillstånd"
 
 #: includes/intropage.php
 msgid "Most recent MacTrack scan, scan durations and the slowest devices."
-msgstr ""
+msgstr "Senaste MacTrack-skan, skanningsvaro och de långsammaste enheterna"
 
 #: includes/intropage.php
 msgid "Row counts and sizes of the largest MacTrack tables."
-msgstr ""
+msgstr "Radsantal och storlek på de största MacTrack-tabellerna"
 
 #: includes/intropage.php
 msgid "MacWatch watched, discovered and last matched MAC addresses."
-msgstr ""
+msgstr "MAC-adresser som MacWatch övervakar, har upptäckt och senast matchat."
 
 #: includes/intropage.php
 msgid "OUI database entries and the vendors with the most MacTrack devices."
-msgstr ""
+msgstr "OUI-databasposter och leverantörer med mest MacTrack-enheter"
 
 #: includes/intropage.php
 msgid "This MacTrack panel is no longer available."
-msgstr ""
+msgstr "Den här MacTrack-panelen är inte längre tillgänglig"
 
 #: includes/intropage.php
 msgid "You do not have permission to view the MacTrack Dashboard."
-msgstr ""
+msgstr "Du har inte behörighet att visa MacTrack-dashboard."
 
 #: includes/intropage.php
 msgid "This panel has too much data to show here. Open the MacTrack Dashboard to see it."
-msgstr ""
+msgstr "Den här panelen innehåller för mycket data för att visas här. Öppna MacTrack-dashboard för att se den."
 
 #: lib/mactrack_activity.php
 msgid "Scanning devices"
@@ -190,25 +178,21 @@ msgid "All Sites"
 msgstr "Alla platser"
 
 #: lib/mactrack_dashboard.php
-#, fuzzy
-#| msgid "Site"
 msgid "No Site"
-msgstr "Plats"
+msgstr "Ingen plats"
 
 #: lib/mactrack_dashboard.php mactrack_view_arp.php
 msgid "Selected"
 msgstr "Valda"
 
 #: lib/mactrack_dashboard.php mactrack_view_arp.php
-#, fuzzy
-#| msgid "Statuses Selected"
 msgid "# Selected"
-msgstr "Valda statusar"
+msgstr "# Vald"
 
 #: lib/mactrack_dashboard.php
 #, php-format
 msgid "+%s more"
-msgstr ""
+msgstr "+%s mer"
 
 #: lib/mactrack_dashboard.php lib/mactrack_functions.php mactrack_sites.php
 #: mactrack_view_sites.php setup.php
@@ -407,7 +391,7 @@ msgstr "Visa mindre"
 
 #: lib/mactrack_dashboard.php
 msgid "Open in a dialog"
-msgstr "Öppna i dialogruta"
+msgstr "Öppna i en dialogruta"
 
 #: lib/mactrack_dashboard.php mactrack_utilities.php
 msgid "Refresh"
@@ -419,7 +403,7 @@ msgstr "Ta bort från sidan"
 
 #: lib/mactrack_dashboard.php
 msgid "Drag to reorder card"
-msgstr "Dra för att ändra kortens ordning"
+msgstr "Dra för att ändra ordning på kortet"
 
 #: lib/mactrack_functions.php mactrack_utilities.php mactrack_view_dot1x.php
 msgid "Running"
@@ -1439,7 +1423,7 @@ msgstr "Klicka på ”Fortsätt” för att ta bort följande auktoriserade MAC-
 #: mactrack_macauth.php
 #, php-format
 msgid "The MAC Address %s is already authorized."
-msgstr ""
+msgstr "MAC-adressen %s är redan godkänd."
 
 #: mactrack_macauth.php
 #, php-format
@@ -1509,11 +1493,11 @@ msgstr "Ärendenummer"
 
 #: mactrack_macwatch.php
 msgid "First Seen"
-msgstr "Sågs först"
+msgstr "Första synlig"
 
 #: mactrack_macwatch.php
 msgid "Last Seen"
-msgstr "Sågs senast"
+msgstr "Senast synlig"
 
 #: mactrack_macwatch.php
 msgid "Watches"
@@ -2151,20 +2135,16 @@ msgid "Mactrack - ARP/IP View"
 msgstr "Mactrack - ARP/IP-visning"
 
 #: mactrack_view_arp.php
-#, fuzzy
-#| msgid "Device"
 msgid "ARP Device"
-msgstr "Enhet"
+msgstr "ARP-enhet"
 
 #: mactrack_view_arp.php
 msgid "The device whose ARP table holds this address, usually a router or core switch."
-msgstr ""
+msgstr "Den enhet vars ARP-tabell innehåller denna adress, vanligtvis en router eller en central switch."
 
 #: mactrack_view_arp.php
-#, fuzzy
-#| msgid "Device Name"
 msgid "ARP Device Hostname"
-msgstr "Enhetsnamn"
+msgstr "ARP-enhetens namn"
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "ED IP Address"
@@ -2183,36 +2163,32 @@ msgid "Vendor Name"
 msgstr "Tillverkarens namn"
 
 #: mactrack_view_arp.php
-#, fuzzy
-#| msgid "All Interfaces"
 msgid "ARP Interface"
-msgstr "Alla gränssnitt"
+msgstr "ARP-gränssnitt"
 
 #: mactrack_view_arp.php
 msgid "The ARP device interface the address was learned on, often a VLAN interface."
-msgstr ""
+msgstr "ARP-gränssnittet där adressen lärdes in, ofta ett VLAN-gränssnitt."
 
 #: mactrack_view_arp.php
-#, fuzzy
-#| msgid "All Interfaces"
 msgid "ARP Interface Name"
-msgstr "Alla gränssnitt"
+msgstr "Namn på ARP-gränssnitt"
 
 #: mactrack_view_arp.php
 msgid "Access Switch"
-msgstr ""
+msgstr "Åtkomstswitch"
 
 #: mactrack_view_arp.php
 msgid "The switch the endpoint is connected to, as shown on the MAC Addresses tab."
-msgstr ""
+msgstr "Switchen där slutpunkten är ansluten, som visas på fliken MAC-adresser."
 
 #: mactrack_view_arp.php
 msgid "Access Port"
-msgstr ""
+msgstr "Åtkomstporten på switchen"
 
 #: mactrack_view_arp.php
 msgid "The access switch port the endpoint is connected to."
-msgstr ""
+msgstr "Åtkomstporten på switchen där slutpunkten är ansluten."
 
 #: mactrack_view_arp.php mactrack_view_dot1x.php mactrack_view_macs.php
 msgid "Last Scan Date"
@@ -2264,7 +2240,7 @@ msgstr "Okänt kort."
 
 #: mactrack_view_dashboard.php
 msgid "Add card"
-msgstr "Lägg till kort"
+msgstr "Lägg till kreditkort"
 
 #: mactrack_view_dashboard.php
 msgid "Add a dashboard card…"
@@ -2407,16 +2383,14 @@ msgid "Alias"
 msgstr "Alias"
 
 #: mactrack_view_interfaces.php
-#, fuzzy, no-php-format
-#| msgid "InBound %%%"
+#, no-php-format
 msgid "InBound %%"
-msgstr "Inkommande %"
+msgstr "Inkommande %%"
 
 #: mactrack_view_interfaces.php
-#, fuzzy, no-php-format
-#| msgid "OutBound %%%"
+#, no-php-format
 msgid "OutBound %%"
-msgstr "Utgående %"
+msgstr "Utgående %%"
 
 #: mactrack_view_interfaces.php
 msgid "In (B/S)"
@@ -3409,7 +3383,7 @@ msgstr "SNMP-tidsgräns"
 
 #: setup.php
 msgid "Enter the SNMP timeout in milliseconds. This setting also applies to PHP-SNMP. Retries can increase the total wait."
-msgstr ""
+msgstr "Skriv in SNMP-tidsgränsen i millisekunder. Denna inställning gäller också för PHP-SNMP. Försök kan öka totala väntetiden."
 
 #: setup.php
 msgid "SNMP Retries"
@@ -3717,7 +3691,7 @@ msgstr "MAC-adressmönster"
 
 #: setup.php
 msgid "Please enter the MAC Address or Mac Address Match string to be automatically authorized.  If you wish to authorize a group of MAC Addresses, you can use the wildcard character of '&#37;' anywhere in the MAC Address."
-msgstr "Ange den MAC-adress eller det MAC-adressmönster som ska auktoriseras automatiskt. Om du vill auktorisera en grupp MAC-adresser kan du använda jokertecknet ”%” var som helst i adressen."
+msgstr "Ange den MAC-adress eller det MAC-adressmönster som ska auktoriseras automatiskt. Om du vill auktorisera en grupp MAC-adresser kan du använda jokertecknet &#37; var som helst i adressen."
 
 #: setup.php
 msgid "Please add a reason for this entry."
