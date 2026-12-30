@@ -159,36 +159,17 @@ function mactrack_view_dot1x_validate_request_vars(): void {
 function mactrack_view_export_dot1x(): void {
 	mactrack_view_dot1x_validate_request_vars();
 
-	$sql_where  = '';
-	$sql_params = [];
-
-	$port_results = mactrack_view_get_dot1x_records($sql_where, $sql_params, 0, false);
-
-	$xport_array = [];
 	$columns = [
 		'site_name', 'hostname', 'device_name', 'domain', 'status', 'mac_address', 'ip_address',
 		'dns_hostname', 'port_number', 'ifName', 'username', 'scan_date',
 	];
-	$xport_array[] = mactrack_csv_row($columns);
 
-	if (cacti_sizeof($port_results)) {
-		foreach ($port_results as $port_result) {
-			$port_result['mac_address'] = mactrack_format_mac($port_result['mac_address']);
+	mactrack_csv_export('mactrack_dot1x_xport.csv', $columns, static function (string $store): array {
+		$sql_where  = '';
+		$sql_params = [];
 
-			if (get_request_var('scan_date') != 1) {
-				$port_result['scan_date'] = $port_result['max_scan_date'];
-			}
-
-			$xport_array[] = mactrack_csv_row($port_result, $columns);
-		}
-	}
-
-	header('Content-type: application/csv');
-	header('Content-Disposition: attachment; filename=mactrack_dot1x_xport.csv');
-
-	foreach ($xport_array as $xport_line) {
-		print $xport_line . "\n";
-	}
+		return mactrack_view_get_dot1x_records($sql_where, $sql_params, 0, false, $store);
+	}, 'mactrack_format_mac_column');
 }
 
 /**
@@ -200,16 +181,18 @@ function mactrack_view_export_dot1x(): void {
  *
  * @param string &$sql_where   Receives the generated SQL WHERE clause.
  * @param array  &$sql_params  Receives the bound parameter values for
- *                            the prepared statement.
+ *                             the prepared statement.
  * @param int    $rows         Number of rows per page, used to compute
- *                            the SQL LIMIT clause when $apply_limits
- *                            is true.
+ *                             the SQL LIMIT clause when $apply_limits
+ *                             is true.
  * @param bool   $apply_limits Whether to apply a SQL LIMIT clause
- *                            (default true).
+ *                             (default true).
+ * @param string $store        Temporary table to store the records in, instead of
+ *                             returning them; see mactrack_store_list().
  *
  * @return array The matching 802.1x authentication records.
  */
-function mactrack_view_get_dot1x_records(&$sql_where, &$sql_params, $rows, $apply_limits = true): array {
+function mactrack_view_get_dot1x_records(&$sql_where, &$sql_params, $rows, $apply_limits = true, string $store = ''): array {
 	$sql_params = [];
 
 	// status sql where (multi-select Status filter / status pill drill-down)
@@ -371,9 +354,13 @@ function mactrack_view_get_dot1x_records(&$sql_where, &$sql_params, $rows, $appl
 
 	if ($sql_where == '') {
 		return [];
-	} else {
-		return db_fetch_assoc_prepared($query_string, $sql_params) ?: [];
 	}
+
+	if ($store != '') {
+		return mactrack_store_list($store, $query_string, $sql_params);
+	}
+
+	return db_fetch_assoc_prepared($query_string, $sql_params) ?: [];
 }
 
 /**

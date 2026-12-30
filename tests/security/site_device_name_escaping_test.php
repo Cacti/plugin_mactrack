@@ -67,11 +67,11 @@ test('each export builds its data records with the shared CSV formatter', functi
 
 	foreach (mactrack_test_plugin_php_files() as $file) {
 		$source = file_get_contents(dirname(__DIR__, 2) . '/' . $file);
-		$rows  += substr_count($source, '$xport_array[] = mactrack_csv_row(');
+		$rows  += substr_count($source, '$xport_array[] = mactrack_csv_row(') + substr_count($source, "\tmactrack_csv_export('");
 		expect($source)->not->toMatch('/array_push\(\$xport_array,\s*\'"\'\s*\./');
 	}
 
-	expect($rows)->toBe(15);
+	expect($rows)->toBe(13);
 });
 
 test('site and device names are not printed raw in views, options or emails', function () {

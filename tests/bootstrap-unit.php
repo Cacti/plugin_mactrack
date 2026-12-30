@@ -114,7 +114,7 @@ function mactrack_test_queue_return($fn, $value) {
  *
  * @param string $fn       Cacti function name.
  * @param string $fragment Distinctive substring of the SQL.
- * @param mixed  $value    Value to hand back.
+ * @param mixed  $value    Value to hand back, or a closure that gets the bound values and returns it.
  *
  * @return void
  */
@@ -137,7 +137,7 @@ function mactrack_test_next_return($fn, $default, $sql = '') {
 
 		foreach ($GLOBALS['__test_matched_returns'][$fn] as $entry) {
 			if (strpos($flat, preg_replace('/\s+/', ' ', $entry[0])) !== false) {
-				return $entry[1];
+				return $entry[1] instanceof Closure ? $entry[1](end($GLOBALS['__test_db_calls'])['params']) : $entry[1];
 			}
 		}
 	}
@@ -160,6 +160,17 @@ if (!function_exists('db_execute')) {
 		$GLOBALS['__test_db_calls'][] = array('fn' => 'db_execute', 'sql' => $sql, 'params' => array());
 
 		return mactrack_test_next_return('db_execute', true);
+	}
+}
+
+if (!function_exists('db_error')) {
+	/**
+	 * Test stub standing in for Cacti core's db_error().
+	 *
+	 * @return string The message set in $GLOBALS['__test_db_error'], else an empty string.
+	 */
+	function db_error() {
+		return $GLOBALS['__test_db_error'] ?? '';
 	}
 }
 

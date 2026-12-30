@@ -4981,6 +4981,89 @@ function mactrack_csv_row(array $fields, array $columns = []): string {
 }
 
 /**
+ * Formats the MAC address of every row, as mactrack_format_mac() does.
+ *
+ * @param array<int, array<string, mixed>> $rows Rows with a mac_address.
+ *
+ * @return array<int, array<string, mixed>>
+ */
+function mactrack_format_mac_column(array $rows): array {
+	return array_map(static fn ($row) => ['mac_address' => mactrack_format_mac($row['mac_address'])] + $row, $rows);
+}
+
+/**
+ * Stores the rows of a list in a temporary table of this connection, in the
+ * order of the list.
+ *
+ * @param string $table  The name of the temporary table.
+ * @param string $sql    The query of the list, with its order.
+ * @param array  $params The bound values of the query.
+ *
+ * @return array{0?: string} The name of the table, or an empty array when it was not created.
+ */
+function mactrack_store_list(string $table, string $sql, array $params = []): array {
+	db_execute_prepared("DROP TEMPORARY TABLE IF EXISTS $table");
+
+	// This level reads without locks, so a scan can store its result meanwhile.
+	db_execute_prepared('SET TRANSACTION ISOLATION LEVEL READ COMMITTED');
+
+	$stored = db_execute_prepared("CREATE TEMPORARY TABLE $table (export_id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY) $sql", $params);
+
+	return $stored ? [$table] : [];
+}
+
+/**
+ * Sends a list as a CSV file. The list is stored in a temporary table first and
+ * then read and sent in parts, so that its size does not decide how much memory
+ * is needed, and a scan that ends meanwhile cannot shift the parts.
+ *
+ * @param string                  $filename The name of the downloaded file.
+ * @param array<int, string>      $columns  The columns, which are also the header.
+ * @param callable(string): array $store    Stores the list in the named table, see
+ *                                          mactrack_store_list().
+ * @param callable|null           $prepare  Changes the rows of a part before they are sent.
+ * @param int                     $rows     The number of rows of a part.
+ * @param string                  $target   Where the file is sent.
+ */
+function mactrack_csv_export(string $filename, array $columns, callable $store, ?callable $prepare = null, int $rows = 10000, string $target = 'php://output'): void {
+	$error  = db_error();
+	$stored = cacti_sizeof($store('mactrack_export')) > 0;
+
+	if (!$stored && db_error() !== $error) {
+		http_response_code(500);
+
+		return;
+	}
+
+	// A buffer would hold the complete file in memory.
+	while ($target == 'php://output' && ob_get_level() > 0 && ob_end_clean());
+
+	header('Content-type: application/csv');
+	header('Content-Disposition: attachment; filename=' . $filename);
+
+	$file = fopen($target, 'w');
+	$last = 0;
+
+	fwrite($file, mactrack_csv_row($columns) . "\n");
+
+	while ($stored) {
+		$part = db_fetch_assoc_prepared("SELECT * FROM mactrack_export WHERE export_id > ? ORDER BY export_id LIMIT $rows", [$last]);
+
+		if (!cacti_sizeof($part)) {
+			break;
+		}
+
+		$last = end($part)['export_id'];
+
+		foreach ($prepare ? $prepare($part) : $part as $row) {
+			fwrite($file, mactrack_csv_row($row, $columns) . "\n");
+		}
+	}
+
+	db_execute('DROP TEMPORARY TABLE IF EXISTS mactrack_export');
+}
+
+/**
  * Rejects an admin AJAX action that did not arrive as a POST.
  *
  * Cacti's csrf-magic checks the token on POST only, so a state change

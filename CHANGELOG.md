@@ -9,6 +9,7 @@
 * issue#519: Correct the SNMP Timeout help on the device form to explain that PHP-SNMP honors the setting and retries can increase the total wait
 * issue#526: Keep the interface and 802.1x status pills solid and rounded in every theme, including Linklight, Paper Plane and Dark, which restyled them as jQuery UI buttons
 * issue#528: Isolate the Intropage fallback, dashboard counts and DNS resolver tests across Pest workers
+* issue#534: Export long lists of MAC addresses, IP addresses, IP ranges and 802.1x sessions in parts, so that the memory limit of PHP does not stop the export, and fill in the scan date in the 802.1x export
 * feature#505: Add a multi-select Access Switch filter to the IP Addresses tab, which lists the addresses whose MAC was found on a port of the chosen switches in the same scan (the Device filter, now labelled ARP Device, matches only the ARP device); the Access Switch column then names the chosen switch. Both filters sit on their own row below Search. Uses the select2 multi-select on Cacti 1.2.32 and newer and jquery.multiselect on older versions
 
 --- 5.2.2 ---
