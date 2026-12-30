@@ -5017,6 +5017,10 @@ function mactrack_store_list(string $table, string $sql, array $params = []): ar
  * then read and sent in parts, so that its size does not decide how much memory
  * is needed, and a scan that ends meanwhile cannot shift the parts.
  *
+ * The file is sent while it is read, because a long list can take longer than a
+ * proxy waits for the first byte. When a read fails after that, the last line of
+ * the file says that it is incomplete. Before that, an error is sent.
+ *
  * @param string                  $filename The name of the downloaded file.
  * @param array<int, string>      $columns  The columns, which are also the header.
  * @param callable(string): array $store    Stores the list in the named table, see
@@ -5028,37 +5032,49 @@ function mactrack_store_list(string $table, string $sql, array $params = []): ar
 function mactrack_csv_export(string $filename, array $columns, callable $store, ?callable $prepare = null, int $rows = 10000, string $target = 'php://output'): void {
 	$error  = db_error();
 	$stored = cacti_sizeof($store('mactrack_export')) > 0;
+	$file   = null;
+	$sent   = 0;
 
-	if (!$stored && db_error() !== $error) {
-		http_response_code(500);
+	do {
+		$part = $stored ? db_fetch_assoc_prepared("SELECT * FROM mactrack_export WHERE export_id > ? ORDER BY export_id LIMIT $rows", [$sent]) : [];
+		$last = $part ? end($part)['export_id'] : $sent;
 
-		return;
-	}
+		if ($part && $prepare) {
+			$part = $prepare($part);
+		}
 
-	// A buffer would hold the complete file in memory.
-	while ($target == 'php://output' && ob_get_level() > 0 && ob_end_clean());
+		// The parts are read by other queries too, which report a failure only here.
+		$failed = $part === false || db_error() !== $error;
 
-	header('Content-type: application/csv');
-	header('Content-Disposition: attachment; filename=' . $filename);
+		if ($file === null) {
+			// A buffer would hold the complete file in memory.
+			while ($target == 'php://output' && ob_get_level() > 0 && ob_end_clean());
 
-	$file = fopen($target, 'w');
-	$last = 0;
+			$file = fopen($target, 'w');
 
-	fwrite($file, mactrack_csv_row($columns) . "\n");
+			if ($failed) {
+				http_response_code(500);
+				header('Content-type: text/plain; charset=UTF-8');
+			} else {
+				header('Content-type: application/csv');
+				header('Content-Disposition: attachment; filename=' . $filename);
+				fwrite($file, mactrack_csv_row($columns) . "\n");
+			}
+		}
 
-	while ($stored) {
-		$part = db_fetch_assoc_prepared("SELECT * FROM mactrack_export WHERE export_id > ? ORDER BY export_id LIMIT $rows", [$last]);
+		if ($failed) {
+			cacti_log("ERROR: The export $filename stopped after $sent rows", false, 'MACTRACK');
+			fwrite($file, mactrack_csv_row([__('INCOMPLETE: the export stopped after %d rows. See the Cacti log.', $sent, 'mactrack')]) . "\n");
 
-		if (!cacti_sizeof($part)) {
 			break;
 		}
 
-		$last = end($part)['export_id'];
-
-		foreach ($prepare ? $prepare($part) : $part as $row) {
+		foreach ($part as $row) {
 			fwrite($file, mactrack_csv_row($row, $columns) . "\n");
 		}
-	}
+
+		$sent = $last;
+	} while ($part && !connection_aborted());
 
 	db_execute('DROP TEMPORARY TABLE IF EXISTS mactrack_export');
 }

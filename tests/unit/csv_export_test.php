@@ -24,19 +24,10 @@
 
 uses(TestCase::class);
 
-if (!function_exists('get_order_string')) {
-	function get_order_string() {
-		return 'ORDER BY device_name ASC';
-	}
-}
-
+require_once dirname(__DIR__) . '/support/fresh_request.php';
 require_once dirname(__DIR__) . '/support/load_function.php';
 require_once dirname(__DIR__, 2) . '/lib/mactrack_functions.php';
 
-mactrack_test_load_function('mactrack_view_macs.php', 'mactrack_view_get_mac_records');
-mactrack_test_load_function('mactrack_view_arp.php', 'mactrack_view_get_ip_records');
-mactrack_test_load_function('mactrack_view_dot1x.php', 'mactrack_view_get_dot1x_records');
-mactrack_test_load_function('mactrack_view_ips.php', 'mactrack_view_get_ip_range_records');
 
 beforeEach(function () {
 	$GLOBALS['__test_db_calls']        = [];
@@ -101,15 +92,97 @@ it('sends only the header when the list needs a filter first', function () {
 	expect(file_get_contents($this->file))->toBe("\"name\"\n");
 });
 
-it('sends no file when the list cannot be stored', function () {
-	mactrack_csv_export('list.csv', ['name'], function (): array {
-		$GLOBALS['__test_db_error'] = 'Disk full';
+it('sends an error instead of a file when nothing was read', function (bool $stored) {
+	mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'FROM mactrack_export', false);
+	mactrack_csv_export('list.csv', ['name'], function ($store) use ($stored): array {
+		$GLOBALS['__test_db_error'] = $stored ? '' : 'Disk full';
 
-		return [];
+		return $stored ? [$store] : [];
 	}, target: $this->file);
 
-	expect(file_get_contents($this->file))->toBe('');
+	expect(file_get_contents($this->file))->toStartWith('"INCOMPLETE: the export stopped after 0 rows.');
 	expect(http_response_code(200))->toBe(500);
+	expect($GLOBALS['__test_cacti_log'])->toBe(['ERROR: The export list.csv stopped after 0 rows']);
+})->with(['the list is not stored' => false, 'the first part is not read' => true]);
+
+it('exports the complete list of each page, or says that the file is not complete', function (string $view, string $export, string $records, string $lost) {
+	[$csv, $log, $calls] = mactrack_test_fresh_request('[$view, $export, $records, $lost] = ' . var_export([$view, $export, $records, $lost], true) . ';' . <<<'PHP'
+
+		chdir(dirname($argv[2], 2));
+		require 'tests/support/load_function.php';
+		require 'lib/mactrack_functions.php';
+
+		function get_order_string() { return 'ORDER BY device_name'; }
+		function mactrack_view_macs_validate_request_vars() {}
+		function mactrack_view_arp_validate_request_vars() {}
+		function mactrack_view_ips_validate_request_vars() {}
+		function mactrack_view_dot1x_validate_request_vars() {}
+
+		mactrack_test_load_function("mactrack_view_$view.php", $export);
+		mactrack_test_load_function("mactrack_view_$view.php", $records);
+
+		foreach (['mac_filter', 'ip_filter', 'port_name_filter', 'filter', 'statuses', 'access_device_ids'] as $name) {
+			set_request_var($name, '');
+		}
+
+		foreach (['mac_filter_type_id', 'ip_filter_type_id', 'port_name_filter_type_id', 'scan_date', 'site_id', 'page'] as $name) {
+			set_request_var($name, '1');
+		}
+
+		foreach (['domain', 'device_id', 'vlan', 'authorized'] as $name) {
+			set_request_var($name, '-1');
+		}
+
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'FROM mactrack_export', function (array $params) use ($lost) {
+			$row = ['site_id' => 1, 'device_id' => 1, 'ip_range' => '10.0.0', 'site_name' => 'Rack', 'mac_address' => 'AABBCCDDEE01', 'scan_date' => '2026-12-01 00:00:00'];
+
+			return $params[0] ? ($lost == $params[0] ? false : []) : [['export_id' => 1] + $row, ['export_id' => 2] + $row];
+		});
+		mactrack_test_queue_return_for('db_fetch_assoc_prepared', 'FROM mac_track_ports', function () use ($lost) {
+			$GLOBALS['__test_db_error'] = $lost == 'ports' ? 'Connection lost' : '';
+
+			return [];
+		});
+
+		// The export cannot end this buffer, so that the test can read it.
+		error_reporting(E_ALL & ~E_NOTICE);
+		ob_start(null, 0, PHP_OUTPUT_HANDLER_CLEANABLE);
+		$export();
+		$csv = ob_get_contents();
+		ob_clean();
+		print json_encode([$csv, implode($GLOBALS['__test_cacti_log'] ?? []), $GLOBALS['__test_db_calls']]);
+		PHP);
+
+	$lines = explode("\n", rtrim($csv, "\n"));
+
+	$create = current(array_filter(array_column($calls, 'sql'), static fn ($sql) => str_starts_with($sql, 'CREATE')));
+
+	expect($create)->toMatch('/^CREATE TEMPORARY TABLE mactrack_export .*FROM mac_track_(ports|ips|dot1x|ip_ranges)\s.*ORDER BY device_name\s*$/s');
+
+	if ($lost == '') {
+		expect($lines)->toHaveCount(3);
+		expect($csv . $log)->not->toContain('stopped');
+	} elseif ($lost == 'ports') {
+		expect($csv)->toStartWith('"INCOMPLETE: the export stopped after 0 rows.');
+	} else {
+		expect($lines)->toHaveCount(4);
+		expect($lines[3])->toStartWith('"INCOMPLETE: the export stopped after 2 rows.');
+		expect($log)->toContain('stopped after 2 rows');
+	}
+})->with(function () {
+	$pages = [
+		['macs', 'mactrack_view_export_macs', 'mactrack_view_get_mac_records'],
+		['arp', 'mactrack_view_export_ips', 'mactrack_view_get_ip_records'],
+		['dot1x', 'mactrack_view_export_dot1x', 'mactrack_view_get_dot1x_records'],
+		['ips', 'mactrack_view_export_ip_ranges', 'mactrack_view_get_ip_range_records'],
+	];
+
+	foreach ($pages as $page) {
+		yield $page[0] . ', complete' => [...$page, ''];
+		yield $page[0] . ', later part not read' => [...$page, '2'];
+	}
+
+	yield 'arp, access ports not read' => [...$pages[1], 'ports'];
 });
 
 it('stores the list of an export without locking the scan tables', function (bool $created) {
@@ -155,33 +228,3 @@ it('exports rows with an equal sort value once while a scan changes the table', 
 
 	expect($ids)->toBe(range(1, 23));
 });
-
-it('stores the complete list of each page for its export', function (string $function, string $table, bool $with_params) {
-	foreach (['mac_filter', 'ip_filter', 'port_name_filter', 'filter', 'statuses', 'access_device_ids'] as $name) {
-		set_request_var($name, '');
-	}
-
-	foreach (['mac_filter_type_id', 'ip_filter_type_id', 'port_name_filter_type_id', 'scan_date', 'site_id', 'page'] as $name) {
-		set_request_var($name, '1');
-	}
-
-	foreach (['domain', 'device_id', 'vlan', 'authorized'] as $name) {
-		set_request_var($name, '-1');
-	}
-
-	$where  = '';
-	$params = [];
-
-	expect($with_params ? $function($where, $params, 0, false, 'mt_list') : $function($where, 0, false, 'mt_list'))->toBe(['mt_list']);
-
-	$sql = preg_replace('/\s+/', ' ', trim(end($GLOBALS['__test_db_calls'])['sql']));
-
-	expect($sql)->toStartWith('CREATE TEMPORARY TABLE mt_list ');
-	expect($sql)->toContain("FROM $table ");
-	expect($sql)->toEndWith(get_order_string());
-})->with([
-	['mactrack_view_get_mac_records', 'mac_track_ports', true],
-	['mactrack_view_get_ip_records', 'mac_track_ips', false],
-	['mactrack_view_get_dot1x_records', 'mac_track_dot1x', true],
-	['mactrack_view_get_ip_range_records', 'mac_track_ip_ranges', false],
-]);
