@@ -977,8 +977,8 @@ function mactrack_view_macs(): void {
 		foreach ($port_results as $port_result) {
 			$scan_date = $port_result['scan_date'];
 
-			$key =  $port_result['mac_address'] . '-' . $port_result['ip_address'] . '-' .
-				$port_result['device_id'] . '-' . $port_result['port_number'] . '-' . strtotime($scan_date);
+			$key = html_escape($port_result['mac_address'] . '-' . $port_result['ip_address'] . '-' .
+				$port_result['device_id'] . '-' . $port_result['port_number'] . '-' . strtotime($scan_date));
 
 			form_alternate_row('line' . $key, true);
 			form_selectable_cell(mactrack_interface_actions($port_result['device_id'], $port_result['port_number'], false), $key, '1%');
@@ -1000,9 +1000,9 @@ function mactrack_view_macs(): void {
 			form_selectable_cell(filter_value(mactrack_format_mac($port_result['mac_address']), get_request_var('filter')), $key);
 			form_selectable_cell($auth, $key);
 			form_selectable_cell(filter_value($port_result['vendor_name'], get_request_var('filter')), $key);
-			form_selectable_cell($port_result['port_number'], $key, '', 'left');
+			form_selectable_ecell($port_result['port_number'], $key, '', 'left');
 			form_selectable_cell(filter_value($port_result['port_name'], get_request_var('filter')), $key, '', 'left');
-			form_selectable_cell($port_result['vlan_id'], $key, '', 'left');
+			form_selectable_ecell($port_result['vlan_id'], $key, '', 'left');
 			form_selectable_cell(filter_value($port_result['vlan_name'], get_request_var('filter')), $key, '', 'left');
 			form_selectable_cell($scan_date, $key, '', 'left');
 
@@ -1228,9 +1228,9 @@ function mactrack_view_aggregated_macs(): void {
 			form_selectable_cell(filter_value(mactrack_format_mac($port_result['mac_address']), get_request_var('filter')), $key);
 			form_selectable_cell($auth, $key);
 			form_selectable_cell(filter_value($port_result['vendor_name'], get_request_var('filter')), $key);
-			form_selectable_cell($port_result['port_number'], $key, '', 'left');
+			form_selectable_ecell($port_result['port_number'], $key, '', 'left');
 			form_selectable_cell(filter_value($port_result['port_name'], get_request_var('filter')), $key, '', 'left');
-			form_selectable_cell($port_result['vlan_id'], $key, '', 'left');
+			form_selectable_ecell($port_result['vlan_id'], $key, '', 'left');
 			form_selectable_cell(filter_value($port_result['vlan_name'], get_request_var('filter')), $key, '', 'left');
 			form_selectable_cell(mactrack_aggregate_last_seen($port_result['scan_date'], $latest_scan, (int) $port_result['active_last']), $key, '', 'left');
 			form_selectable_cell($port_result['count_rec'], $key, '', 'right');

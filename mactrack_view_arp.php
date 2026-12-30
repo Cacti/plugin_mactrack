@@ -507,8 +507,8 @@ function mactrack_view_ips(): void {
 
 			form_selectable_cell(filter_value(mactrack_format_mac($port_result['mac_address']), get_request_var('filter')), $i);
 			form_selectable_cell(filter_value($port_result['vendor_name'], get_request_var('filter')), $i);
-			form_selectable_cell($port_result['port_number'], $i, '', 'left');
-			form_selectable_cell(!is_null($port_result['ifName']) ? $port_result['ifName'] : '', $i, '', 'left');
+			form_selectable_ecell($port_result['port_number'], $i, '', 'left');
+			form_selectable_ecell(!is_null($port_result['ifName']) ? $port_result['ifName'] : '', $i, '', 'left');
 			form_selectable_ecell($port_result['access_device_name'], $i, '', 'left');
 			form_selectable_ecell(mactrack_ips_access_port_label($port_result), $i, '', 'left');
 			form_selectable_cell($port_result['scan_date'], $i, '', 'left');

@@ -1254,24 +1254,24 @@ function mactrack_device_type(): void {
 			} else {
 				$function = __('N/A', 'mactrack');
 			}
-			form_selectable_cell($function, $device_type['device_type_id']);
+			form_selectable_ecell($function, $device_type['device_type_id']);
 
 			if (!empty($device_type['ip_scanning_function'])) {
 				$function = $device_type['ip_scanning_function'];
 			} else {
 				$function = __('N/A', 'mactrack');
 			}
-			form_selectable_cell($function, $device_type['device_type_id']);
+			form_selectable_ecell($function, $device_type['device_type_id']);
 
 			if (!empty($device_type['dot1x_scanning_function'])) {
 				$function = $device_type['dot1x_scanning_function'];
 			} else {
 				$function = __('N/A', 'mactrack');
 			}
-			form_selectable_cell($function, $device_type['device_type_id']);
+			form_selectable_ecell($function, $device_type['device_type_id']);
 
 			form_selectable_ecell($device_type['sysDescr_match'], $device_type['device_type_id']);
-			form_selectable_cell($device_type['sysObjectID_match'], $device_type['device_type_id']);
+			form_selectable_ecell($device_type['sysObjectID_match'], $device_type['device_type_id']);
 			form_selectable_cell($device_type['disabled'] != '' ? __('Yes') : __('No'), $device_type['device_type_id']);
 			form_checkbox_cell($device_type['description'], $device_type['device_type_id']);
 			form_end_row();

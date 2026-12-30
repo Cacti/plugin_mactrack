@@ -420,13 +420,13 @@ function mactrack_view(): void {
 				// zebra striped rows, status is conveyed by the Issues pills
 				$class = (($i % 2) == 1) ? 'odd' : 'even';
 
-				print "<tr id='line_" . $stat['device_id'] . '_' . $stat['ifName'] . "' class='tableRow selectable $class'>";
+				print "<tr id='line_" . $stat['device_id'] . '_' . html_escape($stat['ifName']) . "' class='tableRow selectable $class'>";
 			} else {
 				// find the background color and enclose it
 				$class = mactrack_int_row_class($stat);
 
 				if ($class) {
-					print "<tr id='line_" . $stat['device_id'] . '_' . $stat['ifName'] . "' class='tableRow selectable $class'>";
+					print "<tr id='line_" . $stat['device_id'] . '_' . html_escape($stat['ifName']) . "' class='tableRow selectable $class'>";
 				} else {
 					$class = (($i % 2) == 1) ? 'odd' : 'even';
 
