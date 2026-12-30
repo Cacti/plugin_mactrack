@@ -128,10 +128,13 @@ function api_mactrack_device_save($device_id, $host_id, $site_id, $hostname,
 			sync_mactrack_to_cacti($save);
 		} else {
 			raise_message(2);
-			mactrack_debug('ERROR: Cacti Device: (' . (is_scalar($device_id) ? (string) $device_id : '') . "/$host_id): $hostname, error on save: " . serialize($save));
+			mactrack_debug("ERROR: Cacti Device: ({$save['device_id']}/$host_id): $hostname, error on save");
 		}
 	} else {
-		mactrack_debug("ERROR: Cacti Device: ($device_id/$host_id): $hostname, error on verify: " . serialize($save));
+		// the record holds credentials, so only the names of the fields are logged
+		$fields = array_keys(array_intersect_key($_SESSION['sess_error_fields'] ?? [], $save));
+
+		mactrack_debug("ERROR: Cacti Device: ({$save['device_id']}/$host_id): $hostname, error on verify, invalid fields: " . implode(', ', $fields));
 	}
 
 	return $device_id;
