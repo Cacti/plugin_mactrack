@@ -4,7 +4,7 @@
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 msgid ""
-msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-21 02:02+0000\nPO-Revision-Date: 2026-12-26 12:23+0000\nLast-Translator: Daniel Nylander <daniel@danielnylander.se>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/mactrack/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
+msgstr "Project-Id-Version: \nReport-Msgid-Bugs-To: developers@cacti.net\nPOT-Creation-Date: 2026-12-21 02:02+0000\nPO-Revision-Date: 2026-12-30 16:23+0000\nLast-Translator: Daniel Nylander <daniel@danielnylander.se>\nLanguage-Team: Swedish <https://translate.cacti.net/projects/cacti/mactrack/sv/>\nLanguage: sv-SE\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nPlural-Forms: nplurals=2; plural=n != 1;\nX-Generator: Weblate 5.11.4\n"
 
 #: includes/database.php
 msgid "MacTrack could not initialize its Default site after repeated attempts. Review the Cacti log before continuing."
@@ -16,23 +16,23 @@ msgstr "MacTrack kunde inte initiera sin standardplats. Granska Cacti-loggen inn
 
 #: includes/intropage.php
 msgid "MacTrack sites, devices, device types and tracked interfaces."
-msgstr "MacTrack-sidor, enheter, enhetsformer och följda gränssnitt"
+msgstr "MacTrack-platser, enheter, enhetstyper och spårade gränssnitt."
 
 #: includes/intropage.php
 msgid "MacTrack device SNMP status: up, down, unknown, error and disabled."
-msgstr "MacTrack enhets SNMP-status: up, down, okänt, fel och inaktiverad"
+msgstr "SNMP-status för MacTrack-enheter: uppe, nere, okänd, fel och inaktiverad."
 
 #: includes/intropage.php
 msgid "Active MAC and IP addresses and total, active and trunk ports across MacTrack devices."
-msgstr "Aktiva MAC- och IP-adresser samt totalt antal aktiva och trunk-portar över MacTrack enheter"
+msgstr "Aktiva MAC- och IP-adresser samt totalt antal portar, aktiva portar och trunkportar för MacTrack-enheter."
 
 #: includes/intropage.php
 msgid "MacTrack scanning frequency, processes, runtime and retention settings."
-msgstr "MacTrack skanningsfrekvens, processer, körningstid och behållningstillstånd"
+msgstr "MacTracks skanningsfrekvens, processer, körningstid och inställningar för datalagring."
 
 #: includes/intropage.php
 msgid "Most recent MacTrack scan, scan durations and the slowest devices."
-msgstr "Senaste MacTrack-skan, skanningsvaro och de långsammaste enheterna"
+msgstr "Senaste MacTrack-skanningen, skanningstider och de långsammaste enheterna."
 
 #: includes/intropage.php
 msgid "Row counts and sizes of the largest MacTrack tables."
@@ -44,7 +44,7 @@ msgstr "MAC-adresser som MacWatch övervakar, har upptäckt och senast matchat."
 
 #: includes/intropage.php
 msgid "OUI database entries and the vendors with the most MacTrack devices."
-msgstr "OUI-databasposter och leverantörer med mest MacTrack-enheter"
+msgstr "Poster i OUI-databasen och leverantörerna med flest MacTrack-enheter."
 
 #: includes/intropage.php
 msgid "This MacTrack panel is no longer available."
