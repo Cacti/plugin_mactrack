@@ -798,6 +798,11 @@ msgstr "Hatsarao ny tabilao seranana"
 msgid "Configure Port and IP Address Partitioning"
 msgstr "Rindrao ny fizarana seranana sy adiresy IP"
 
+#: lib/mactrack_functions.php
+#, php-format
+msgid "INCOMPLETE: the export stopped after %d rows. See the Cacti log."
+msgstr ""
+
 #: lib/mactrack_partition_rebuild.php
 msgid "The port, IP and 802.1x tables are being repartitioned, or a rebuild did not finish, so their history cannot be changed now. Try again when cli/upgrade_partitioning.php has finished."
 msgstr "Efa ao anatin'ny fanavaozana ny fizarazarana ny tabilaon'ny seranana, IP ary 802.1x, na tsy vita ny fanamboarana indray, ka tsy azo ovaina izao ny tantaran'izy ireo. Andramo indray rehefa vita ny cli/upgrade_partitioning.php."
