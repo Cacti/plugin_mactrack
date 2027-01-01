@@ -798,6 +798,11 @@ msgstr "Mú Tábìlì Èbúté Dára Sí I"
 msgid "Configure Port and IP Address Partitioning"
 msgstr "Ṣètò Pípín Èbúté àti Àdírẹ́sì IP"
 
+#: lib/mactrack_functions.php
+#, php-format
+msgid "INCOMPLETE: the export stopped after %d rows. See the Cacti log."
+msgstr ""
+
 #: lib/mactrack_partition_rebuild.php
 msgid "The port, IP and 802.1x tables are being repartitioned, or a rebuild did not finish, so their history cannot be changed now. Try again when cli/upgrade_partitioning.php has finished."
 msgstr "A ń tún àwọn tábìlì ibùdó ìsopọ̀, IP àti 802.1x pín síwẹ́wẹ́, tàbí àtúnkọ kan kò parí, nítorí náà a kò lè yí ìtàn wọn padà báyìí. Gbìyànjú lẹ́ẹ̀kan sí i nígbà tí cli/upgrade_partitioning.php bá ti parí."
