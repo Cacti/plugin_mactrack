@@ -798,6 +798,11 @@ msgstr "בצע אופטימיזציה לטבלת הפורטים"
 msgid "Configure Port and IP Address Partitioning"
 msgstr "הגדר חלוקה למחיצות של פורטים וכתובות IP"
 
+#: lib/mactrack_functions.php
+#, php-format
+msgid "INCOMPLETE: the export stopped after %d rows. See the Cacti log."
+msgstr ""
+
 #: lib/mactrack_partition_rebuild.php
 msgid "The port, IP and 802.1x tables are being repartitioned, or a rebuild did not finish, so their history cannot be changed now. Try again when cli/upgrade_partitioning.php has finished."
 msgstr "טבלאות הפורט, ה-IP ו-802.1x עוברות חלוקה מחדש למחיצות, או שבנייה מחדש לא הסתיימה, ולכן לא ניתן לשנות את ההיסטוריה שלהן כעת. נסה שוב כאשר cli/upgrade_partitioning.php יסיים."
