@@ -797,6 +797,11 @@ msgstr "Optimiziraj tablicu priključaka"
 msgid "Configure Port and IP Address Partitioning"
 msgstr "Konfiguriraj particioniranje priključaka i IP adresa"
 
+#: lib/mactrack_functions.php
+#, php-format
+msgid "INCOMPLETE: the export stopped after %d rows. See the Cacti log."
+msgstr ""
+
 #: lib/mactrack_partition_rebuild.php
 msgid "The port, IP and 802.1x tables are being repartitioned, or a rebuild did not finish, so their history cannot be changed now. Try again when cli/upgrade_partitioning.php has finished."
 msgstr "Tablice priključaka, IP adresa i 802.1x ponovno se particioniraju ili ponovna izgradnja nije dovršena, pa se njihova povijest sada ne može mijenjati. Pokušajte ponovno kada cli/upgrade_partitioning.php završi."
