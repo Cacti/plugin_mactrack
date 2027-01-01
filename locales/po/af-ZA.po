@@ -798,6 +798,11 @@ msgstr "Optimaliseer poorttabel"
 msgid "Configure Port and IP Address Partitioning"
 msgstr "Konfigureer poort- en IP-adrespartisionering"
 
+#: lib/mactrack_functions.php
+#, php-format
+msgid "INCOMPLETE: the export stopped after %d rows. See the Cacti log."
+msgstr ""
+
 #: lib/mactrack_partition_rebuild.php
 msgid "The port, IP and 802.1x tables are being repartitioned, or a rebuild did not finish, so their history cannot be changed now. Try again when cli/upgrade_partitioning.php has finished."
 msgstr "Die poort-, IP- en 802.1x-tabelle word herpartisioneer, of 'n herbou is nie voltooi nie, so hul geskiedenis kan nie nou verander word nie. Probeer weer wanneer cli/upgrade_partitioning.php klaar is."
