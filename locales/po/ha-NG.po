@@ -798,6 +798,11 @@ msgstr "Inganta Teburin Tashoshi"
 msgid "Configure Port and IP Address Partitioning"
 msgstr "Saita Rarraba Tashar Haɗi da Adireshin IP"
 
+#: lib/mactrack_functions.php
+#, php-format
+msgid "INCOMPLETE: the export stopped after %d rows. See the Cacti log."
+msgstr ""
+
 #: lib/mactrack_partition_rebuild.php
 msgid "The port, IP and 802.1x tables are being repartitioned, or a rebuild did not finish, so their history cannot be changed now. Try again when cli/upgrade_partitioning.php has finished."
 msgstr "Ana sake rarraba teburan tashar haɗi (port), IP da 802.1x, ko kuma sake ginawa bai ƙare ba, don haka ba za a iya canza tarihinsu yanzu ba. Sake gwadawa idan cli/upgrade_partitioning.php ya ƙare."
