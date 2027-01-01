@@ -798,6 +798,11 @@ msgstr "Lungisa Itheyibhile Yezibuko"
 msgid "Configure Port and IP Address Partitioning"
 msgstr "Qwalasela ukuAhlulwa kwePort kunye neDilesi ye-IP"
 
+#: lib/mactrack_functions.php
+#, php-format
+msgid "INCOMPLETE: the export stopped after %d rows. See the Cacti log."
+msgstr ""
+
 #: lib/mactrack_partition_rebuild.php
 msgid "The port, IP and 802.1x tables are being repartitioned, or a rebuild did not finish, so their history cannot be changed now. Try again when cli/upgrade_partitioning.php has finished."
 msgstr "Iitafile zezibuko, i-IP kunye ne-802.1x ziyahlulwahlulwa kwakhona, okanye ukwakhiwa kwakhona akugqitywanga, ngoko ke imbali yazo ayinakutshintshwa ngoku. Zama kwakhona xa i-cli/upgrade_partitioning.php igqibile."
