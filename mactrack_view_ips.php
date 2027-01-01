@@ -120,31 +120,13 @@ function mactrack_view_ips_validate_request_vars(): void {
 function mactrack_view_export_ip_ranges(): void {
 	mactrack_view_ips_validate_request_vars();
 
-	$sql_where = '';
+	$columns = ['site_id', 'site_name', 'ip_range', 'ips_current', 'ips_current_date', 'ips_max', 'ips_max_date'];
 
-	$ip_ranges = mactrack_view_get_ip_range_records($sql_where, 0, false);
+	mactrack_csv_export('cacti_ip_range_xport.csv', $columns, static function (string $store): array {
+		$sql_where = '';
 
-	$xport_array = [];
-
-	array_push($xport_array, '"site_id","site_name","ip_range",' .
-			'"ips_current","ips_current_date","ips_max","ips_max_date"');
-
-	if (is_array($ip_ranges)) {
-		foreach ($ip_ranges as $ip_range) {
-			$xport_array[] = mactrack_csv_row([
-				$ip_range['site_id'], $ip_range['site_name'], $ip_range['ip_range'],
-				$ip_range['ips_current'], $ip_range['ips_current_date'], $ip_range['ips_max'],
-				$ip_range['ips_max_date'],
-			]);
-		}
-	}
-
-	header('Content-type: application/csv');
-	header('Content-Disposition: attachment; filename=cacti_ip_range_xport.csv');
-
-	foreach ($xport_array as $xport_line) {
-		print $xport_line . "\n";
-	}
+		return mactrack_view_get_ip_range_records($sql_where, 0, false, $store);
+	});
 }
 
 /**
@@ -153,17 +135,19 @@ function mactrack_view_export_ip_ranges(): void {
  * row limits.
  *
  * @param string &$sql_where   Receives the generated SQL WHERE clause
- *                            for reuse by the caller.
+ *                             for reuse by the caller.
  * @param int    $rows         Number of rows per page, used to compute
- *                            the SQL LIMIT clause when $apply_limits
- *                            is true.
+ *                             the SQL LIMIT clause when $apply_limits
+ *                             is true.
  * @param bool   $apply_limits Whether to apply a SQL LIMIT clause
- *                            (default true).
+ *                             (default true).
+ * @param string $store        Temporary table to store the records in, instead of
+ *                             returning them; see mactrack_store_list().
  *
  * @return array The matching IP range records, joined with their site
  *               name.
  */
-function mactrack_view_get_ip_range_records(&$sql_where, $rows, $apply_limits = true): array {
+function mactrack_view_get_ip_range_records(&$sql_where, $rows, $apply_limits = true, string $store = ''): array {
 	if (get_request_var('site_id') != '-1') {
 		$sql_where = 'WHERE mtir.site_id = ' . get_filter_request_var('site_id');
 	} else {
@@ -192,6 +176,10 @@ function mactrack_view_get_ip_range_records(&$sql_where, $rows, $apply_limits = 
 		$sql_where
 		$sql_order
 		$sql_limit";
+
+	if ($store != '') {
+		return mactrack_store_list($store, $ip_ranges);
+	}
 
 	return db_fetch_assoc($ip_ranges) ?: [];
 }

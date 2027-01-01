@@ -94,8 +94,8 @@ it('preserves PHP 8 compatible argument order for the 1.2.31 signatures', functi
 	$arpSource     = plugin_test_read_source('mactrack_view_arp.php');
 	$dot1xSource   = plugin_test_read_source('mactrack_view_dot1x.php');
 
-	expect($arpSource)->toContain('function mactrack_view_get_ip_records(&$sql_where, $rows, $apply_limits = true)');
-	expect($dot1xSource)->toContain('function mactrack_view_get_dot1x_records(&$sql_where, &$sql_params, $rows, $apply_limits = true)');
+	expect($arpSource)->toContain('function mactrack_view_get_ip_records(&$sql_where, $rows, $apply_limits = true, string $store = \'\')');
+	expect($dot1xSource)->toContain('function mactrack_view_get_dot1x_records(&$sql_where, &$sql_params, $rows, $apply_limits = true, string $store = \'\')');
 
 	expect($arpSource)->toContain('mactrack_format_mac(');
 	expect($arpSource)->not->toContain('format_mac_address(');
