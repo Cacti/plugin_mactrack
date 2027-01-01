@@ -798,6 +798,11 @@ msgstr "የወደብ ሰንጠረዥን አመቻች"
 msgid "Configure Port and IP Address Partitioning"
 msgstr "የወደብ እና የIP አድራሻ ክፍፍልን አዋቅር"
 
+#: lib/mactrack_functions.php
+#, php-format
+msgid "INCOMPLETE: the export stopped after %d rows. See the Cacti log."
+msgstr ""
+
 #: lib/mactrack_partition_rebuild.php
 msgid "The port, IP and 802.1x tables are being repartitioned, or a rebuild did not finish, so their history cannot be changed now. Try again when cli/upgrade_partitioning.php has finished."
 msgstr "የወደብ፣ የIP እና የ802.1x ሰንጠረዦች እንደገና እየተከፋፈሉ ነው፣ ወይም እንደገና መገንባቱ አላለቀም፣ ስለዚህ ታሪካቸው አሁን ሊቀየር አይችልም። cli/upgrade_partitioning.php ሲያልቅ እንደገና ይሞክሩ።"
