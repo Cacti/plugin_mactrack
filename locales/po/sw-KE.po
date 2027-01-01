@@ -798,6 +798,11 @@ msgstr "Boresha Jedwali la Milango"
 msgid "Configure Port and IP Address Partitioning"
 msgstr "Sanidi Ugawaji wa Milango na Anwani za IP"
 
+#: lib/mactrack_functions.php
+#, php-format
+msgid "INCOMPLETE: the export stopped after %d rows. See the Cacti log."
+msgstr ""
+
 #: lib/mactrack_partition_rebuild.php
 msgid "The port, IP and 802.1x tables are being repartitioned, or a rebuild did not finish, so their history cannot be changed now. Try again when cli/upgrade_partitioning.php has finished."
 msgstr "Majedwali ya mlango, IP na 802.1x yanagawanywa upya, au ujenzi upya haukumalizika, kwa hivyo historia yake haiwezi kubadilishwa sasa. Jaribu tena wakati cli/upgrade_partitioning.php imekamilika."
