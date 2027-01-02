@@ -331,7 +331,7 @@ function mactrack_macw_edit(): void {
 			WHERE mac_id = ?',
 			[get_request_var('mac_id')]);
 
-		$header_label = __('Mactrack MacWatch [edit: %s]', $mac_record['name'], 'mactrack');
+		$header_label = __('Mactrack MacWatch [edit: %s]', html_escape($mac_record['name']), 'mactrack');
 	} else {
 		$header_label = __('Mactrack MacWatch [new]', 'mactrack');
 	}

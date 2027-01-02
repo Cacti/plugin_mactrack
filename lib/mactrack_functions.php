@@ -4429,7 +4429,7 @@ function mactrack_interface_actions($device_id, $ifIndex, $show_rescan = true): 
 	if ($show_rescan) {
 		if (api_user_realm_auth('mactrack_sites.php')) {
 			if ($device['disabled'] == '') {
-				$rescan = "<a class='pic rescan' id='r_" . $device_id . '_' . str_replace(' ', ':', $ifIndex) . "' title='" . __esc('Rescan Device', 'mactrack') . "'><i class='mtSync fa fa-sync'></i></a>";
+				$rescan = "<a class='pic rescan' id='r_" . $device_id . '_' . html_escape(str_replace(' ', ':', $ifIndex)) . "' title='" . __esc('Rescan Device', 'mactrack') . "'><i class='mtSync fa fa-sync'></i></a>";
 			}
 		}
 	}
@@ -4527,8 +4527,8 @@ function mactrack_format_interface_row($stat): string {
 	form_selectable_cell(mactrack_interface_actions($stat['device_id'], $stat['ifIndex']), $stat['device_id']);
 	form_selectable_ecell($stat['device_name'], $stat['device_id']);
 	form_selectable_ecell(strtoupper($stat['device_type']), $stat['device_id']);
-	form_selectable_cell($stat['ifName'], $stat['device_id']);
-	form_selectable_cell($stat['ifDescr'], $stat['device_id']);
+	form_selectable_ecell($stat['ifName'], $stat['device_id']);
+	form_selectable_ecell($stat['ifDescr'], $stat['device_id']);
 
 	// View glue: the pill markup itself is unit-tested via mactrack_interface_status_pills().
 	// @codeCoverageIgnoreStart
@@ -4537,7 +4537,7 @@ function mactrack_format_interface_row($stat): string {
 	}
 	// @codeCoverageIgnoreEnd
 
-	form_selectable_cell($stat['ifAlias'], $stat['device_id']);
+	form_selectable_ecell($stat['ifAlias'], $stat['device_id']);
 	form_selectable_cell(round($stat['inBound'],1) . ' %', $stat['device_id'], '', 'right');
 	form_selectable_cell(round($stat['outBound'],1) . ' %', $stat['device_id'], '', 'right');
 	form_selectable_cell(mactrack_display_Octets($stat['int_ifHCInOctets']), $stat['device_id'], '', 'right');
@@ -4886,16 +4886,16 @@ function mactrack_format_dot1x_row($port_result): string {
 	$row .= "<td class='nowrap'>" . mactrack_interface_actions($port_result['device_id'], $port_result['port_number']) . '</td>';
 	$row .= '<td><b>' . html_escape($port_result['device_name']) . '</b></td>';
 	$row .= '<td>' . html_escape($port_result['hostname']) . '</td>';
-	$row .= '<td><b>' . $port_result['username'] . '</b></td>';
+	$row .= '<td><b>' . html_escape($port_result['username']) . '</b></td>';
 	$row .= '<td>' . mactrack_dot1x_status_pill($port_result) . '</td>';
-	$row .= '<td>' . $port_result['ip_address'] . '</td>';
+	$row .= '<td>' . html_escape($port_result['ip_address']) . '</td>';
 
 	if (read_config_option('mt_reverse_dns') != '') {
-		$row .= '<td>' . $port_result['dns_hostname'] . '</td>';
+		$row .= '<td>' . html_escape($port_result['dns_hostname']) . '</td>';
 	}
 
-	$row .= '<td>' . mactrack_format_mac($port_result['mac_address']) . '</td>';
-	$row .= '<td>' . $port_result['ifName'] . '</td>';
+	$row .= '<td>' . html_escape(mactrack_format_mac($port_result['mac_address'])) . '</td>';
+	$row .= '<td>' . html_escape($port_result['ifName']) . '</td>';
 	$row .= '<td><b>' . ($port_result['domain'] == 2 ? __('Data', 'mactrack') : __('Voice', 'mactrack')) . '</b></td>';
 	$row .= "<td class='nowrap'>" . $scan_date . '</td>';
 

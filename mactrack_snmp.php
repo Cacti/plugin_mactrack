@@ -442,7 +442,7 @@ function mactrack_snmp_item_edit(): void {
 			WHERE id = ?',
 			[get_request_var('item_id')]);
 
-		$header_label = __('SNMP Options [edit %s]', $snmp_option['name'], 'mactrack');
+		$header_label = __('SNMP Options [edit %s]', html_escape($snmp_option['name']), 'mactrack');
 	} else {
 		$header_label = __('SNMP Options [new]', 'mactrack');
 
@@ -526,7 +526,7 @@ function mactrack_snmp_edit(): void {
 			WHERE id = ?',
 			[get_request_var('id')]);
 
-		$header_label = __('SNMP Option Set [edit: %s]', $snmp_group['name'], 'mactrack');
+		$header_label = __('SNMP Option Set [edit: %s]', html_escape($snmp_group['name']), 'mactrack');
 	} else {
 		$header_label = __('SNMP Option Set [new]', 'mactrack');
 	}
@@ -575,15 +575,15 @@ function mactrack_snmp_edit(): void {
 			foreach ($items as $item) {
 				form_alternate_row();
 				$form_data = '<td><a class="linkEditMain" href="' . htmlspecialchars('mactrack_snmp.php?action=item_edit&item_id=' . $item['id'] . '&id=' . $item['snmp_id']) . '">Item#' . $i . '</a></td>';
-				$form_data .= '<td>' . $item['snmp_version'] . '</td>';
-				$form_data .= '<td>' . ($item['snmp_version'] == 3 ? __('N/A', 'mactrack') : $item['snmp_readstring']) . '</td>';
-				$form_data .= '<td>' . $item['snmp_port'] . '</td>';
-				$form_data .= '<td>' . $item['snmp_timeout'] . '</td>';
-				$form_data .= '<td>' . $item['snmp_retries'] . '</td>';
-				$form_data .= '<td>' . $item['max_oids'] . '</td>';
-				$form_data .= '<td>' . ($item['snmp_version'] == 3 ? $item['snmp_username'] : __('N/A', 'mactrack')) . '</td>';
-				$form_data .= '<td>' . ($item['snmp_version'] == 3 ? $item['snmp_auth_protocol'] : __('N/A', 'mactrack')) . '</td>';
-				$form_data .= '<td>' . ($item['snmp_version'] == 3 ? $item['snmp_priv_protocol'] : __('N/A', 'mactrack')) . '</td>';
+				$form_data .= '<td>' . html_escape($item['snmp_version']) . '</td>';
+				$form_data .= '<td>' . ($item['snmp_version'] == 3 ? __('N/A', 'mactrack') : html_escape($item['snmp_readstring'])) . '</td>';
+				$form_data .= '<td>' . html_escape($item['snmp_port']) . '</td>';
+				$form_data .= '<td>' . html_escape($item['snmp_timeout']) . '</td>';
+				$form_data .= '<td>' . html_escape($item['snmp_retries']) . '</td>';
+				$form_data .= '<td>' . html_escape($item['max_oids']) . '</td>';
+				$form_data .= '<td>' . ($item['snmp_version'] == 3 ? html_escape($item['snmp_username']) : __('N/A', 'mactrack')) . '</td>';
+				$form_data .= '<td>' . ($item['snmp_version'] == 3 ? html_escape($item['snmp_auth_protocol']) : __('N/A', 'mactrack')) . '</td>';
+				$form_data .= '<td>' . ($item['snmp_version'] == 3 ? html_escape($item['snmp_priv_protocol']) : __('N/A', 'mactrack')) . '</td>';
 				$form_data .= '<td class="right">' .
 					($i < cacti_sizeof($items) ? '<a class="remover fa fa-caret-down moveArrow mactrackSnmpItemAction" href="#" data-action="item_movedown" data-item-id="' . (int) $item['id'] . '" data-snmp-id="' . (int) $item['snmp_id'] . '"></a>' : '<span class="moveArrowNone"></span>') .
 					($i > 1 ? '<a class="remover fa fa-caret-up moveArrow mactrackSnmpItemAction" href="#" data-action="item_moveup" data-item-id="' . (int) $item['id'] . '" data-snmp-id="' . (int) $item['snmp_id'] . '"></a>' : '<span class="moveArrowNone"></span>');

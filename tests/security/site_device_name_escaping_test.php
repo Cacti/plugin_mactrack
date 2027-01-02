@@ -287,6 +287,85 @@ test('the dot1x row escapes the switch hostname', function () {
 	expect($html)->not->toContain('<b>sw1</b>');
 });
 
+test('the interface row prints the names a device reports as text', function (string $field) {
+	$GLOBALS['__test_next_returns'] = [];
+
+	mactrack_test_queue_return('db_fetch_row_prepared', ['host_id' => 0, 'disabled' => '']);
+
+	$row = array_fill_keys([
+		'inBound', 'outBound', 'int_ifHCInOctets', 'int_ifHCOutOctets', 'int_ifInErrors', 'int_ifInDiscards',
+		'int_ifInUnknownProtos', 'int_ifOutErrors', 'int_ifOutDiscards', 'ifInErrors', 'ifInDiscards',
+		'ifInUnknownProtos', 'ifOutErrors', 'ifOutDiscards', 'ifLastChange', 'int_errors_present', 'int_discards_present',
+	], 0) + [
+		'device_id' => 10, 'ifIndex' => 2, 'device_name' => 'switch-a', 'device_type' => 'Edge', 'ifName' => 'Gi1',
+		'ifDescr' => 'GigabitEthernet1', 'ifAlias' => 'uplink', 'ifOperStatus' => 1, 'sysUptime' => 100,
+		'last_rundate' => '2026-01-01 00:00:00', 'has_graphs' => 1,
+	];
+
+	$html = mactrack_format_interface_row([$field => '<b>R&D</b>'] + $row);
+
+	expect($html)->toContain('<td>&lt;b&gt;R&amp;D&lt;/b&gt;</td>');
+	expect($html)->not->toContain('<b>R&D');
+})->with(['ifName', 'ifDescr', 'ifAlias']);
+
+test('the dot1x row prints the values a switch reports as text', function (string $field, string $cell) {
+	$GLOBALS['__test_next_returns']                    = [];
+	$GLOBALS['__test_config_options']['mt_reverse_dns'] = 'on';
+
+	mactrack_test_queue_return('db_fetch_row_prepared', ['host_id' => 0, 'disabled' => '']);
+	set_request_var('scan_date', '1');
+
+	try {
+		$html = mactrack_format_dot1x_row([$field => '<b>R&D</b>'] + [
+			'scan_date'    => '2026-01-01 00:00:00',
+			'device_id'    => 10,
+			'port_number'  => '1',
+			'device_name'  => 'switch-a',
+			'hostname'     => 'sw1.example.net',
+			'username'     => 'jdoe',
+			'status'       => 1,
+			'ip_address'   => '10.0.0.5',
+			'dns_hostname' => 'pc1.example.net',
+			'mac_address'  => '001122334455',
+			'ifName'       => 'Gi1/0/1',
+			'domain'       => 2,
+		]);
+	} finally {
+		unset($GLOBALS['__test_request_vars']['scan_date'], $GLOBALS['__test_config_options']['mt_reverse_dns']);
+	}
+
+	expect($html)->toContain($cell);
+	expect($html)->not->toContain('<b>R&D');
+})->with([
+	'user name'    => ['username', '<td><b>&lt;b&gt;R&amp;D&lt;/b&gt;</b></td>'],
+	'IP address'   => ['ip_address', '<td>&lt;b&gt;R&amp;D&lt;/b&gt;</td>'],
+	'DNS host'     => ['dns_hostname', '<td>&lt;b&gt;R&amp;D&lt;/b&gt;</td>'],
+	'MAC address'  => ['mac_address', '<td>&lt;b&gt;R&amp;D&lt;/b&gt;</td>'],
+	'interface'    => ['ifName', '<td>&lt;b&gt;R&amp;D&lt;/b&gt;</td>'],
+	'rescan index' => ['port_number', "id='r_10_&lt;b&gt;R&amp;D&lt;/b&gt;'"],
+]);
+
+test('text columns are escaped before they reach a table cell or a row id', function () {
+	$text = 'ifName|ifDescr|ifAlias|port_number|port_name|vlan_id|vlan_name|username|ip_address|dns_hostname|ip_range|sysObjectID_match|scanning_function|ip_scanning_function|dot1x_scanning_function';
+
+	foreach (mactrack_test_plugin_php_files() as $file) {
+		$source = file_get_contents(dirname(__DIR__, 2) . '/' . $file);
+
+		expect(preg_match('/form_selectable_cell\((?:!is_null\([^)]*\) \? )?\$\w+\[\'(?:' . $text . ')\'\]/', $source))->toBe(0, "$file prints a text column unescaped");
+		expect(preg_match('/<tr id=\'[^\n]*\. \$\w+\[\'(?:' . $text . ')\'\]/', $source))->toBe(0, "$file builds a row id from an unescaped text column");
+		expect(preg_match('/\$header_label = __\([^\n]*, \$\w+\[/', $source))->toBe(0, "$file prints a name in a header unescaped");
+	}
+
+	expect(preg_match('/[?:.] \$item\[\'(?!id|snmp_id)\w+\'\](?: \.|\))/', plugin_test_read_source('mactrack_snmp.php')))->toBe(0, 'an SNMP option value is printed unescaped');
+
+	$macs = plugin_test_read_source('mactrack_view_macs.php');
+
+	expect($macs)->toContain("\$key = html_escape(\$port_result['mac_address'] . '-' . \$port_result['ip_address'] . '-' .");
+	expect(plugin_test_read_source('mactrack_macauth.php'))->toContain("'<li>' . html_escape(\$maca_info) . '</li>'");
+	expect(plugin_test_read_source('mactrack_vendormacs.php'))->toContain("print html_escape(mactrack_format_mac(\$vmac['vendor_mac']));");
+	expect(plugin_test_read_source('mactrack_device_types.php'))->not->toContain('form_selectable_cell($function,');
+});
+
 test('device type fields and switch hostnames are not printed raw in table cells', function () {
 	foreach (mactrack_test_plugin_php_files() as $file) {
 		$source = file_get_contents(dirname(__DIR__, 2) . '/' . $file);

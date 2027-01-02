@@ -153,7 +153,7 @@ function form_actions(): void {
 				WHERE mac_id = ?',
 				[$matches[1]]);
 
-			$maca_list .= '<li>' . $maca_info . '</li>';
+			$maca_list .= '<li>' . html_escape($maca_info) . '</li>';
 			$maca_array[$i] = $matches[1];
 			$i++;
 		}
@@ -483,7 +483,7 @@ function mactrack_maca_edit(): void {
 			WHERE mac_id = ?',
 			[get_request_var('mac_id')]);
 
-		$header_label = __('Mactrack MacAuth [edit: %s]', $mac_record['mac_address'], 'mactrack');
+		$header_label = __('Mactrack MacAuth [edit: %s]', html_escape($mac_record['mac_address']), 'mactrack');
 	} else {
 		$header_label = __('Mactrack MacAuth [new]', 'mactrack');
 	}

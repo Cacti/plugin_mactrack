@@ -927,12 +927,12 @@ if (!function_exists('form_input_validate')) {
 
 if (!function_exists('is_error_message')) {
 	/**
-	 * Test stub standing in for Cacti core's is_error_message(). Reports that no validation error is pending.
+	 * Test stub standing in for Cacti core's is_error_message(). Reports that no validation error is pending unless a test queued another answer.
 	 *
-	 * @return bool Always false.
+	 * @return bool
 	 */
 	function is_error_message() {
-		return false;
+		return mactrack_test_next_return('is_error_message', false);
 	}
 }
 
@@ -943,10 +943,10 @@ if (!function_exists('sql_save')) {
 	 * @param array $array Row to save.
 	 * @param string $table Table name.
 	 * @param string $key Primary key column.
-	 * @return int The row's id when present, otherwise 1.
+	 * @return int|false The queued value, else the row's id when present, otherwise 1.
 	 */
 	function sql_save($array, $table, $key = 'id') {
-		return isset($array['id']) ? $array['id'] : 1;
+		return mactrack_test_next_return('sql_save', isset($array['id']) ? $array['id'] : 1);
 	}
 }
 

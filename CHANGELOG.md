@@ -6,6 +6,8 @@
 
 --- 5.3 ---
 
+* security#532: Print the interface, 802.1x, ARP, MAC and IP range values that devices report, the SNMP option values and the MAC Watch and SNMP option names in edit headers as text, also in row ids
+* security#532: Write only the device id, host name and the names of the invalid fields to the log when a device save fails, and leave the read string out of the repeater probe messages
 * issue#519: Correct the SNMP Timeout help on the device form to explain that PHP-SNMP honors the setting and retries can increase the total wait
 * issue#526: Keep the interface and 802.1x status pills solid and rounded in every theme, including Linklight, Paper Plane and Dark, which restyled them as jQuery UI buttons
 * issue#528: Isolate the Intropage fallback, dashboard counts and DNS resolver tests across Pest workers

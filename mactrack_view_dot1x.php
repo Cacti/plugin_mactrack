@@ -489,7 +489,7 @@ function mactrack_view_dot1x(): void {
 			$class = mactrack_dot1x_row_class($port_result);
 
 			if ($class) {
-				print "<tr id='row_" . $port_result['device_id'] . '_' . $port_result['port_number'] . "' class='tableRow $class'>\n";
+				print "<tr id='row_" . $port_result['device_id'] . '_' . html_escape($port_result['port_number']) . "' class='tableRow $class'>\n";
 				$i++;
 			} else {
 				if (($i % 2) == 1) {

@@ -219,7 +219,7 @@ function get_repeater_snmp_readstring(&$device): string {
 		$device['snmp_port'], $device['snmp_timeout'], $device['snmp_retries']);
 
 	if ($active_ports != '') {
-		mactrack_debug('Repeater readstring is: ' . $device['snmp_readstring']);
+		mactrack_debug('Repeater readstring found for: ' . $device['hostname']);
 
 		return $device['snmp_readstring'];
 	} else {
@@ -236,7 +236,7 @@ function get_repeater_snmp_readstring(&$device): string {
 					$device['snmp_port'], $device['snmp_timeout'], $device['snmp_retries']);
 
 				if ($active_ports != '') {
-					mactrack_debug('Repeater readstring is: ' . $snmp_readstring);
+					mactrack_debug('Repeater readstring found for: ' . $device['hostname']);
 
 					return $snmp_readstring;
 				}
